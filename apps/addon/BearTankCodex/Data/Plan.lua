@@ -24,12 +24,12 @@ ns.data.plan = {
       {
         id = "mount-yetis",
         text = "Skin Ice Thistle yetis in Winterspring",
-        detail = "The best spot to farm alone. Ice Thistle Matriarchs and Patriarchs (levels 56 to 58) give Rugged Leather on about 8 skins out of 10. Elder Shardtooth bears nearby give it on about 2 out of 3.",
+        detail = "The best spot to farm alone. Go to the Ice Thistle Hills, the yeti hills and cave just southeast of Everlook, around (68, 41) on the map. Ice Thistle Matriarchs and Patriarchs (levels 56 to 58) give Rugged Leather on about 8 skins out of 10, the plain Ice Thistle Yetis on about half.",
       },
       {
         id = "mount-plaguelands",
         text = "Second spot: Eastern Plaguelands",
-        detail = "Use it when the yetis are taken. Frenzied Plaguehounds, Monstrous Plaguebats and Plagued Swine (levels 56 to 60) give Rugged Leather on about 8 skins out of 10. So do the Defiling Hounds in Mount Hyjal.",
+        detail = "Use it when the yetis are taken. Frenzied Plaguehounds and Monstrous Plaguebats (levels 56 to 58) roam the northern half of the zone, most of them around (50, 31). They give Rugged Leather on about 8 skins out of 10. So do the Defiling Hounds in Mount Hyjal, around (58, 35).",
       },
     },
   },

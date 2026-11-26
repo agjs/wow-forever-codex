@@ -548,7 +548,8 @@ export const professions: Professions = {
         material: "Rugged Leather",
         levels: "56-58",
         zone: "Winterspring",
-        where: "Ice Thistle Matriarch and Ice Thistle Patriarch. Elder Shardtooth bears nearby.",
+        where:
+          "Ice Thistle Matriarch and Ice Thistle Patriarch in the Ice Thistle Hills, the yeti hills and cave just southeast of Everlook, around (68, 41). Elder Shardtooth bears north of Everlook, around (59, 22).",
         note: "The best spot to farm alone at level 60. The yetis give Rugged Leather on about 8 skins out of 10, the bears on about 2 out of 3. You need Skinning 290.",
         origin: "forever",
       },
@@ -557,7 +558,7 @@ export const professions: Professions = {
         levels: "56-60",
         zone: "Eastern Plaguelands, Mount Hyjal",
         where:
-          "Eastern Plaguelands: Frenzied Plaguehound, Monstrous Plaguebat, Plagued Swine. Mount Hyjal: Defiling Hound.",
+          "Eastern Plaguelands: Frenzied Plaguehound and Monstrous Plaguebat in the northern half of the zone, most around (50, 31), and Plagued Swine on the western edge, around (17, 33). Mount Hyjal: Defiling Hound, around (58, 35).",
         note: "Rugged Leather on about 8 skins out of 10. Use these when the Winterspring yetis are taken.",
         origin: "forever",
       },
@@ -565,7 +566,8 @@ export const professions: Professions = {
         material: "Rugged Leather",
         levels: "51-55",
         zone: "Un'Goro Crater",
-        where: "Diemetradon, Elder Diemetradon, Frenzied Pterrordax, Un'Goro Stomper, Un'Goro Thunderer.",
+        where:
+          "Diemetradon, Elder Diemetradon, Frenzied Pterrordax, Un'Goro Stomper and Un'Goro Thunderer. The Elder Diemetradons and Frenzied Pterrordaxes are on the western side of the crater, around (36, 43).",
         note: "Rugged Leather on about half of the skins, the rest is Thick Leather. A good spot while you are still leveling.",
         origin: "forever",
       },
