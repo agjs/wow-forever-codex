@@ -9,6 +9,7 @@ Store.DEFAULTS = {
   position = nil, -- { point, relativePoint, x, y }
   minimapAngle = nil, -- degrees around the minimap; nil = default spot
   minimapHidden = false,
+  plan = nil, -- { [goalId] = true } goals of the level 60 plan you ticked yourself
 }
 
 local function fill(target, defaults)

@@ -123,6 +123,13 @@ local ACTIONS = {
     Store.set(a.key, a.value)
     Window.render()
   end,
+  -- flip one entry of a saved set, such as a ticked goal of the level 60 plan
+  toggle = function(a)
+    local set = Store.get(a.key) or {}
+    set[a.id] = not set[a.id] or nil
+    Store.set(a.key, set)
+    Window.render()
+  end,
 }
 
 local function onAction(action)

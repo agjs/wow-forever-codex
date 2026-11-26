@@ -5,7 +5,15 @@ import { SourceList } from "../../components/SourceList/index.ts";
 import { PlainList } from "../../components/TextLists/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
 import { ItemName, Materials, SkillInput, StepList, TrainerRanks } from "./ProfessionParts.tsx";
-import { expandSubcrafts, materialsFor, splitSteps, subcraftsUsed, totalMaterials } from "./professions.utils.ts";
+import {
+  expandSubcrafts,
+  materialsFor,
+  producedBySteps,
+  splitSteps,
+  subcraftsUsed,
+  totalMaterials,
+  yieldOf,
+} from "./professions.utils.ts";
 
 const lw = professions.leatherworking;
 
@@ -35,7 +43,7 @@ function CraftStepBody({ step }: { readonly step: CraftStep }) {
       <Materials lines={totalMaterials(lines)} />
       {subcraftsUsed(lines, lw.subcrafts).map((sub) => (
         <span key={sub.name} className="muted">
-          Make each{" "}
+          {yieldOf(sub) > 1 ? `Make ${yieldOf(sub)} ` : "Make each "}
           <WowLink path={`spell=${sub.spellId}`} className="wh">
             {sub.name}
           </WowLink>{" "}
@@ -72,7 +80,9 @@ export function Leatherworking({
   readonly onSkill: (skill: number) => void;
 }) {
   const { left } = splitSteps(lw.steps, skill);
-  const rawTotals = totalMaterials(expandSubcrafts(left.flatMap(materialsFor), lw.subcrafts));
+  const rawTotals = totalMaterials(
+    expandSubcrafts(left.flatMap(materialsFor), lw.subcrafts, producedBySteps(left, lw.subcrafts)),
+  );
   return (
     <>
       <div className="ptop">

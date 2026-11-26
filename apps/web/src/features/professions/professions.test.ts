@@ -1,9 +1,10 @@
-import type { CraftStep, ProfessionRank, Subcraft } from "@btc/guide-data";
+import { type CraftStep, type ProfessionRank, professions, type Subcraft } from "@btc/guide-data";
 import { describe, expect, it } from "vitest";
 import {
   clampSkill,
   expandSubcrafts,
   materialsFor,
+  producedBySteps,
   splitRanks,
   splitSteps,
   subcraftsUsed,
@@ -64,6 +65,39 @@ describe("profession utils", () => {
     const { upcoming, done } = splitRanks([rank(1, 75), rank(50, 150), rank(125, 0)], 150);
     expect(done.map((r) => r.skill)).toEqual([1, 50]);
     expect(upcoming.map((r) => r.skill)).toEqual([125]);
+  });
+
+  it("buys hides only for the crafts still needed when a craft makes several", () => {
+    const pairs: Subcraft = { ...curing, makes: 2 };
+    const curingStep: CraftStep = { ...step, craft: pairs.name, count: 3, reagents: pairs.reagents };
+    const needed = [{ name: pairs.name, quantity: 33, itemId: 4233 }];
+    expect(expandSubcrafts(needed, [pairs])).toEqual([
+      { name: "Medium Hide", quantity: 17, itemId: 4232 },
+      { name: "Salt", quantity: 17, itemId: 4289 },
+    ]);
+    expect(expandSubcrafts(needed, [pairs], producedBySteps([curingStep], [pairs]))).toEqual([
+      { name: "Medium Hide", quantity: 14, itemId: 4232 },
+      { name: "Salt", quantity: 14, itemId: 4289 },
+    ]);
+    expect(expandSubcrafts([{ name: pairs.name, quantity: 4 }], [pairs], new Map([[pairs.name, 6]]))).toEqual([]);
+  });
+
+  it("matches Wowhead's shopping list for Leatherworking from 210 to 300", () => {
+    const lw = professions.leatherworking;
+    const { left } = splitSteps(lw.steps, 210);
+    const totals = totalMaterials(
+      expandSubcrafts(left.flatMap(materialsFor), lw.subcrafts, producedBySteps(left, lw.subcrafts)),
+    );
+    expect(Object.fromEntries(totals.map((line) => [line.name, line.quantity]))).toEqual({
+      "Thick Leather": 490,
+      "Silken Thread": 140,
+      "Rugged Hide": 17,
+      "Refined Deeprock Salt": 17,
+      "Rugged Leather": 568,
+      "Black Dye": 35,
+      "Rune Thread": 74,
+      "Heavy Scorpid Scale": 420,
+    });
   });
 
   it("keeps skill between 1 and 300", () => {

@@ -17,13 +17,38 @@ export const clampSkill = (skill: number): number =>
 export const materialsFor = (step: CraftStep): MaterialLine[] =>
   step.reagents.map((r) => ({ name: r.name, quantity: r.quantity * step.count, itemId: r.itemId }));
 
-/** Replaces intermediate crafts (cured hides, ...) with the raw materials they're made from. */
-export function expandSubcrafts(lines: readonly MaterialLine[], subcrafts: readonly Subcraft[]): MaterialLine[] {
-  return lines.flatMap((line) => {
+/** How many of an intermediate one craft produces. */
+export const yieldOf = (sub: Subcraft): number => sub.makes ?? 1;
+
+/** Intermediates the steps themselves produce (a step that crafts cured hides to level, ...), by name. */
+export const producedBySteps = (
+  steps: readonly CraftStep[],
+  subcrafts: readonly Subcraft[],
+): ReadonlyMap<string, number> =>
+  new Map(
+    subcrafts.map((sub) => [
+      sub.name,
+      steps.filter((step) => step.craft === sub.name).reduce((sum, step) => sum + step.count * yieldOf(sub), 0),
+    ]),
+  );
+
+/**
+ * Replaces intermediate crafts (cured hides, ...) with the raw materials for the crafts still needed:
+ * what the steps already produce is subtracted, and a craft that makes several counts once.
+ */
+export function expandSubcrafts(
+  lines: readonly MaterialLine[],
+  subcrafts: readonly Subcraft[],
+  produced: ReadonlyMap<string, number> = new Map(),
+): MaterialLine[] {
+  return totalMaterials(lines).flatMap((line) => {
     const sub = subcrafts.find((s) => s.name === line.name && s.expandInTotals);
-    return sub
-      ? sub.reagents.map((r) => ({ name: r.name, quantity: line.quantity * r.quantity, itemId: r.itemId }))
-      : [line];
+    if (!sub) return [line];
+    const missing = Math.max(0, line.quantity - (produced.get(sub.name) ?? 0));
+    const crafts = Math.ceil(missing / yieldOf(sub));
+    return crafts > 0
+      ? sub.reagents.map((r) => ({ name: r.name, quantity: crafts * r.quantity, itemId: r.itemId }))
+      : [];
   });
 }
 

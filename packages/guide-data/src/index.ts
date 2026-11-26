@@ -4,6 +4,7 @@ export * from "./camps/index.ts";
 export * from "./combat/index.ts";
 export type * from "./common/index.ts";
 export * from "./dungeons/index.ts";
+export * from "./endgame/index.ts";
 export * from "./gear/index.ts";
 export * from "./gold/index.ts";
 export * from "./leveling/index.ts";

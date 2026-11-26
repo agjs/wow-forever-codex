@@ -5,6 +5,7 @@ import type {
   DungeonQuestList,
   EmergencyButton,
   EnchantPlan,
+  EndgamePlan,
   GearItem,
   Milestone,
   PriorityListKey,
@@ -223,6 +224,7 @@ export interface ContentInput {
   readonly milestones: readonly Milestone[];
   readonly checkpoints: readonly Checkpoint[];
   readonly dungeonList: readonly Dungeon[];
+  readonly endgamePlan: EndgamePlan;
 }
 
 export function addonDataFiles(guide: GuideInput): AddonDataFile[] {
@@ -270,5 +272,6 @@ export function addonDataFiles(guide: GuideInput): AddonDataFile[] {
       entries: { milestones: toMilestones(guide.milestones), checkpoints: toCheckpoints(guide.checkpoints) },
     },
     { file: "DungeonGuides.lua", entries: { dungeonGuides: toDungeonGuides(guide.dungeonList) } },
+    { file: "Plan.lua", entries: { plan: guide.endgamePlan.phases } },
   ];
 }

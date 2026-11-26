@@ -32,6 +32,16 @@ export const SECTIONS: readonly Section[] = [
     legacyHash: "road",
   },
   {
+    slug: "level-60",
+    title: "Level 60 plan",
+    icon: "inv_misc_head_dragon_01",
+    group: "Play",
+    heading: "Level 60 plan: getting ready for raids",
+    description:
+      "A checklist for a level 60 WoW: Forever bear tank: epic mount, Rugged Leather, Leatherworking to 300, dungeon gear in order and raid preparation.",
+    legacyHash: "plan",
+  },
+  {
     slug: "dungeons",
     title: "Dungeons",
     icon: "inv_misc_key_03",

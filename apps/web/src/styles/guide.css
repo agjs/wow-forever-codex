@@ -800,6 +800,28 @@ h4 {
   margin: 1px 0 0;
 }
 
+/* ============ Level 60 plan ============ */
+.plan-total {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.plan-total .progress {
+  margin-top: 0;
+}
+.plan-body {
+  display: grid;
+  gap: 10px;
+  padding: 20px 22px 22px;
+  border-top: 1px solid var(--line);
+}
+.plan-body p {
+  margin: 0 0 4px;
+}
+.donebox input:checked + span {
+  color: var(--text-3);
+}
+
 /* ============ Talents ============ */
 .chips {
   display: flex;

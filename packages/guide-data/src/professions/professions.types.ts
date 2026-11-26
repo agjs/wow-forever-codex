@@ -47,6 +47,8 @@ export interface Subcraft {
   readonly reagents: readonly Reagent[];
   readonly note: string;
   readonly expandInTotals: boolean;
+  /** How many one craft produces, when it's more than 1. */
+  readonly makes?: number;
 }
 
 export interface FarmingSpot {

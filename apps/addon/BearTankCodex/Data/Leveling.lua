@@ -140,7 +140,7 @@ ns.data.checkpoints = {
     title = "Shadowfang Keep & Blackfathom Deeps",
     where = "Shadowfang Keep (a castle in Silverpine Forest) and Blackfathom Deeps (an underwater cave on the coast of Ashenvale). Forever also added a new dungeon for these levels: Excavation Site in the Wetlands (levels 24 to 29).",
     doneWhen = "You've learned Lacerate and have the Seal of Sylvanas ring plus Shadowfang Keep quest gear",
-    tips = { "Lacerate is a new talent button at level 25: a bleed that you can stack on an enemy up to 5 times. For now, put one stack on the enemy you're killing, then use Maul and Swipe. Stacking all 5 is only worth it on long boss fights.", "Before you enter a dungeon, pick up every quest for it (they're spread around the nearby zones). Enemies inside give less experience than quests do, so the quest rewards are where most of the value is." },
+    tips = { "Lacerate is a new talent button at level 25: a bleed that you can stack on an enemy up to 5 times. For now, put one stack on the enemy you're killing, then use Maul and Swipe. Stacking all 5 is only worth it on long boss fights.", "Before you enter a dungeon, pick up every quest for it (they're spread around the nearby zones). Forever halved the bonus experience from dungeon quests but gives 20% more experience for dungeon kills, so a full clear with the quests done is the best experience per hour." },
     items = {
       {
         name = "Seal of Sylvanas",
