@@ -158,8 +158,8 @@ export const mechanics: readonly Mechanic[] = [
   },
   {
     title: "Defense",
-    text: "With 440 Defense skill, level 63 raid bosses can no longer land critical hits on you.",
-    source: "Method.gg",
+    text: "Each point of Defense gives 0.04% dodge, 0.04% chance to be missed and 0.04% less chance to take a critical hit. With 440 Defense, level 63 raid bosses can no longer land critical hits on you. Best-in-slot gear before raids reaches about 359, so Stamina still comes first.",
+    source: "Wowhead (L0uki)",
   },
   {
     title: "Stats",
@@ -185,7 +185,7 @@ export const mechanics: readonly Mechanic[] = [
 
 export const statPriority: StatPriority = {
   priority: "Weapon damage per second, then Strength, then hit chance (up to 8%), then crit, then Agility.",
-  defense: "Stamina and armor first, then Agility, then dodge. Raids may also need 440 Defense.",
+  defense: "Stamina first, then Defense up to 440, then armor, then Agility, then dodge.",
   note: "Method.gg says it's too early in Forever to know exact stat values.",
 };
 

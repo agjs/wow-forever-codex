@@ -816,33 +816,33 @@ export const checkpoints: readonly Checkpoint[] = [
     },
     title: "Endgame dungeons",
     where:
-      "The level 60 dungeons: Blackrock Spire, Stratholme, Scholomance and Dire Maul. Forever also added Blackmaw Hold (levels 55 to 60) and Shaper's Terrace (58 to 60). Start collecting Dungeon Set 1, the druid armor set that drops in these dungeons.",
+      "The level 60 dungeons: Blackrock Spire, Stratholme, Scholomance and Dire Maul. Forever also added Blackmaw Hold (levels 55 to 60) and Shaper's Terrace (58 to 60). Start collecting the Wildheart set, the druid armor set that drops in these dungeons. At level 60 each piece upgrades into the Feralheart set.",
     talents:
       "Nature's Reach ranks 1 and 2 (levels 59 and 60). That completes the build: 9 Balance, 32 Feral Combat, 10 Restoration.",
     train: "The strongest rank of Primal Bite and the final ranks of your other abilities at level 60.",
     items: [
       {
-        name: "Shadowcraft Cap",
-        itemId: 16707,
-        source: "Part of Dungeon Set 1 (level 60 dungeons)",
+        name: "Wildheart Cowl",
+        itemId: 16720,
+        source: "Darkmaster Gandling, the last boss of Scholomance",
         confidence: "confirmed",
       },
       {
-        name: "Shadowcraft Tunic",
-        itemId: 16721,
-        source: "Part of Dungeon Set 1 (level 60 dungeons)",
+        name: "Wildheart Vest",
+        itemId: 16706,
+        source: "General Drakkisath, the last boss of Upper Blackrock Spire",
         confidence: "confirmed",
       },
       {
-        name: "Shadowcraft Pants",
-        itemId: 16709,
-        source: "Part of Dungeon Set 1 (level 60 dungeons)",
+        name: "Wildheart Kilt",
+        itemId: 16719,
+        source: "Baron Rivendare, the last boss of Stratholme's undead side",
         confidence: "confirmed",
       },
       {
-        name: "Shadowcraft Spaulders",
-        itemId: 16708,
-        source: "Part of Dungeon Set 1 (level 60 dungeons)",
+        name: "Wildheart Spaulders",
+        itemId: 16718,
+        source: "Gizrul the Slavener in Lower Blackrock Spire",
         confidence: "confirmed",
       },
       {
@@ -864,10 +864,8 @@ export const checkpoints: readonly Checkpoint[] = [
         confidence: "classic",
       },
     ],
-    tips: [
-      "Raid bosses are level 63, and Method.gg says you need 440 Defense skill (shown on your character sheet) before they can no longer land critical hits on you. Start tracking it once you hit 60.",
-    ],
-    doneWhen: "You're level 60, have the full talent build, and own some Dungeon Set 1 pieces",
+    tips: ["At level 60, follow the Level 60 plan page: it lists what to do to get ready for raids, in order."],
+    doneWhen: "You're level 60, have the full talent build, and own some Wildheart pieces",
   },
   {
     levels: {
@@ -876,33 +874,88 @@ export const checkpoints: readonly Checkpoint[] = [
     },
     title: "Pre-raid gear",
     where:
-      "The best gear before raiding, from PvP, reputation and vendors. This list follows Wowhead's Phase 1 best-in-slot guide.",
+      "The best gear before raiding, from level 60 dungeons, quests and vendors. This list follows Wowhead's Phase 1 best-in-slot guide. The Level 60 plan page puts it in the order to collect it.",
     talents:
       "Final build: 9 Balance, 32 Feral Combat, 10 Restoration (Wowhead calls it “Mono-Bear”). If you also want to play Cat Form, Wowhead's “Hybrid” version swaps Blood Frenzy for Predatory Discipline and Shifting Power.",
     train: "-",
     items: [
       {
-        name: "Amulet of the Darkmoon",
-        itemId: 19491,
-        source: "Darkmoon Faire (a traveling fair), bought with 1200 prize tickets",
+        name: "Unyielding Maul",
+        itemId: 18531,
+        source: "Gordok Tribute chest at the end of a Dire Maul North tribute run. Two-handed mace",
         confidence: "confirmed",
       },
       {
-        name: "Watcher's Signet of Vigilance",
-        itemId: 275980,
-        source: "Reputation with The Watchers (at Revered)",
+        name: "Feralheart Faceguard",
+        itemId: 226801,
+        source: "Upgrade of the Wildheart Cowl through Mokvar's quest chain in Orgrimmar. Part of the Feralheart set",
         confidence: "confirmed",
       },
       {
-        name: "Don Julio's Band",
-        itemId: 19325,
-        source: "A ring",
+        name: "Feralheart Pauldrons",
+        itemId: 226798,
+        source:
+          "Upgrade of the Wildheart Spaulders through Mokvar's quest chain in Orgrimmar. Part of the Feralheart set",
         confidence: "confirmed",
       },
       {
-        name: "Howler's Furs",
-        itemId: 272414,
+        name: "Feralheart Armor",
+        itemId: 226804,
+        source: "Upgrade of the Wildheart Vest through Mokvar's quest chain in Orgrimmar. Part of the Feralheart set",
+        confidence: "confirmed",
+      },
+      {
+        name: "Feralheart Wristguards",
+        itemId: 226796,
+        source: "Reward of the quest An Earnest Proposition from Mokvar in Orgrimmar",
+        confidence: "confirmed",
+      },
+      {
+        name: "Feralheart Legguards",
+        itemId: 226799,
+        source: "Upgrade of the Wildheart Kilt through Mokvar's quest chain in Orgrimmar. Part of the Feralheart set",
+        confidence: "confirmed",
+      },
+      {
+        name: "Feralheart Treads",
+        itemId: 226803,
+        source: "Upgrade of the Wildheart Boots through Mokvar's quest chain in Orgrimmar. Part of the Feralheart set",
+        confidence: "confirmed",
+      },
+      {
+        name: "Slaghide Gauntlets",
+        itemId: 13258,
+        source: "Urok Doomhowl in Lower Blackrock Spire",
+        confidence: "confirmed",
+      },
+      {
+        name: "Dinosaur Hide Belt",
+        itemId: 287040,
+        source: "Dropped by any enemy in Shaper's Terrace, or bought at the Auction House",
+        confidence: "confirmed",
+      },
+      {
+        name: "Stalwart Cloak",
+        itemId: 272415,
         source: "Sold by Pix Xizzix, a vendor in Stranglethorn Vale",
+        confidence: "confirmed",
+      },
+      {
+        name: "Horn of Ve'han",
+        itemId: 275736,
+        source: "Reward of the quest Work Well Done, from Tiala Whitemane in Mount Hyjal",
+        confidence: "confirmed",
+      },
+      {
+        name: "Ring of Protection",
+        itemId: 15855,
+        source: "Reward of the quest Hidden Treasures in Eastern Plaguelands",
+        confidence: "confirmed",
+      },
+      {
+        name: "Ouroboros Ring",
+        itemId: 260216,
+        source: "Reward of the quest Blackmaw Reclamation (Blackmaw Hold)",
         confidence: "confirmed",
       },
       {
@@ -912,48 +965,29 @@ export const checkpoints: readonly Checkpoint[] = [
         confidence: "confirmed",
       },
       {
-        name: "Cleansed Vilebranch Medallion",
-        itemId: 270275,
-        source: "A trinket that gets 3 times stronger in forest and grassland areas",
+        name: "Blackhand's Breadth",
+        itemId: 13965,
+        source: "Reward of the quest General Drakkisath's Demise (Upper Blackrock Spire). A trinket",
+        confidence: "confirmed",
+      },
+      {
+        name: "Idol of Brutality",
+        itemId: 23198,
+        source: "Magistrate Barthilas in Stratholme's undead side",
         confidence: "confirmed",
       },
       {
         name: "Enraged Idol",
         itemId: 272428,
-        source:
-          "Sold by Pix Xizzix, a vendor in Stranglethorn Vale. An idol (druid relic slot) that gives extra rage when you press Enrage",
-        confidence: "confirmed",
-      },
-      {
-        name: "The Unstoppable Force",
-        itemId: 19323,
-        source: "Alterac Valley battleground reward (Horde quartermaster). Two-handed mace",
-        confidence: "confirmed",
-      },
-      {
-        name: "Rune of the Guard Captain",
-        itemId: 19120,
-        source: "Horde quest reward. A trinket that gets 3 times stronger in forest and grassland areas",
-        confidence: "confirmed",
-      },
-      {
-        name: "Defiler's Leather Shoulders",
-        itemId: 20194,
-        source: "Reputation with The Defilers (Arathi Basin battleground), at Exalted",
-        confidence: "confirmed",
-      },
-      {
-        name: "Premier Beasthide PvP set",
-        itemId: 272760,
-        source: "PvP vendor. Wearing all 6 pieces gives extra Stamina, attack power and form speed",
+        source: "Sold by Pix Xizzix, a vendor in Stranglethorn Vale. Gives extra rage when you press Enrage",
         confidence: "confirmed",
       },
     ],
     tips: [
       "Your Skyborne racial Elemental Insight gives you 5% more damage against elementals. Molten Core, the first raid, is full of them.",
-      "The druid tier set bonuses on Wowhead were found in the game files and may still change.",
+      "Stamina comes first, then Defense, then armor. This gear with enchants reaches 359 Defense. At 440 a raid boss can no longer land a critical hit on you, and no gear before raids gets there.",
     ],
-    doneWhen: "You have 8% hit chance (4% from Nature's Reach plus 4% from gear) and are working toward 440 Defense",
+    doneWhen: "You have 8% hit chance (4% from Nature's Reach plus 4% from gear) and six Feralheart pieces",
   },
 ];
 
