@@ -1,10 +1,12 @@
 ---
-import { Plan } from "../features/plan/index.ts";
+import { Defense, Plan } from "../features/plan/index.ts";
 import GuideLayout from "../layouts/GuideLayout.astro";
 ---
 
 <GuideLayout slug="level-60">
   <h2>Level 60 plan</h2>
-  <p class="lead">What to work on at level 60 to get ready for raids, in order. Tick a goal when it is done: your ticks are saved in this browser. The addon shows the same list and ticks gear and profession goals by itself.</p>
+  <p class="lead">What to work on at level 60 to get ready for raids, in order. Tick a goal when it is done: your ticks are saved in this browser. The addon shows the same list and ticks gear, profession and quest goals by itself.</p>
   <Plan client:load />
+  <h2 id="defense">Defense, point by point</h2>
+  <Defense />
 </GuideLayout>

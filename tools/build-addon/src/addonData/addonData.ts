@@ -1,6 +1,7 @@
 /** Maps @btc/guide-data into the addon's data contract (see addonData.types.ts). Pure functions only. */
 import type {
   Checkpoint,
+  DefensePlan,
   Dungeon,
   DungeonQuestList,
   EmergencyButton,
@@ -225,6 +226,8 @@ export interface ContentInput {
   readonly checkpoints: readonly Checkpoint[];
   readonly dungeonList: readonly Dungeon[];
   readonly endgamePlan: EndgamePlan;
+  readonly feralheartGuide: EndgamePlan;
+  readonly defensePlan: DefensePlan;
 }
 
 export function addonDataFiles(guide: GuideInput): AddonDataFile[] {
@@ -272,6 +275,13 @@ export function addonDataFiles(guide: GuideInput): AddonDataFile[] {
       entries: { milestones: toMilestones(guide.milestones), checkpoints: toCheckpoints(guide.checkpoints) },
     },
     { file: "DungeonGuides.lua", entries: { dungeonGuides: toDungeonGuides(guide.dungeonList) } },
-    { file: "Plan.lua", entries: { plan: guide.endgamePlan.phases } },
+    {
+      file: "Plan.lua",
+      entries: {
+        plan: guide.endgamePlan.phases,
+        feralheart: guide.feralheartGuide.phases,
+        defense: guide.defensePlan,
+      },
+    },
   ];
 }

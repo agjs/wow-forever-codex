@@ -2,7 +2,7 @@
 ## Title: Bear Tank Codex
 ## Notes: The Bear Tank Codex guide in game: what to do at your level, a level 60 checklist, dungeon quests and tank guides, talents, rotation, gear and enchants, professions with the materials in your bags, and colored dungeon quests in your quest log. Type /btq or click the bear on your minimap.
 ## Author: Bear Tank Codex
-## Version: 3.1.2
+## Version: 3.2.0
 ## SavedVariables: BearTankCodexDB
 
 Core\Namespace.lua

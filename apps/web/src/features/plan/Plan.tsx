@@ -1,17 +1,24 @@
-import { endgamePlan } from "@btc/guide-data";
+import { endgamePlan, feralheartGuide } from "@btc/guide-data";
 import { WowLink } from "../../components/WowLink/index.ts";
 import { isRecordOf, storedValue, useStored } from "../../lib/storage/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { allGoals, countDone, currentPhase } from "./plan.utils.ts";
 
 const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
-/** Ticked goals of the level 60 plan, keyed by goal id. */
+/** Ticked goals of the level 60 plan and the Feralheart set guide, keyed by goal id. */
 const ticksStore = storedValue<Readonly<Record<string, boolean>>>("plan", {}, isRecordOf(isBoolean));
 
-export function Plan() {
+const PLANS = { "level-60": endgamePlan, feralheart: feralheartGuide };
+
+interface PlanProps {
+  /** Which checklist to show. Both save their ticks in the same place. */
+  readonly plan?: keyof typeof PLANS;
+}
+
+export function Plan({ plan = "level-60" }: PlanProps) {
   const [ticks, setTicks] = useStored(ticksStore);
   useWowheadRefresh();
-  const { phases, sources } = endgamePlan;
+  const { phases, sources } = PLANS[plan];
   const overall = countDone(allGoals(phases), ticks);
   const current = currentPhase(phases, ticks);
 
@@ -57,6 +64,14 @@ export function Plan() {
                         <b>{goal.text}</b>
                         <br />
                         {goal.detail}
+                        {goal.questId !== undefined && (
+                          <>
+                            {" "}
+                            <WowLink path={`quest=${goal.questId}`} className="wh">
+                              See the quest
+                            </WowLink>
+                          </>
+                        )}
                         {goal.itemId !== undefined && (
                           <>
                             {" "}

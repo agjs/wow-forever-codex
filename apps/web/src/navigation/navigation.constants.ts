@@ -42,6 +42,16 @@ export const SECTIONS: readonly Section[] = [
     legacyHash: "plan",
   },
   {
+    slug: "feralheart",
+    title: "Feralheart set",
+    icon: "inv_bracer_09",
+    group: "Play",
+    heading: "Feralheart set: the Wildheart upgrade quest chain",
+    description:
+      "Every step of the Feralheart (dungeon set 2) quest chain for a Horde druid in WoW: Forever: where the Wildheart pieces drop, where Mokvar is and what each quest asks for.",
+    legacyHash: "feralheart",
+  },
+  {
     slug: "dungeons",
     title: "Dungeons",
     icon: "inv_misc_key_03",

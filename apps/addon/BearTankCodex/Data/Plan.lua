@@ -68,7 +68,7 @@ ns.data.plan = {
       {
         id = "lw-kits",
         text = "Put Rugged Armor Kits on your chest, hands, legs and feet",
-        detail = "A Rugged Armor Kit costs 5 Rugged Leather and adds armor. You make it yourself from Leatherworking 225. Wowhead lists it as the defensive choice for all four slots.",
+        detail = "A Rugged Armor Kit costs 5 Rugged Leather and adds armor. You make it yourself from Leatherworking 225. Wowhead lists it as the defensive choice for all four slots. At Leatherworking 300, replace them with Wild Leather Armor Kits (22 Fel Leather and 3 Enchanted Leather each) when you can afford it: each gives +4 Defense and +10 Stamina.",
       },
     },
   },
@@ -167,7 +167,7 @@ ns.data.plan = {
   {
     key = "feralheart",
     title = "Feralheart set",
-    focus = "Six Feralheart pieces are best in slot, and wearing six gives 40 attack power on top. Each one is an upgrade of a Wildheart piece (the druid dungeon set) through Mokvar's quest chain in Orgrimmar, so collect the Wildheart pieces while you run the dungeons above.",
+    focus = "Six Feralheart pieces are best in slot, and wearing six gives 40 attack power on top. Each one is an upgrade of a Wildheart piece (the druid dungeon set) through Mokvar's quest chain in Orgrimmar, so collect the Wildheart pieces while you run the dungeons above. The Feralheart set page lists every quest of that chain in order.",
     goals = {
       {
         id = "feralheart-boots",
@@ -214,17 +214,34 @@ ns.data.plan = {
       {
         id = "raid-defense",
         text = "Reach 359 Defense",
-        detail = "That is what Wowhead's best-in-slot set gives with enchants. Your Defense is on the character sheet and starts at 300. At 440 a raid boss can no longer land a critical hit on you, and no gear before raids gets there, so never trade Stamina or armor for Defense.",
+        detail = "That is what Wowhead's best-in-slot set gives with the neck and wrist enchants below. Your Defense is on the character sheet and starts at 300. At 440 a raid boss can no longer land a critical hit on you. No gear before raids gets there: the most you can reach is 401. The Defense table on this page lists every point and what each one costs you.",
       },
       {
         id = "raid-enchants",
         text = "Enchant your neck, wrists and cloak",
-        detail = "Neck: Enchant Necklace - Deflection (+5 Defense). Wrists: Enchant Bracer - Superior Deflection (+9 Defense). Cloak: Enchant Cloak - Superior Defense (+70 armor). Buy the materials and ask an enchanter in trade chat.",
+        detail = "Neck: Enchant Necklace - Deflection (+5 Defense; 8 Greater Nether Essence, 2 Large Radiant Shards, 2 Dream Dust, 4 Cerulean Dye, 4 Magenta Dye). Wrists: Enchant Bracer - Superior Deflection (+9 Defense; 3 Large Brilliant Shards). Cloak: Enchant Cloak - Superior Defense (+70 armor; 8 Illusion Dust). Buy the materials and ask an enchanter in trade chat.",
       },
       {
         id = "raid-head-shoulders",
         text = "Enchant your head and shoulders",
         detail = "Head: Lesser Arcanum of Voracity. Shoulders: Chromatic Mantle of the Dawn.",
+      },
+      {
+        id = "raid-enchant-rest",
+        text = "Enchant your weapon, chest, hands and feet",
+        detail = "Weapon: Enchant 2H Weapon - Agility (+25 Agility; 10 Large Brilliant Shards, 6 Greater Eternal Essence, 14 Illusion Dust, 4 Essence of Air). Chest, hands, legs and feet: an armor kit you make yourself, the Wild Leather Armor Kit for Defense or the Rugged Armor Kit for armor. A piece holds one or the other, not both.",
+      },
+      {
+        id = "raid-attune-molten-core",
+        text = "Molten Core: do Attunement to the Core",
+        detail = "Lothos Riftwaker gives this quest. He stands inside Blackrock Mountain. Go to the Molten Core entry portal in Blackrock Depths, pick up a Core Fragment there and bring it back to him.",
+        questId = 7848,
+      },
+      {
+        id = "raid-attune-onyxia",
+        text = "Onyxia's Lair: earn the Drakefire Amulet",
+        detail = "A long chain, so start it now. Warlord Goretooth in Kargath, Badlands, at (5.8, 47.5), gives Warlord's Command: kill Highlord Omokk, War Master Voone and Overlord Wyrmthalak in Lower Blackrock Spire and loot the Important Blackrock Documents. Then, in order: Eitrigg's Wisdom (Eitrigg, in Thrall's chamber in Orgrimmar), For The Horde! (the head of Warchief Rend Blackhand, Upper Blackrock Spire), What the Wind Carries (Thrall), The Champion of the Horde (find Rexxar, who walks the roads of Desolace), The Testament of Rexxar (Myranda the Hag in the Western Plaguelands, at (50.8, 77.8)), Oculus Illusions (20 Black Dragonspawn Eyes from Blackrock Spire), Emberstrife (his den in the Wyrmbog, Dustwallow Marsh), the Test of Skulls quests (kill the drakes Scryer in Winterspring, Somnus, Chronalis at the Caverns of Time in Tanaris, and Axtroz at Grim Batol), Ascension... (back to Rexxar) and Blood of the Black Dragon Champion (kill General Drakkisath in Upper Blackrock Spire). Rexxar then gives you the Drakefire Amulet. Keep it in your bags.",
+        questId = 6602,
       },
       {
         id = "raid-consumables",
@@ -233,4 +250,378 @@ ns.data.plan = {
       },
     },
   },
+}
+
+ns.data.feralheart = {
+  {
+    key = "wildheart",
+    title = "Collect the eight Wildheart pieces",
+    focus = "Wildheart is the blue druid dungeon set. Every Feralheart piece is made by handing in the Wildheart piece for the same slot, so you need all eight. The bracers, belt and gloves can be traded: buy them at the Auction House. The other five bind to you when you loot them, so you have to win them in the dungeon. You do not have to wear them, keep them in your bank.",
+    goals = {
+      {
+        id = "fh-wh-bracers",
+        text = "Wildheart Bracers (needed first)",
+        detail = "Buy them at the Auction House. They drop from ordinary enemies in Stratholme, most often Shrieking Banshees.",
+      },
+      {
+        id = "fh-wh-belt",
+        text = "Wildheart Belt",
+        detail = "Buy it at the Auction House, or kill Quartermaster Zigris in Lower Blackrock Spire, who drops it about 1 time in 10.",
+      },
+      {
+        id = "fh-wh-gloves",
+        text = "Wildheart Gloves",
+        detail = "Buy them at the Auction House, or kill The Unforgiven in Stratholme, who drops them about 1 time in 6.",
+      },
+      {
+        id = "fh-wh-boots",
+        text = "Wildheart Boots",
+        detail = "Mother Smolderweb in Lower Blackrock Spire drops them about 1 time in 7.",
+      },
+      {
+        id = "fh-wh-spaulders",
+        text = "Wildheart Spaulders",
+        detail = "Gizrul the Slavener in Lower Blackrock Spire drops them about 1 time in 5.",
+      },
+      {
+        id = "fh-wh-kilt",
+        text = "Wildheart Kilt",
+        detail = "Baron Rivendare, the last boss of Stratholme's undead side, drops it about 1 time in 11.",
+      },
+      {
+        id = "fh-wh-cowl",
+        text = "Wildheart Cowl",
+        detail = "Darkmaster Gandling, the last boss of Scholomance, drops it about 1 time in 11.",
+      },
+      {
+        id = "fh-wh-vest",
+        text = "Wildheart Vest",
+        detail = "General Drakkisath, the last boss of Upper Blackrock Spire, drops it about 1 time in 10.",
+      },
+    },
+  },
+  {
+    key = "bracers",
+    title = "Part 1: the bracers",
+    focus = "The chain starts with Mokvar, an orc in Grommash Hold in Orgrimmar's Valley of Wisdom, at (34.6, 37.6) on the Orgrimmar map. He stands in the same hall as Thrall. You need level 58. Feralheart pieces come in several versions for healers, casters, cats and bears. The bear versions are the ones named in this guide: pick those when a quest lets you choose a reward.",
+    goals = {
+      {
+        id = "fh-earnest-proposition",
+        text = "An Earnest Proposition: get Feralheart Wristguards",
+        detail = "Mokvar gives this quest. Bring him Wildheart Bracers, 15 Silithus Venom Samples and 20 gold. The venom samples drop from creatures in Silithus. Choose Feralheart Wristguards as your reward.",
+        questId = 8913,
+        itemId = 226796,
+      },
+    },
+  },
+  {
+    key = "belt-gloves",
+    title = "Part 2: the belt and gloves",
+    focus = "Mokvar sends you to Mux Manascrambler, a goblin in Gadgetzan, Tanaris, at (52.4, 27.2). Mux builds a device that lets you see ghosts, and you pay for the parts. This part needs no dungeon. Buy the materials at the Auction House before you fly to Gadgetzan.",
+    goals = {
+      {
+        id = "fh-supernatural-device",
+        text = "A Supernatural Device",
+        detail = "Mokvar gives you a Sealed Venom Container. Take it to Mux Manascrambler in Gadgetzan.",
+        questId = 8923,
+      },
+      {
+        id = "fh-ectoplasmic-distiller",
+        text = "The Ectoplasmic Distiller",
+        detail = "Bring Mux 1 Delicate Arcanite Converter, 4 Greater Eternal Essence, 10 Stonescale Oil, 25 Volcanic Ash and 40 gold.",
+        questId = 8921,
+      },
+      {
+        id = "fh-hunting-for-ectoplasm",
+        text = "Hunting for Ectoplasm",
+        detail = "Use the Ectoplasmic Distiller near ghosts (the quest calls them incorporeal undead) to collect 12 Scorched Ectoplasms in Silithus, 12 Frozen Ectoplasms in Winterspring and 12 Stable Ectoplasms in the Eastern Plaguelands. Bring them and the Distiller back to Mux.",
+        questId = 8924,
+      },
+      {
+        id = "fh-portable-power-source",
+        text = "A Portable Power Source",
+        detail = "Kill Magma Lord Bokk in the Burning Steppes, around (36, 57), take his Magma Core and bring it to Mux.",
+        questId = 8925,
+      },
+      {
+        id = "fh-shifty-merchant",
+        text = "A Shifty Merchant",
+        detail = "Buy a Fel Elemental Rod from Vi'el, an imp in a cave at the entrance of Darkwhisper Gorge in southern Winterspring, at (58.8, 78.4). Bring it to Mux.",
+        questId = 8928,
+      },
+      {
+        id = "fh-return-to-mokvar",
+        text = "Return to Mokvar",
+        detail = "Mux gives you the Extra-Dimensional Ghost Revealer. Take it to Mokvar in Orgrimmar. Keep it afterwards: you need it for the rest of the chain.",
+        questId = 8978,
+      },
+      {
+        id = "fh-just-compensation",
+        text = "Just Compensation: get Feralheart Waistguard and Feralheart Grips",
+        detail = "Give Mokvar a Wildheart Belt and Wildheart Gloves. The Feralheart Grips have +7 Defense and 1% dodge, the Waistguard has +7 Defense.",
+        questId = 8927,
+        itemId = 226802,
+      },
+    },
+  },
+  {
+    key = "boots-legs-shoulders",
+    title = "Part 3: the boots, legs and shoulders",
+    focus = "This part needs dungeon groups for Stratholme, Dire Maul and Blackrock Depths. Anthion Harmon is a ghost outside the Stratholme entrance in the Eastern Plaguelands, at (26, 11.5). You only see him while the Extra-Dimensional Ghost Revealer is active, so use it there.",
+    goals = {
+      {
+        id = "fh-in-search-of-anthion",
+        text = "In Search of Anthion",
+        detail = "Mokvar gives this quest. Use the Extra-Dimensional Ghost Revealer at the entrance to Stratholme and talk to the ghost of Anthion Harmon.",
+        questId = 8930,
+      },
+      {
+        id = "fh-dead-mans-plea",
+        text = "Dead Man's Plea",
+        detail = "Go into Stratholme and rescue Ysida Harmon from Baron Rivendare, the last boss of the undead side.",
+        questId = 8945,
+      },
+      {
+        id = "fh-proof-of-life",
+        text = "Proof of Life",
+        detail = "Ysida gives you her locket. Take it to Anthion outside Stratholme.",
+        questId = 8946,
+      },
+      {
+        id = "fh-anthions-strange-request",
+        text = "Anthion's Strange Request",
+        detail = "Bring Anthion 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides. You make Cured Rugged Hides yourself with Leatherworking. Buy the rest at the Auction House.",
+        questId = 8947,
+      },
+      {
+        id = "fh-anthions-old-friend",
+        text = "Anthion's Old Friend",
+        detail = "Take the unfinished Banner of Provocation to Falrin Treeshaper in the Athenaeum, the library of Dire Maul.",
+        questId = 8948,
+      },
+      {
+        id = "fh-falrins-vendetta",
+        text = "Falrin's Vendetta",
+        detail = "Collect 25 Ogre Warbeads from ogres in Dire Maul or Blackrock Spire and bring them to Falrin.",
+        questId = 8949,
+      },
+      {
+        id = "fh-instigators-enchantment",
+        text = "The Instigator's Enchantment",
+        detail = "Bring Falrin 1 Jeering Spectre's Essence, 4 Dark Runes and 8 Large Brilliant Shards.",
+        questId = 8950,
+      },
+      {
+        id = "fh-the-challenge",
+        text = "The Challenge",
+        detail = "In Blackrock Depths, go to the Ring of the Law (the arena) and plant the Banner of Provocation in its center while High Justice Grimstone sentences you. Theldren and his gladiators appear: kill them, loot the amulet piece and bring it to Anthion.",
+        questId = 9015,
+      },
+      {
+        id = "fh-anthions-parting-words",
+        text = "Anthion's Parting Words: get Feralheart Treads, Legguards and Pauldrons",
+        detail = "Bring Mokvar your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders.",
+        questId = 9016,
+        itemId = 226799,
+      },
+    },
+  },
+  {
+    key = "head-chest",
+    title = "Part 4: the head and chest",
+    focus = "The last part is the longest. Bodley is a ghost inside Blackrock Mountain, near the entrance to Blackrock Spire. Like Anthion, he only shows while the Ghost Revealer is active. You summon and kill three bosses with a brazier he gives you. The last one is Lord Valthalak, in Blackrock Spire.",
+    goals = {
+      {
+        id = "fh-bodleys-unfortunate-fate",
+        text = "Bodley's Unfortunate Fate",
+        detail = "Mokvar gives this quest. Go to Blackrock Mountain, use the Ghost Revealer near the Blackrock Spire entrance and talk to Bodley.",
+        questId = 8960,
+      },
+      {
+        id = "fh-three-kings-of-flame",
+        text = "Three Kings of Flame",
+        detail = "Bring Bodley the Incendicite of Incendius (Lord Incendius in Blackrock Depths), the Ember of Emberseer (Pyroguard Emberseer in Upper Blackrock Spire), the Ash of Asharell and a Hallowed Brazier.",
+        questId = 8961,
+      },
+      {
+        id = "fh-alcaz-island",
+        text = "I See Alcaz Island In Your Future...",
+        detail = "Collect 20 Bloodkelp from the Strashaz naga on Alcaz Island and bring it to Bodley.",
+        questId = 8970,
+      },
+      {
+        id = "fh-components-of-importance",
+        text = "Components of Importance",
+        detail = "Bodley asks for one of four items, chosen at random: Druidical Remains, a Starbreeze Village Relic, a Brilliant Sword of Zealotry or Soul Ashes of the Banished. Your quest log says which one.",
+        questId = 8962,
+      },
+      {
+        id = "fh-left-piece",
+        text = "The Left Piece of Lord Valthalak's Amulet",
+        detail = "Bodley gives you a Brazier of Beckoning. Use it to summon one boss, named in your quest log, and kill it with a group: Mor Grayhoof in Blackrock Spire, Isalien in Dire Maul, Jarien and Sothos in Stratholme, or Kormok in Scholomance. Bring the amulet piece and the brazier to Bodley.",
+        questId = 8966,
+      },
+      {
+        id = "fh-more-components",
+        text = "More Components of Importance",
+        detail = "Bodley asks for another of the same four items. Your quest log says which one.",
+        questId = 8985,
+      },
+      {
+        id = "fh-right-piece",
+        text = "The Right Piece of Lord Valthalak's Amulet",
+        detail = "Summon and kill a second boss from the same list with the Brazier of Beckoning. Bring the recombined amulet and the brazier to Bodley.",
+        questId = 8989,
+      },
+      {
+        id = "fh-final-preparations",
+        text = "Final Preparations",
+        detail = "Bring Bodley 40 Blackrock Bracers and a Flask of Supreme Power.",
+        questId = 8994,
+      },
+      {
+        id = "fh-mea-culpa",
+        text = "Mea Culpa, Lord Valthalak",
+        detail = "In Blackrock Spire, use the Brazier of Beckoning to summon Lord Valthalak. Kill him, use Lord Valthalak's Amulet on his corpse, then give the amulet to his spirit.",
+        questId = 8995,
+      },
+      {
+        id = "fh-return-to-bodley",
+        text = "Return to Bodley",
+        detail = "Give the Brazier of Beckoning back to Bodley inside Blackrock Mountain.",
+        questId = 8996,
+      },
+      {
+        id = "fh-back-to-the-beginning",
+        text = "Back to the Beginning",
+        detail = "Talk to Mokvar in Grommash Hold, Orgrimmar.",
+        questId = 8998,
+      },
+      {
+        id = "fh-saving-the-best",
+        text = "Saving the Best for Last: get Feralheart Faceguard and Feralheart Armor",
+        detail = "Give Mokvar your Wildheart Cowl and Wildheart Vest. The set is complete.",
+        questId = 9007,
+        itemId = 226804,
+      },
+    },
+  },
+}
+
+ns.data.defense = {
+  base = 300,
+  cap = 440,
+  intro = "Defense is on your character sheet and starts at 300 at level 60. Every point under 440 gives a raid boss 0.04% more chance to land a critical hit on you. This is every point of Defense you can get before raids.",
+  gear = {
+    {
+      slot = "Weapon",
+      name = "Unyielding Maul",
+      defense = 11,
+      how = "Gordok Tribute chest in Dire Maul North.",
+      itemId = 18531,
+    },
+    {
+      slot = "Legs",
+      name = "Feralheart Legguards",
+      defense = 9,
+      how = "Feralheart set, part 3.",
+      itemId = 226799,
+    },
+    {
+      slot = "Shoulders",
+      name = "Feralheart Pauldrons",
+      defense = 5,
+      how = "Feralheart set, part 3.",
+      itemId = 226798,
+    },
+    {
+      slot = "Chest",
+      name = "Feralheart Armor",
+      defense = 5,
+      how = "Feralheart set, part 4.",
+      itemId = 226804,
+    },
+    {
+      slot = "Neck",
+      name = "Horn of Ve'han",
+      defense = 5,
+      how = "Quest Work Well Done, from Tiala Whitemane in Mount Hyjal.",
+      itemId = 275736,
+    },
+    {
+      slot = "Head",
+      name = "Feralheart Faceguard",
+      defense = 4,
+      how = "Feralheart set, part 4.",
+      itemId = 226801,
+    },
+    {
+      slot = "Wrists",
+      name = "Feralheart Wristguards",
+      defense = 3,
+      how = "Feralheart set, part 1.",
+      itemId = 226796,
+    },
+    {
+      slot = "Feet",
+      name = "Feralheart Treads",
+      defense = 3,
+      how = "Feralheart set, part 3.",
+      itemId = 226803,
+    },
+  },
+  enchants = {
+    {
+      slot = "Wrists",
+      name = "Enchant Bracer - Superior Deflection",
+      defense = 9,
+      how = "An enchanter needs 3 Large Brilliant Shards.",
+    },
+    {
+      slot = "Neck",
+      name = "Enchant Necklace - Deflection",
+      defense = 5,
+      how = "An enchanter needs 8 Greater Nether Essence, 2 Large Radiant Shards, 2 Dream Dust, 4 Cerulean Dye and 4 Magenta Dye.",
+    },
+  },
+  standardTotal = 359,
+  extras = {
+    {
+      slot = "Chest, legs, hands and feet",
+      name = "Wild Leather Armor Kit on all four",
+      defense = 16,
+      how = "+4 Defense and +10 Stamina each. You make it at Leatherworking 300 from 22 Fel Leather and 3 Enchanted Leather. It replaces the Rugged Armor Kit, so you give up 40 armor per piece.",
+      itemId = 279258,
+    },
+    {
+      slot = "Hands",
+      name = "Feralheart Grips",
+      defense = 7,
+      how = "Feralheart set, part 2. Also 1% dodge. It replaces the Slaghide Gauntlets, so you give up 100 armor and their random stats.",
+      itemId = 226802,
+    },
+    {
+      slot = "Waist",
+      name = "Feralheart Waistguard",
+      defense = 7,
+      how = "Feralheart set, part 2. It replaces the Dinosaur Hide Belt, so you give up about 95 armor.",
+      itemId = 226797,
+    },
+    {
+      slot = "Back",
+      name = "Redoubt Cloak",
+      defense = 7,
+      how = "Gordok Tribute chest in Dire Maul North, the same chest as the Unyielding Maul. It replaces the Stalwart Cloak, so you give up 1% hit chance and 80 armor.",
+      itemId = 18495,
+    },
+    {
+      slot = "Ring",
+      name = "Naglering",
+      defense = 5,
+      how = "Golem Lord Argelmach in Blackrock Depths drops it about 1 time in 5. It replaces the Ring of Protection, so you give up 90 armor.",
+      itemId = 11669,
+    },
+  },
+  maxTotal = 401,
+  verdict = "You cannot reach 440 before raids: the most this gear gives is 401, and raid gear closes the rest. At 359 a raid boss lands a critical hit on about 3 attacks in 100, at 401 on about 3 in 200. Raid tanks start below 440 and healers plan for it, so Stamina still comes first. Take the Wild Leather Armor Kits and the Feralheart Grips and Waistguard first: they cost you the least.",
 }

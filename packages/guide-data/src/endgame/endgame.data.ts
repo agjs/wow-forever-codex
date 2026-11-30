@@ -64,7 +64,7 @@ export const endgamePlan: EndgamePlan = {
           id: "lw-kits",
           text: "Put Rugged Armor Kits on your chest, hands, legs and feet",
           detail:
-            "A Rugged Armor Kit costs 5 Rugged Leather and adds armor. You make it yourself from Leatherworking 225. Wowhead lists it as the defensive choice for all four slots.",
+            "A Rugged Armor Kit costs 5 Rugged Leather and adds armor. You make it yourself from Leatherworking 225. Wowhead lists it as the defensive choice for all four slots. At Leatherworking 300, replace them with Wild Leather Armor Kits (22 Fel Leather and 3 Enchanted Leather each) when you can afford it: each gives +4 Defense and +10 Stamina.",
         },
       ],
     },
@@ -177,7 +177,7 @@ export const endgamePlan: EndgamePlan = {
       key: "feralheart",
       title: "Feralheart set",
       focus:
-        "Six Feralheart pieces are best in slot, and wearing six gives 40 attack power on top. Each one is an upgrade of a Wildheart piece (the druid dungeon set) through Mokvar's quest chain in Orgrimmar, so collect the Wildheart pieces while you run the dungeons above.",
+        "Six Feralheart pieces are best in slot, and wearing six gives 40 attack power on top. Each one is an upgrade of a Wildheart piece (the druid dungeon set) through Mokvar's quest chain in Orgrimmar, so collect the Wildheart pieces while you run the dungeons above. The Feralheart set page lists every quest of that chain in order.",
       goals: [
         {
           id: "feralheart-boots",
@@ -227,18 +227,38 @@ export const endgamePlan: EndgamePlan = {
           id: "raid-defense",
           text: "Reach 359 Defense",
           detail:
-            "That is what Wowhead's best-in-slot set gives with enchants. Your Defense is on the character sheet and starts at 300. At 440 a raid boss can no longer land a critical hit on you, and no gear before raids gets there, so never trade Stamina or armor for Defense.",
+            "That is what Wowhead's best-in-slot set gives with the neck and wrist enchants below. Your Defense is on the character sheet and starts at 300. At 440 a raid boss can no longer land a critical hit on you. No gear before raids gets there: the most you can reach is 401. The Defense table on this page lists every point and what each one costs you.",
         },
         {
           id: "raid-enchants",
           text: "Enchant your neck, wrists and cloak",
           detail:
-            "Neck: Enchant Necklace - Deflection (+5 Defense). Wrists: Enchant Bracer - Superior Deflection (+9 Defense). Cloak: Enchant Cloak - Superior Defense (+70 armor). Buy the materials and ask an enchanter in trade chat.",
+            "Neck: Enchant Necklace - Deflection (+5 Defense; 8 Greater Nether Essence, 2 Large Radiant Shards, 2 Dream Dust, 4 Cerulean Dye, 4 Magenta Dye). Wrists: Enchant Bracer - Superior Deflection (+9 Defense; 3 Large Brilliant Shards). Cloak: Enchant Cloak - Superior Defense (+70 armor; 8 Illusion Dust). Buy the materials and ask an enchanter in trade chat.",
         },
         {
           id: "raid-head-shoulders",
           text: "Enchant your head and shoulders",
           detail: "Head: Lesser Arcanum of Voracity. Shoulders: Chromatic Mantle of the Dawn.",
+        },
+        {
+          id: "raid-enchant-rest",
+          text: "Enchant your weapon, chest, hands and feet",
+          detail:
+            "Weapon: Enchant 2H Weapon - Agility (+25 Agility; 10 Large Brilliant Shards, 6 Greater Eternal Essence, 14 Illusion Dust, 4 Essence of Air). Chest, hands, legs and feet: an armor kit you make yourself, the Wild Leather Armor Kit for Defense or the Rugged Armor Kit for armor. A piece holds one or the other, not both.",
+        },
+        {
+          id: "raid-attune-molten-core",
+          text: "Molten Core: do Attunement to the Core",
+          detail:
+            "Lothos Riftwaker gives this quest. He stands inside Blackrock Mountain. Go to the Molten Core entry portal in Blackrock Depths, pick up a Core Fragment there and bring it back to him.",
+          questId: 7848,
+        },
+        {
+          id: "raid-attune-onyxia",
+          text: "Onyxia's Lair: earn the Drakefire Amulet",
+          detail:
+            "A long chain, so start it now. Warlord Goretooth in Kargath, Badlands, at (5.8, 47.5), gives Warlord's Command: kill Highlord Omokk, War Master Voone and Overlord Wyrmthalak in Lower Blackrock Spire and loot the Important Blackrock Documents. Then, in order: Eitrigg's Wisdom (Eitrigg, in Thrall's chamber in Orgrimmar), For The Horde! (the head of Warchief Rend Blackhand, Upper Blackrock Spire), What the Wind Carries (Thrall), The Champion of the Horde (find Rexxar, who walks the roads of Desolace), The Testament of Rexxar (Myranda the Hag in the Western Plaguelands, at (50.8, 77.8)), Oculus Illusions (20 Black Dragonspawn Eyes from Blackrock Spire), Emberstrife (his den in the Wyrmbog, Dustwallow Marsh), the Test of Skulls quests (kill the drakes Scryer in Winterspring, Somnus, Chronalis at the Caverns of Time in Tanaris, and Axtroz at Grim Batol), Ascension... (back to Rexxar) and Blood of the Black Dragon Champion (kill General Drakkisath in Upper Blackrock Spire). Rexxar then gives you the Drakefire Amulet. Keep it in your bags.",
+          questId: 6602,
         },
         {
           id: "raid-consumables",
