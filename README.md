@@ -4,7 +4,7 @@ A WoW: Forever guide for Horde characters, one class at a time, from level 10 to
 which talent to take, every dungeon, the Horde dungeon quests for 50–60, gear, enchants, professions, Camps & Crates
 and PvP. Pick your class at the top of the site; the addon picks it from the character you log in on.
 
-Classes so far: Druid (Feral bear tank) and Warlock (Affliction, leveling).
+Classes so far: Druid (Feral bear tank) and Warlock (Affliction).
 
 - **Website:** https://agjs.github.io/wow-forever-codex/
 - **In-game addon:** type `/codex`. Install or update it on Windows by pasting this into PowerShell:

@@ -1,22 +1,27 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
 import { sharedGold } from "../../gold/gold.data.ts";
+import type { GoldTip } from "../../gold/gold.types.ts";
 import { route } from "../../leveling/leveling.data.ts";
 import type { ClassGuide } from "../classes.types.ts";
 import {
   emergencyButtons,
   keybinds,
   macros,
-  mechanics,
   priorityListInfo,
   priorityLists,
   rotation,
   spells,
   statPriority,
 } from "./combat.data.ts";
+import { deepDive, mechanics } from "./deepDive.data.ts";
+import { demonAbilities } from "./demons.data.ts";
+import { endgamePlan } from "./endgame.data.ts";
+import { consumables, enchantsAt60, gear } from "./gear.data.ts";
 import { abilities, checkpoints, milestones } from "./leveling.data.ts";
 import { extraLinks, meta, sources } from "./meta.data.ts";
 import { enchanting, tailoring, warlockProfessionLinks } from "./professions.data.ts";
 import { classQuests, removedSpells } from "./quests.data.ts";
+import { racials } from "./racials.data.ts";
 import { addons, qualityOfLife } from "./setup.data.ts";
 import {
   talentFilters,
@@ -28,7 +33,15 @@ import {
   talentTreeBackgrounds,
   talentTreeNames,
 } from "./talents.data.ts";
+import { deathmistGuide } from "./tierset.data.ts";
 import { trainerCategories, trainerSpellInfo, trainerSpells } from "./trainer.data.ts";
+
+/** Mooncloth is a Tailoring recipe with a cooldown, so the route leaves it out and the Gold page says why. */
+const mooncloth: GoldTip = {
+  title: "Mooncloth has a cooldown",
+  text: "Mooncloth has a cooldown of 3.958 days, so you cannot craft it in bulk.",
+  origin: "forever",
+};
 
 /** The Orc Horde Warlock: Affliction, leveled from 10 to 60 with no respec. */
 export const warlock: ClassGuide = {
@@ -74,9 +87,9 @@ export const warlock: ClassGuide = {
   trainerCategories,
   classQuests,
   removedSpells,
+  demonAbilities,
 
-  // Not written yet: gear, enchants and consumables come in later steps.
-  gear: [],
+  gear,
   gearSlots: [
     "Head",
     "Neck",
@@ -91,11 +104,12 @@ export const warlock: ClassGuide = {
     "Ring",
     "Trinket",
     "Weapon",
+    "Off-hand",
     "Wand",
   ],
   enchantPlan: { rules: [], bands: [], sources: [] },
-  enchantsAt60: [],
-  consumables: [],
+  enchantsAt60,
+  consumables,
 
   route,
   checkpoints,
@@ -103,9 +117,22 @@ export const warlock: ClassGuide = {
   milestones,
 
   crafting: [tailoring, enchanting],
-  gold: { ...sharedGold, bands: [] },
+  gold: { ...sharedGold, general: [...sharedGold.general, mooncloth], bands: [] },
 
   addons,
   qualityOfLife,
-  racials: [],
+  racials,
+
+  endgamePlan,
+  tierSet: {
+    title: "Deathmist set",
+    icon: "inv_bracer_13",
+    heading: "Deathmist set: the Dreadmist upgrade quest chain",
+    description:
+      "Every step of the Deathmist (dungeon set) quest chain for a Horde Warlock in WoW: Forever: where the Dreadmist pieces drop, where Mokvar is and what each quest asks for.",
+    lead: "Deathmist is the upgrade of Dreadmist, the Warlock dungeon set. You collect the eight Dreadmist pieces, then an orc called Mokvar in Orgrimmar trades them for Deathmist pieces through one long quest chain in four parts. Tick a step when it is done: your ticks are saved in this browser.",
+    plan: deathmistGuide,
+  },
+
+  deepDive,
 };

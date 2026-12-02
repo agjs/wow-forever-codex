@@ -3,7 +3,6 @@
 // stat priority pages. The guide has no macros or keybinds, so those lists are empty.
 import type {
   EmergencyButton,
-  Mechanic,
   PriorityListInfo,
   PriorityStep,
   Rotation,
@@ -203,19 +202,6 @@ export const emergencyButtons: readonly EmergencyButton[] = [
     spell: "Drain Life",
     text: "If a mob turns on you, keep channeling: Drain Life heals the damage back.",
     level: 14,
-  },
-];
-
-export const mechanics: readonly Mechanic[] = [
-  {
-    title: "Breaking Fear",
-    text: "DoT ticks are small and rarely break Fear. The first hit of Immolate sometimes does, and a Shadow Bolt on the feared mob often does.",
-    source: "Zephan, Affliction leveling guide",
-  },
-  {
-    title: "Your demon in raids",
-    text: "Demons take 50% less damage from boss AoE, so the Sayaad lasts longer in raids.",
-    source: "Zephan, Affliction talent builds",
   },
 ];
 

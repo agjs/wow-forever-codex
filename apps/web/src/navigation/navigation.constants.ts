@@ -181,14 +181,15 @@ export const SECTION_DEFS: readonly SectionDef[] = [
   {
     slug: "deep-dive",
     group: "More",
-    // Only the Feral druid has the deep dive: its armor, bear form and talent math are not general.
-    classes: ["druid"],
-    text: () => ({
-      title: "Deep dive",
-      icon: "inv_misc_book_11",
-      heading: "Deep dive",
-      description:
-        "Bear tank math for WoW: Forever: armor, talent effects, stat priority and what changed from Classic.",
-    }),
+    // Only classes with deep-dive data have the page. Its blocks depend on the class (see `deepDive`).
+    text: (guide) =>
+      guide.deepDive && {
+        title: "Deep dive",
+        icon: "inv_misc_book_11",
+        heading: "Deep dive",
+        description: guide.deepDive.bearMath
+          ? "Bear tank math for WoW: Forever: armor, talent effects, stat priority and what changed from Classic."
+          : `The mechanics behind ${who(guide)} in WoW: Forever: what changed from Classic, the level 60 rotation, stat priority and every ability by level.`,
+      },
   },
 ];

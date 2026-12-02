@@ -78,6 +78,7 @@ does not have yet (level 60 plan, dungeon set, PvP, second spec) are optional; t
   level 10 so every page's full content is in the HTML for search engines, then switch to the saved level.
 - Browser state goes through `lib/storage` and is saved per character. The druid keeps the original site's `btc:`
   keys (so saved levels, ticks and quest statuses carry over); other classes use `btc:<class>:<key>`.
+- The Deep dive page shows only the blocks its class has in `ClassGuide.deepDive` (bear math is the Feral druid's; the Warlock has the mechanics and rotation).
 - Guide text renders through `<Rich>`, which links spell, item, NPC and quest names to Wowhead (`lib/wowhead`).
 - `src/styles/guide.css` is the site's design (ported from the first version). Tailwind utilities are available, its
   base reset is not loaded.

@@ -120,6 +120,26 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
     it("explains every spell the trainer teaches", () => {
       for (const spell of guide.trainerSpells) expect(guide.trainerSpellInfo[spell.name], spell.name).toBeDefined();
     });
+
+    it("gives every class quest a level and at least one step", () => {
+      for (const quest of guide.classQuests.quests) {
+        expect(quest.level, quest.name).toBeGreaterThan(0);
+        expect(quest.steps.length, quest.name).toBeGreaterThan(0);
+      }
+    });
+
+    it("gives every demon grimoire a required level and item id", () => {
+      for (const grimoire of guide.demonAbilities?.grimoires ?? []) {
+        expect(grimoire.requiredLevel, grimoire.name).toBeGreaterThan(0);
+        expect(grimoire.itemId, grimoire.name).toBeGreaterThan(0);
+      }
+    });
+
+    it("places every grimoire vendor with map coordinates", () => {
+      for (const grimoire of guide.demonAbilities?.grimoires ?? []) {
+        if (grimoire.vendor) expect(grimoire.vendor.where, grimoire.name).toMatch(/\(\d+(\.\d+)?, \d+(\.\d+)?\)$/);
+      }
+    });
   });
 
   describe("road to 60", () => {
@@ -169,6 +189,14 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
   describe("gear", () => {
     it("only lists items for slots the class fills", () => {
       for (const item of guide.gear) expect(guide.gearSlots, item.name).toContain(item.slot);
+    });
+
+    it("gives every item a Wowhead item id and a quality from 1 to 5", () => {
+      for (const item of guide.gear) {
+        expect(item.itemId, item.name).toBeGreaterThan(0);
+        expect(item.quality, item.name).toBeGreaterThanOrEqual(1);
+        expect(item.quality, item.name).toBeLessThanOrEqual(5);
+      }
     });
   });
 

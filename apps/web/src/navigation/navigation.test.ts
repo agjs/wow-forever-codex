@@ -111,8 +111,10 @@ describe("class switcher", () => {
 });
 
 describe("deep dive", () => {
-  it("is only for the druid", () => {
+  it("is offered to every class that has deep-dive data", () => {
     const entry = SECTION_DEFS.find((def) => def.slug === "deep-dive");
-    expect(entry?.classes).toEqual(["druid"]);
+    expect(entry?.classes).toBeUndefined();
+    expect(sectionFor(classGuides.druid, "deep-dive")).toBeDefined();
+    expect(sectionFor(classGuides.warlock, "deep-dive")).toBeDefined();
   });
 });

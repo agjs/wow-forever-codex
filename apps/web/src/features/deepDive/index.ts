@@ -5,6 +5,7 @@ export {
   EnchantsAndConsumables,
   Mechanics,
   Racials,
+  RotationExplained,
   Sources,
   StatPriority,
   TalentMatrix,

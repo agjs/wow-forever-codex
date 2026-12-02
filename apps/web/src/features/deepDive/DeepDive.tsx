@@ -1,3 +1,4 @@
+import type { Mechanic } from "@codex/guide-data";
 import { useState } from "react";
 import { Rich } from "../../components/Rich/index.ts";
 import { useGuide, withCharacter } from "../../lib/character/index.ts";
@@ -160,11 +161,10 @@ function KeyValues({ items }: { readonly items: readonly { readonly name: string
   );
 }
 
-function MechanicsView() {
-  const { mechanics } = useGuide();
+function MechanicList({ items }: { readonly items: readonly Mechanic[] }) {
   return (
     <ul className="kv">
-      {mechanics.map((m) => (
+      {items.map((m) => (
         <li key={m.title}>
           <b>{m.title}</b>
           <Rich text={m.text} /> <span className="small muted">({m.source})</span>
@@ -172,6 +172,16 @@ function MechanicsView() {
       ))}
     </ul>
   );
+}
+
+function MechanicsView() {
+  const { mechanics } = useGuide();
+  return <MechanicList items={mechanics} />;
+}
+
+function RotationExplainedView() {
+  const { deepDive } = useGuide();
+  return <MechanicList items={deepDive?.rotation ?? []} />;
 }
 
 function StatPriorityView() {
@@ -264,6 +274,7 @@ export const DerivedStats = withCharacter(DerivedStatsView);
 export const ArmorCalculator = withCharacter(ArmorCalculatorView);
 export const TalentMatrix = withCharacter(TalentMatrixView);
 export const Mechanics = withCharacter(MechanicsView);
+export const RotationExplained = withCharacter(RotationExplainedView);
 export const StatPriority = withCharacter(StatPriorityView);
 export const EnchantsAndConsumables = withCharacter(EnchantsAndConsumablesView);
 export const Racials = withCharacter(RacialsView);

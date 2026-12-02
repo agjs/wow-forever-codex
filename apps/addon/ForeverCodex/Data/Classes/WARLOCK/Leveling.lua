@@ -169,7 +169,7 @@ data.milestones = {
     level = 30,
     title = "Felhunter quests",
     icon = "spell_shadow_enslavedemon",
-    text = "The Felhunter chain starts with Gan'rul Bloodeye and ends with Strahad Farsan in Ratchet. From 30, Drain Life is your filler.",
+    text = "The Felhunter chain starts with Strahad Farsan in Ratchet, goes to the Undercity for Jorah Annison, and ends back in Ratchet. From 30, Drain Life is your filler.",
   },
   {
     level = 37,
@@ -182,6 +182,24 @@ data.milestones = {
     title = "Wrack",
     icon = "ability_deathknight_hemorrhagicfever",
     text = "Wrack is the core of the level 60 rotation. Take it at 47 with the rest of the build.",
+  },
+  {
+    level = 40,
+    title = "Felsteed",
+    icon = "ability_mount_whitedirewolf",
+    text = "Learn the Felsteed summon from Strahad Farsan in Ratchet (62.5, 35.5) with quest 4490. It is your mount from level 40.",
+  },
+  {
+    level = 50,
+    title = "Infernal quests",
+    icon = "spell_shadow_summoninfernal",
+    text = "The Infernal quests start with Niby the Almighty in Felwood (41.5, 44.8). They end with Kroshius' Infernal Core.",
+  },
+  {
+    level = 60,
+    title = "Dreadsteed quests",
+    icon = "ability_mount_whitedirewolf",
+    text = "The Dreadsteed quests start with Gorzeeki Wildeyes in the Burning Steppes (12.5, 31.5). The Level 60 plan lists every step.",
   },
   {
     level = 60,
@@ -199,7 +217,13 @@ data.checkpoints = {
     where = "Durotar and Orgrimmar. The Voidwalker quests start with Ophek in Durotar (54.2, 41.2). He sends you to Gan'rul Bloodeye in Orgrimmar (48.2, 45.4), who has you summon the demon.",
     doneWhen = "You have the Voidwalker from quest 1504, and you have trained Drain Soul and Demon Skin.",
     tips = { "Sell your starting gear and food at login. The guide says that pays for rank 1 Immolate at level 1, which costs 10 copper.", "Keep your demon alive between pulls. The guide says a bandage or a resummon is usually better than Health Funnel.", "Bind your DoTs and Fear to focus targeting, so you can cast them on a mob without changing target." },
-    items = {},
+    items = {
+      {
+        name = "Shadow Boots",
+        itemId = 253895,
+        source = "Crafted with Tailoring",
+      },
+    },
   },
   {
     lo = 13,
@@ -208,7 +232,23 @@ data.checkpoints = {
     where = "No zone route for an Orc Warlock is written yet. Quest where you like, and use the wand as your filler until level 30.",
     doneWhen = "You have trained Drain Life and Corruption rank 2, and you have a wand.",
     tips = { "Get a wand: the guide suggests a Lesser Magic Wand (level 5) or a Greater Magic Wand (level 13), from the Auction House or an Enchanter.", "Life Tap whenever you have health to spare. Don't sit at full health with mana missing.", "Fear lasts up to 10 seconds, and its range is 20 yards." },
-    items = {},
+    items = {
+      {
+        name = "Filigreed Shadow Gown",
+        itemId = 253907,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Shadow Gloves",
+        itemId = 253919,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Shadow Sash",
+        itemId = 253931,
+        source = "Crafted with Tailoring",
+      },
+    },
   },
   {
     lo = 20,
@@ -217,16 +257,53 @@ data.checkpoints = {
     where = "The Succubus quests run from Orgrimmar to the Cleft of Shadow, the Crossroads, Malaka'jin, Camp Taurajo and the Barrens, and back to Gan'rul Bloodeye in Orgrimmar.",
     doneWhen = "The Succubus quests are done, and you have Curse of the Elements rank 1.",
     tips = { "Skip Soothing Kiss and Lesser Invisibility while leveling, as the guide says.", "Keep your demon alive: a fresh Succubus costs a Soul Shard.", "Use rank 1 Drain Soul to finish mobs. A kill under it gives you a Soul Shard." },
-    items = {},
+    items = {
+      {
+        name = "Shadow Circlet",
+        itemId = 253955,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Filigreed Shadow Leggings",
+        itemId = 253943,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Shadow Gown",
+        itemId = 253967,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Filigreed Shadow Circlet",
+        itemId = 253981,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Shadow Leggings",
+        itemId = 253993,
+        source = "Crafted with Tailoring",
+      },
+    },
   },
   {
     lo = 30,
     hi = 37,
     title = "Felhunter and Drain Life as your filler",
-    where = "Felhunter quests: Strahad Farsan in Ratchet (quests 2996 and 1795), and Jorah Annison in the Undercity (quest 1803).",
+    where = "Felhunter quests: Strahad Farsan in Ratchet (quests 2996, 1805 and 1795), and Jorah Annison in the Undercity (quests 1801 and 1803).",
     doneWhen = "You have the Felhunter from quest 1795, and Drain Life rank 3 is trained.",
     tips = { "From level 30, Drain Life (rank 3 or higher) is your filler. Use it on most pulls.", "The Felhunter chain goes Ratchet, then the Undercity for Jorah Annison, then back to Ratchet.", "The guide lists Subjugate Demon grimoires to buy at levels 30, 44 and 58 for your demon." },
-    items = {},
+    items = {
+      {
+        name = "Black Slippers",
+        itemId = 254007,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Black Handwraps",
+        itemId = 254027,
+        source = "Crafted with Tailoring",
+      },
+    },
   },
   {
     lo = 38,
@@ -234,8 +311,24 @@ data.checkpoints = {
     title = "Soul Siphon and Shadow Mastery",
     where = "No zone route for an Orc Warlock is written yet. Quest where you like.",
     doneWhen = "Soul Siphon is at rank 3, Shadow Mastery is at rank 5, and you have Death Coil.",
-    tips = { "Howl of Terror (level 40) and Death Coil (level 42) are your emergency buttons. Keep them on your bars.", "Curse of the Elements rank 3 is the one the guide casts first from level 40.", "Don't clip DoTs and don't put the whole set on a mob that is about to die." },
-    items = {},
+    tips = { "Howl of Terror (level 40) and Death Coil (level 42) are your emergency buttons. Keep them on your bars.", "Curse of the Elements rank 3 is the one the guide casts first from level 40.", "Don't clip DoTs and don't put the whole set on a mob that is about to die.", "Level 40: the Felsteed quest (4490) from Strahad Farsan in Ratchet (62.5, 35.5) teaches the Felsteed summon, your mount." },
+    items = {
+      {
+        name = "Black Cord",
+        itemId = 254043,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Netherpearl Shoulders",
+        itemId = 254055,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Netherpearl Cuffs",
+        itemId = 254067,
+        source = "Crafted with Tailoring",
+      },
+    },
   },
   {
     lo = 47,
@@ -243,16 +336,32 @@ data.checkpoints = {
     title = "Wrack",
     where = "No zone route for an Orc Warlock is written yet. Quest where you like.",
     doneWhen = "You have Wrack and Siphon Life, and Malevolence is at rank 5.",
-    tips = { "Wrack needs Siphon Life and 30 points in Affliction. The guide takes it at 47, the first level where that is possible without giving up Demonology points.", "Malevolence is a core talent in the guide: five points, from 48 to 52.", "Wrack is a channel. Stop it when something higher on the level 60 list is due." },
-    items = {},
+    tips = { "Wrack needs Siphon Life and 30 points in Affliction. The guide takes it at 47, the first level where that is possible without giving up Demonology points.", "Malevolence is a core talent in the guide: five points, from 48 to 52.", "Wrack is a channel. Stop it when something higher on the level 60 list is due.", "Level 50: the Infernal quests start with Niby the Almighty in Felwood (41.5, 44.8)." },
+    items = {
+      {
+        name = "Black Waistcord",
+        itemId = 254087,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Black Gloves",
+        itemId = 254101,
+        source = "Crafted with Tailoring",
+      },
+      {
+        name = "Black Sandals",
+        itemId = 254113,
+        source = "Crafted with Tailoring",
+      },
+    },
   },
   {
     lo = 53,
     hi = 60,
     title = "Fel Concentration, Nightfall and level 60",
-    where = "Level 60 rotation: see the Rotation page. The guide's level 60 build is the Wrack build.",
+    where = "Level 60 rotation: see the Rotation page. The guide's level 60 build is the Wrack build. The Level 60 plan lists the Dreadsteed quests, Tailoring and Enchanting to 300, the vendor pieces and the dungeons, in order.",
     doneWhen = "You are level 60 with all 51 talent points spent in the order on the Talents page.",
-    tips = { "Bane of Agony on every fight. Never Bane of Doom, the guide says.", "Amplify Curse goes on Bane of Agony, and the guide says to keep Corruption and Siphon Life refreshed.", "Keep your health and mana up with Life Tap right after a full Wrack, when mana is below about 40%." },
+    tips = { "Bane of Agony on every fight. Never Bane of Doom, the guide says.", "Amplify Curse goes on Bane of Agony, and the guide says to keep Corruption and Siphon Life refreshed.", "Keep your health and mana up with Life Tap right after a full Wrack, when mana is below about 40%.", "Level 60: the Dreadsteed quests start with Gorzeeki Wildeyes in the Burning Steppes (12.5, 31.5). Start them on the Level 60 plan." },
     items = {},
   },
 }

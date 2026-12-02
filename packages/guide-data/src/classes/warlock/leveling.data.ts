@@ -1,6 +1,7 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
 // Checkpoints follow the verified talent order (talents.data.ts), trainer levels (trainer.data.ts) and the demon
-// quests (quests.data.ts). Zones are only named where the quest text names them.
+// quests (quests.data.ts). Zones are only named where the quest text names them. Crafted items are the Tailoring
+// pieces from gear.data.ts, placed in the band of their required level.
 import type { Ability, Checkpoint, Milestone } from "../../leveling/leveling.types.ts";
 
 export const checkpoints: readonly Checkpoint[] = [
@@ -12,7 +13,7 @@ export const checkpoints: readonly Checkpoint[] = [
     talents: "Improved Corruption, ranks 1 to 3 (levels 10 to 12)",
     train:
       "At 10: Drain Soul (3 silver), Create Healthstone (3 silver), Demon Skin rank 2 (3 silver), Immolate rank 2 (3 silver). At 12: Curse of Weakness rank 2 (6 silver), Shadow Bolt rank 3 (6 silver), Health Funnel (6 silver).",
-    items: [],
+    items: [{ name: "Shadow Boots", itemId: 253895, source: "Crafted with Tailoring", confidence: "confirmed" }],
     tips: [
       "Sell your starting gear and food at login. The guide says that pays for rank 1 Immolate at level 1, which costs 10 copper.",
       "Keep your demon alive between pulls. The guide says a bandage or a resummon is usually better than Health Funnel.",
@@ -29,7 +30,11 @@ export const checkpoints: readonly Checkpoint[] = [
       "Improved Corruption, ranks 4 and 5 (13 and 14); Suppression, ranks 1 to 3 (15 to 17); Unholy Power, ranks 1 and 2 (18 and 19)",
     train:
       "At 14: Corruption rank 2 (9 silver), Drain Life (9 silver), Curse of Recklessness (9 silver). At 16: Life Tap rank 2 (12 silver), Unending Breath (12 silver). At 18: Bane of Agony rank 2 (15 silver), Searing Pain (15 silver), Create Soulstone (15 silver).",
-    items: [],
+    items: [
+      { name: "Filigreed Shadow Gown", itemId: 253907, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Shadow Gloves", itemId: 253919, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Shadow Sash", itemId: 253931, source: "Crafted with Tailoring", confidence: "confirmed" },
+    ],
     tips: [
       "Get a wand: the guide suggests a Lesser Magic Wand (level 5) or a Greater Magic Wand (level 13), from the Auction House or an Enchanter.",
       "Life Tap whenever you have health to spare. Don't sit at full health with mana missing.",
@@ -46,7 +51,13 @@ export const checkpoints: readonly Checkpoint[] = [
       "Unholy Power, ranks 3 to 5 (20 to 22); Demonic Energies, ranks 1 and 2 (23 and 24); Improved Drains, ranks 1 to 3 (25 to 27); Amplify Curse (28); Improved Bane of Agony, rank 1 (29)",
     train:
       "At 20: Shadow Bolt rank 4 (20 silver), Immolate rank 3 (20 silver), Health Funnel rank 2 (20 silver), Curse of the Elements rank 1 (26 silver, 31 copper), Rain of Fire (20 silver), Ritual of Summoning (20 silver), Demon Armor rank 1 (20 silver). At 22: Eye of Kilrogg, Create Healthstone rank 2, Curse of Weakness rank 3, Drain Life rank 2. At 24: Drain Mana, Sense Demons, Corruption rank 3, Drain Soul rank 2 (30 silver).",
-    items: [],
+    items: [
+      { name: "Shadow Circlet", itemId: 253955, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Filigreed Shadow Leggings", itemId: 253943, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Shadow Gown", itemId: 253967, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Filigreed Shadow Circlet", itemId: 253981, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Shadow Leggings", itemId: 253993, source: "Crafted with Tailoring", confidence: "confirmed" },
+    ],
     tips: [
       "Skip Soothing Kiss and Lesser Invisibility while leveling, as the guide says.",
       "Keep your demon alive: a fresh Succubus costs a Soul Shard.",
@@ -58,12 +69,15 @@ export const checkpoints: readonly Checkpoint[] = [
     levels: { min: 30, max: 37 },
     title: "Felhunter and Drain Life as your filler",
     where:
-      "Felhunter quests: Strahad Farsan in Ratchet (quests 2996 and 1795), and Jorah Annison in the Undercity (quest 1803).",
+      "Felhunter quests: Strahad Farsan in Ratchet (quests 2996, 1805 and 1795), and Jorah Annison in the Undercity (quests 1801 and 1803).",
     talents:
       "Improved Bane of Agony, rank 2 (30); Suppression, ranks 4 and 5 (31 and 32); Pandemic, ranks 1 to 3 (33 to 35); Improved Life Tap, rank 1 (36); Siphon Life (37)",
     train:
       "At 30: Demon Armor rank 2 (60 silver), Subjugate Demon (60 silver), Curse of the Elements rank 2, Hellfire (60 silver), Create Soulstone rank 2, Immolate rank 4, Drain Life rank 3 (60 silver). At 32: Conflagrate rank 2, Shadowburn rank 3, Fear rank 2, Shadow Ward, Curse of Weakness rank 4. At 34: Searing Pain rank 3, Create Healthstone rank 3, Rain of Fire rank 2, Drain Mana rank 2, Corruption rank 4. At 36: Life Tap rank 4, Create Firestone rank 2, Create Spellstone, Health Funnel rank 4, Shadow Bolt rank 6.",
-    items: [],
+    items: [
+      { name: "Black Slippers", itemId: 254007, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Black Handwraps", itemId: 254027, source: "Crafted with Tailoring", confidence: "confirmed" },
+    ],
     tips: [
       "From level 30, Drain Life (rank 3 or higher) is your filler. Use it on most pulls.",
       "The Felhunter chain goes Ratchet, then the Undercity for Jorah Annison, then back to Ratchet.",
@@ -79,11 +93,16 @@ export const checkpoints: readonly Checkpoint[] = [
       "Siphon Life rank 1 (already taken at 37); Soul Siphon, ranks 1 to 3 (38 to 40); Improved Life Tap, rank 2 (41); Shadow Mastery, ranks 1 to 5 (42 to 46)",
     train:
       "At 38: Bane of Agony rank 4, Siphon Life rank 2, Detect Invisibility rank 2, Drain Life rank 4, Drain Soul rank 3. At 40: Immolate rank 5, Demon Armor rank 3, Curse of the Elements rank 3 (1 gold, 47 silver, 36 copper), Conflagrate rank 3, Shadowburn rank 4, Create Soulstone rank 3, Howl of Terror. At 42: Hellfire rank 2, Curse of Weakness rank 5, Shadow Ward rank 2, Searing Pain rank 4, Death Coil, Curse of Recklessness rank 3. At 44: Shadow Bolt rank 7, Corruption rank 5, Health Funnel rank 5, Drain Mana rank 3, Subjugate Demon rank 2. At 46: Life Tap rank 5 (130 silver), Drain Life rank 5 (130 silver), Rain of Fire rank 3, Create Healthstone rank 4, Create Firestone rank 3.",
-    items: [],
+    items: [
+      { name: "Black Cord", itemId: 254043, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Netherpearl Shoulders", itemId: 254055, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Netherpearl Cuffs", itemId: 254067, source: "Crafted with Tailoring", confidence: "confirmed" },
+    ],
     tips: [
       "Howl of Terror (level 40) and Death Coil (level 42) are your emergency buttons. Keep them on your bars.",
       "Curse of the Elements rank 3 is the one the guide casts first from level 40.",
       "Don't clip DoTs and don't put the whole set on a mob that is about to die.",
+      "Level 40: the Felsteed quest (4490) from Strahad Farsan in Ratchet (62.5, 35.5) teaches the Felsteed summon, your mount.",
     ],
     doneWhen: "Soul Siphon is at rank 3, Shadow Mastery is at rank 5, and you have Death Coil.",
   },
@@ -94,18 +113,24 @@ export const checkpoints: readonly Checkpoint[] = [
     talents: "Wrack (47); Malevolence, ranks 1 to 5 (48 to 52)",
     train:
       "At 48: Bane of Agony rank 5, Create Spellstone rank 2, Banish, Shadowburn rank 5, Siphon Life rank 3, Conflagrate rank 4, Soul Fire. At 50: Immolate rank 6, Curse of Tongues, Demon Armor rank 4, Detect Invisibility rank 3, Incinerate rank 2, Curse of the Elements rank 4, Searing Pain rank 5, Death Coil rank 2, Create Soulstone rank 4. At 52: Shadow Bolt rank 8, Drain Soul rank 4, Health Funnel rank 6, Curse of Weakness rank 6, Shadow Ward rank 3.",
-    items: [],
+    items: [
+      { name: "Black Waistcord", itemId: 254087, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Black Gloves", itemId: 254101, source: "Crafted with Tailoring", confidence: "confirmed" },
+      { name: "Black Sandals", itemId: 254113, source: "Crafted with Tailoring", confidence: "confirmed" },
+    ],
     tips: [
       "Wrack needs Siphon Life and 30 points in Affliction. The guide takes it at 47, the first level where that is possible without giving up Demonology points.",
       "Malevolence is a core talent in the guide: five points, from 48 to 52.",
       "Wrack is a channel. Stop it when something higher on the level 60 list is due.",
+      "Level 50: the Infernal quests start with Niby the Almighty in Felwood (41.5, 44.8).",
     ],
     doneWhen: "You have Wrack and Siphon Life, and Malevolence is at rank 5.",
   },
   {
     levels: { min: 53, max: 60 },
     title: "Fel Concentration, Nightfall and level 60",
-    where: "Level 60 rotation: see the Rotation page. The guide's level 60 build is the Wrack build.",
+    where:
+      "Level 60 rotation: see the Rotation page. The guide's level 60 build is the Wrack build. The Level 60 plan lists the Dreadsteed quests, Tailoring and Enchanting to 300, the vendor pieces and the dungeons, in order.",
     talents:
       "Fel Concentration, ranks 1 to 3 (53 to 55); Nightfall, ranks 1 and 2 (56 and 57); Improved Shadow Bolt, ranks 1 to 3 (58 to 60)",
     train:
@@ -115,6 +140,7 @@ export const checkpoints: readonly Checkpoint[] = [
       "Bane of Agony on every fight. Never Bane of Doom, the guide says.",
       "Amplify Curse goes on Bane of Agony, and the guide says to keep Corruption and Siphon Life refreshed.",
       "Keep your health and mana up with Life Tap right after a full Wrack, when mana is below about 40%.",
+      "Level 60: the Dreadsteed quests start with Gorzeeki Wildeyes in the Burning Steppes (12.5, 31.5). Start them on the Level 60 plan.",
     ],
     doneWhen: "You are level 60 with all 51 talent points spent in the order on the Talents page.",
   },
@@ -249,7 +275,7 @@ export const milestones: readonly Milestone[] = [
     level: 30,
     title: "Felhunter quests",
     icon: "spell_shadow_enslavedemon",
-    text: "The Felhunter chain starts with Gan'rul Bloodeye and ends with Strahad Farsan in Ratchet. From 30, Drain Life is your filler.",
+    text: "The Felhunter chain starts with Strahad Farsan in Ratchet, goes to the Undercity for Jorah Annison, and ends back in Ratchet. From 30, Drain Life is your filler.",
   },
   {
     level: 37,
@@ -262,6 +288,24 @@ export const milestones: readonly Milestone[] = [
     title: "Wrack",
     icon: "ability_deathknight_hemorrhagicfever",
     text: "Wrack is the core of the level 60 rotation. Take it at 47 with the rest of the build.",
+  },
+  {
+    level: 40,
+    title: "Felsteed",
+    icon: "ability_mount_whitedirewolf",
+    text: "Learn the Felsteed summon from Strahad Farsan in Ratchet (62.5, 35.5) with quest 4490. It is your mount from level 40.",
+  },
+  {
+    level: 50,
+    title: "Infernal quests",
+    icon: "spell_shadow_summoninfernal",
+    text: "The Infernal quests start with Niby the Almighty in Felwood (41.5, 44.8). They end with Kroshius' Infernal Core.",
+  },
+  {
+    level: 60,
+    title: "Dreadsteed quests",
+    icon: "ability_mount_whitedirewolf",
+    text: "The Dreadsteed quests start with Gorzeeki Wildeyes in the Burning Steppes (12.5, 31.5). The Level 60 plan lists every step.",
   },
   {
     level: 60,

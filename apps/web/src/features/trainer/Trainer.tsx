@@ -1,6 +1,7 @@
 import type { ClassQuest, TrainerSpell } from "@codex/guide-data";
 import { HiddenNote } from "../../components/HiddenNote/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
+import { SourceList } from "../../components/SourceList/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
 import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import { formatMoney } from "../../lib/format/index.ts";
@@ -79,6 +80,36 @@ function ClassQuests({ level }: { readonly level: number }) {
   );
 }
 
+/** Demon grimoires: the abilities a demon learns from a grimoire read while it is summoned. */
+function DemonAbilities() {
+  const guide = useGuide();
+  const demons = guide.demonAbilities;
+  if (!demons) return null;
+  return (
+    <div>
+      <h3>Demon abilities</h3>
+      <p>{demons.intro}</p>
+      <ul className="notes">
+        {demons.grimoires.map((grimoire) => (
+          <li key={grimoire.itemId}>
+            <b>
+              <WowLink path={`item=${grimoire.itemId}`}>{grimoire.name}</WowLink>
+            </b>
+            <span>
+              {grimoire.demon}: {grimoire.ability}
+              {grimoire.rank !== null ? ` (rank ${grimoire.rank})` : ""}. Requires level {grimoire.requiredLevel}.
+              {grimoire.vendor
+                ? ` Buy it from ${grimoire.vendor.name} in ${grimoire.vendor.where} for ${grimoire.vendor.price}.`
+                : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <SourceList sources={demons.sources} />
+    </div>
+  );
+}
+
 /** The trainer page: class quests, then the spells the trainer teaches at each level from yours on. */
 function TrainerPage() {
   const guide = useGuide();
@@ -91,6 +122,7 @@ function TrainerPage() {
     <>
       <p className="lead">{guide.pageCopy.trainerLead}</p>
       <ClassQuests level={level} />
+      <DemonAbilities />
       <h3>New spells by level</h3>
       <div className="trainer-list">
         <HiddenNote count={total - levels.length} what="trainer levels are" />

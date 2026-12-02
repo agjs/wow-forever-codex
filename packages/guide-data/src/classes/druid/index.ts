@@ -12,6 +12,7 @@ import {
   spells,
   statPriority,
 } from "./combat.data.ts";
+import { deepDive } from "./deepDive.data.ts";
 import { defensePlan } from "./defense.data.ts";
 import { dungeonNotes } from "./dungeons.data.ts";
 import { endgamePlan } from "./endgame.data.ts";
@@ -127,6 +128,8 @@ export const druid: ClassGuide = {
     plan: feralheartGuide,
   },
   defensePlan,
+
+  deepDive,
 
   pvp,
   pvpLinks,

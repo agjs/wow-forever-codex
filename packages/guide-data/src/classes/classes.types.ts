@@ -10,7 +10,7 @@ import type {
   SpellInfo,
   StatPriority,
 } from "../combat/combat.types.ts";
-import type { Source, WowheadLinks } from "../common/index.ts";
+import type { Source, TitledText, WowheadLinks } from "../common/index.ts";
 import type { DungeonNotes } from "../dungeons/dungeons.types.ts";
 import type { DefensePlan, EndgamePlan, TierSet } from "../endgame/endgame.types.ts";
 import type { Consumable, EnchantPlan, GearItem, SlotEnchant } from "../gear/gear.types.ts";
@@ -29,7 +29,13 @@ import type {
   TalentTreeBackgrounds,
   TalentTreeNames,
 } from "../talents/talents.types.ts";
-import type { ClassQuests, RemovedSpell, TrainerSpell, TrainerSpellInfo } from "../trainer/trainer.types.ts";
+import type {
+  ClassQuests,
+  DemonAbilities,
+  RemovedSpell,
+  TrainerSpell,
+  TrainerSpellInfo,
+} from "../trainer/trainer.types.ts";
 
 /** The classes the codex has a guide for. Also the first part of each class page's address. */
 export type ClassKey = "druid" | "warlock";
@@ -50,6 +56,16 @@ export interface ClassPageCopy {
 /** A class the codex does not have a guide for yet. */
 export interface UpcomingClass {
   readonly className: string;
+}
+
+/** The Deep dive page's class-only blocks. A class without a block leaves it out of its page. */
+export interface DeepDiveInfo {
+  /** Show the bear armor calculator, the derived stats and the talent-to-spell table. Only the Feral druid's math. */
+  readonly bearMath: boolean;
+  /** Profession and account notes, one block. Empty when the class has none. */
+  readonly professions: readonly TitledText[];
+  /** How the level 60 rotation works, step by step. Empty when the class has no explanation. */
+  readonly rotation: readonly Mechanic[];
 }
 
 /**
@@ -109,6 +125,8 @@ export interface ClassGuide {
   readonly trainerCategories: Readonly<Record<string, string>>;
   readonly classQuests: ClassQuests;
   readonly removedSpells: readonly RemovedSpell[];
+  /** Demon abilities taught by grimoires. Missing for a class without demons. */
+  readonly demonAbilities?: DemonAbilities;
 
   // Gear
   readonly gear: readonly GearItem[];
@@ -144,6 +162,9 @@ export interface ClassGuide {
   readonly endgamePlan?: EndgamePlan;
   readonly tierSet?: TierSet;
   readonly defensePlan?: DefensePlan;
+
+  // Deep dive
+  readonly deepDive?: DeepDiveInfo;
 
   // PvP
   readonly pvp?: Pvp;

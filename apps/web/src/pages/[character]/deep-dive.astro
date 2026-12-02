@@ -1,4 +1,5 @@
 ---
+import { classGuides } from "@codex/guide-data";
 import {
   Abilities,
   ArmorCalculator,
@@ -6,6 +7,7 @@ import {
   EnchantsAndConsumables,
   Mechanics,
   Racials,
+  RotationExplained,
   Sources,
   StatPriority,
   TalentMatrix,
@@ -19,43 +21,69 @@ export function getStaticPaths() {
 }
 
 const character = characterOf(Astro.params.character);
+const guide = classGuides[character];
+const deepDive = guide.deepDive;
+// Each block appears only for a class that has its data. The bear math is the Feral druid's.
+const bearMath = deepDive?.bearMath ?? false;
+const professions = deepDive?.professions ?? [];
 ---
 
 <GuideLayout character={character} slug="deep-dive">
   <p class="lead">The math and the details. Everything here is optional.</p>
-  <details class="dd" open>
-    <summary>Your numbers at this level</summary>
-    <p class="small muted">Worked out from the talents you have at your level. Multipliers stack.</p>
-    <DerivedStats client:load character={character} />
-  </details>
-  <details class="dd"><summary>What changed from Classic</summary><Mechanics character={character} /></details>
+  {
+    bearMath && (
+      <details class="dd" open>
+        <summary>Your numbers at this level</summary>
+        <p class="small muted">Worked out from the talents you have at your level. Multipliers stack.</p>
+        <DerivedStats client:load character={character} />
+      </details>
+    )
+  }
+  {
+    guide.mechanics.length > 0 && (
+      <details class="dd">
+        <summary>What changed from Classic</summary>
+        <Mechanics character={character} />
+      </details>
+    )
+  }
   <details class="dd"><summary>Stat priority</summary><StatPriority character={character} /></details>
-  <details class="dd"><summary>Armor calculator</summary><ArmorCalculator client:visible character={character} /></details>
-  <details class="dd"><summary>Talent ↔ spell table (all effects)</summary><TalentMatrix character={character} /></details>
-  <details class="dd"><summary>Enchants &amp; consumables</summary><EnchantsAndConsumables character={character} /></details>
-  <details class="dd">
-    <summary>Professions, camping, Legacy points</summary>
-    <ul class="kv">
-      <li>
-        <b>While leveling</b>Leatherworking and Skinning. Skin the animals you kill, then make your own leather armor,
-        armor kits, and later the Wolfshead Helm and the Warbear pieces.
-      </li>
-      <li>
-        <b>At 60</b>Many tanks switch to Engineering plus Leatherworking. Engineering bombs (Sapper Charges) reportedly
-        work in bear form in Forever.
-      </li>
-      <li><b>Always</b>Cooking, First Aid and Fishing. They don't use up a profession slot.</li>
-      <li>
-        <b>Camping</b>Forever lets you set up a camp with useful items. Wowhead recommends the Fish Bowl (more stats),
-        First Aid Kit, Sharpening Wheel, Lodestone and Camp Tent (rested experience).
-      </li>
-      <li>
-        <b>Legacy points</b>Forever's account-wide bonuses. Spend the first 5 on Thrill of Adventure, the next 5 on Well
-        Rested, then Talented, then the rest on Thrill of Adventure.
-      </li>
-    </ul>
-  </details>
-  <details class="dd"><summary>Racials</summary><Racials character={character} /></details>
-  <details class="dd"><summary>All abilities by level</summary><Abilities character={character} /></details>
+  {
+    bearMath && (
+      <details class="dd"><summary>Armor calculator</summary><ArmorCalculator client:visible character={character} /></details>
+    )
+  }
+  {
+    bearMath && (
+      <details class="dd"><summary>Talent ↔ spell table (all effects)</summary><TalentMatrix character={character} /></details>
+    )
+  }
+  {
+    deepDive && deepDive.rotation.length > 0 && (
+      <details class="dd"><summary>How the level 60 rotation works</summary><RotationExplained character={character} /></details>
+    )
+  }
+  {
+    (guide.enchantsAt60.length > 0 || guide.consumables.length > 0) && (
+      <details class="dd"><summary>Enchants &amp; consumables</summary><EnchantsAndConsumables character={character} /></details>
+    )
+  }
+  {
+    professions.length > 0 && (
+      <details class="dd">
+        <summary>Professions, camping, Legacy points</summary>
+        <ul class="kv">
+          {professions.map((block) => (
+            <li>
+              <b>{block.title}</b>
+              {block.text}
+            </li>
+          ))}
+        </ul>
+      </details>
+    )
+  }
+  {guide.racials.length > 0 && <details class="dd"><summary>Racials</summary><Racials character={character} /></details>}
+  {guide.abilities.length > 0 && <details class="dd"><summary>All abilities by level</summary><Abilities character={character} /></details>}
   <details class="dd"><summary>Sources</summary><Sources character={character} /></details>
 </GuideLayout>
