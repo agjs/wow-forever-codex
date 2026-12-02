@@ -1,4 +1,5 @@
 import type { ClassGuide, ClassKey } from "@codex/guide-data";
+import { classIcon } from "../lib/wowhead/wowhead.utils.ts";
 
 /** Sidebar groups in order. "Character" is titled "Your <class>" on the page. */
 export const SECTION_GROUPS = ["Play", "Character", "Professions", "More"] as const;
@@ -94,7 +95,7 @@ export const SECTION_DEFS: readonly SectionDef[] = [
     group: "Character",
     text: (guide) => ({
       title: "Talents",
-      icon: guide.icon,
+      icon: classIcon(guide.className),
       heading: "Talents",
       description: `Talent order for every level from 10 to 60 in WoW: Forever for ${who(guide)}.`,
     }),

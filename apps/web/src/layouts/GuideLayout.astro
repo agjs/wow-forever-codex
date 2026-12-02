@@ -22,6 +22,8 @@ if (!section) throw new Error(`${guide.className} has no page "${slug}"`);
 const base = import.meta.env.BASE_URL;
 const title = `${section.heading} · ${guide.className} · Forever Codex`;
 const canonical = new URL(pageHref(base, classPath(character, slug)), Astro.site).href;
+const logo = `${pageHref(base, "")}logo.svg`;
+const theme = `--class: #${guide.color}; --class-art: url("${iconUrl(guide.icon)}")`;
 const sections = sectionsFor(guide);
 const groups = SECTION_GROUPS.map((group) => ({
   group,
@@ -38,7 +40,7 @@ const groups = SECTION_GROUPS.map((group) => ({
     <title>{title}</title>
     <meta name="description" content={section.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={iconUrl(guide.icon, "medium")} />
+    <link rel="icon" type="image/svg+xml" href={logo} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={section.description} />
@@ -55,14 +57,14 @@ const groups = SECTION_GROUPS.map((group) => ({
     </script>
     <script is:inline src="https://wow.zamimg.com/js/tooltips.js" defer></script>
   </head>
-  <body>
+  <body style={theme}>
     <header class="top">
       <div class="wrap wide bar">
-        <a class="brand" href={pageHref(base, classPath(character, ""))}>
-          <img class="logo" src={iconUrl(guide.icon)} alt="" />
+        <a class="brand" href={`${pageHref(base, "")}#classes`}>
+          <img class="logo" src={logo} alt="" />
           <div>
             <b>Forever Codex</b>
-            <small>{guide.className} · WoW: Forever · Patch {guide.meta.patch}</small>
+            <small>WoW: Forever · Patch {guide.meta.patch}</small>
           </div>
         </a>
         <ClassSwitcher character={character} slug={slug} />

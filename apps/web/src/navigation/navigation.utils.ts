@@ -1,4 +1,5 @@
 import { type ClassGuide, type ClassKey, classGuides, classKeys } from "@codex/guide-data";
+import { classIcon } from "../lib/wowhead/wowhead.utils.ts";
 import { SECTION_DEFS, type SectionGroup, type SectionText } from "./navigation.constants.ts";
 
 export interface Section extends SectionText {
@@ -53,7 +54,7 @@ export function switcherLinks(
   return guides.map((guide) => ({
     key: guide.key,
     className: guide.className,
-    icon: guide.icon,
+    icon: classIcon(guide.className),
     href: guide.key === current.key ? pageHref(base, classPath(guide.key, slug)) : sectionOrHome(base, guide, slug),
     current: guide.key === current.key,
   }));

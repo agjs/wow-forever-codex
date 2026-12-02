@@ -99,7 +99,13 @@ describe("class switcher", () => {
   it("links to the same section for every class and marks the current one", () => {
     const links = switcherLinks(BASE, druid, "talents", [druid]);
     expect(links).toEqual([
-      { key: "druid", className: "Druid", icon: druid.icon, href: "/wow-forever-codex/druid/talents/", current: true },
+      {
+        key: "druid",
+        className: "Druid",
+        icon: "classicon_druid",
+        href: "/wow-forever-codex/druid/talents/",
+        current: true,
+      },
     ]);
   });
 });

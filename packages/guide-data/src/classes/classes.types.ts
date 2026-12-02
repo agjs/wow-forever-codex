@@ -43,6 +43,11 @@ export interface ClassPageCopy {
   readonly noAddonMacros: string;
 }
 
+/** A class the codex does not have a guide for yet. */
+export interface UpcomingClass {
+  readonly className: string;
+}
+
 /**
  * Everything the codex says about one character: a class played one way (Feral Druid bear tank, ...).
  * Content that is the same for every character (dungeons, the leveling route, camps, Cooking, Fishing)

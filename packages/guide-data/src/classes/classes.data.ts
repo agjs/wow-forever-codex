@@ -1,11 +1,14 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
-import type { ClassGuide, ClassKey } from "./classes.types.ts";
+import type { ClassGuide, ClassKey, UpcomingClass } from "./classes.types.ts";
 import { druid } from "./druid/index.ts";
 
 /** Every class guide, in the order the class picker shows them. */
 export const classGuides: Readonly<Record<ClassKey, ClassGuide>> = { druid };
 
 export const classKeys: readonly ClassKey[] = ["druid"];
+
+/** Classes whose guide is being written. The class picker lists them as "soon". */
+export const upcomingClasses: readonly UpcomingClass[] = [{ className: "Warlock" }];
 
 /** The class shown to a visitor who has not picked one. */
 export const DEFAULT_CLASS: ClassKey = "druid";

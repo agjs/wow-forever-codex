@@ -1,7 +1,7 @@
 ---
 import type { ClassKey } from "@codex/guide-data";
-import { classGuides } from "@codex/guide-data";
-import { iconUrl } from "../../lib/wowhead/index.ts";
+import { classGuides, upcomingClasses } from "@codex/guide-data";
+import { classIcon, iconUrl } from "../../lib/wowhead/index.ts";
 import { switcherLinks } from "../../navigation/index.ts";
 
 interface Props {
@@ -16,12 +16,22 @@ const links = switcherLinks(import.meta.env.BASE_URL, classGuides[character], sl
 ---
 
 <nav class="class-switch" aria-label="Class">
+  <small>Class</small>
   {
     links.map((link) => (
       <a class="link-chip" href={link.href} aria-current={link.current ? "page" : undefined}>
         <img src={iconUrl(link.icon, "medium")} alt="" width="24" height="24" />
         <span>{link.className}</span>
       </a>
+    ))
+  }
+  {
+    upcomingClasses.map((upcoming) => (
+      <span class="link-chip soon" title={`The ${upcoming.className} guide is being written.`}>
+        <img src={iconUrl(classIcon(upcoming.className), "medium")} alt="" width="24" height="24" />
+        <span>{upcoming.className}</span>
+        <em>soon</em>
+      </span>
     ))
   }
 </nav>
