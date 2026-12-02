@@ -5,6 +5,13 @@ local data = ns.classData("WARLOCK")
 
 data.route = {
   {
+    lo = 10,
+    hi = 12,
+    zones = "Durotar",
+    hub = "Razor Hill (the Horde town in the middle of Durotar)",
+    how = "You're already here.",
+  },
+  {
     lo = 13,
     hi = 16,
     zones = "Durotar, then The Barrens",

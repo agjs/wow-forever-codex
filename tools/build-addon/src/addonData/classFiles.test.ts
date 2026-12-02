@@ -30,8 +30,9 @@ describe("classDataFiles", () => {
     expect(druidRoute?.[0]?.how).toContain("Zephras Isle");
     expect(druidRoute?.some((step) => step.lo === 21 && step.hi === 22)).toBe(true);
     const warlockRoute = leveling(guide.classGuides.warlock);
-    expect(warlockRoute?.[0]?.lo).toBe(13);
-    expect(warlockRoute?.[0]?.how).toBeUndefined();
+    expect(warlockRoute?.[0]?.lo).toBe(10);
+    expect(warlockRoute?.[1]?.lo).toBe(13);
+    expect(warlockRoute?.[1]?.how).toBeUndefined();
   });
 
   it("writes the dungeon notes only for a class that has them", () => {

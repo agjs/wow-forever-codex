@@ -2,6 +2,8 @@
 import { sharedGold } from "../../gold/gold.data.ts";
 import type { GoldTip } from "../../gold/gold.types.ts";
 import { route } from "../../leveling/leveling.data.ts";
+import type { RouteStep } from "../../leveling/leveling.types.ts";
+import { classRoute } from "../../leveling/leveling.utils.ts";
 import type { ClassGuide } from "../classes.types.ts";
 import {
   emergencyButtons,
@@ -35,6 +37,17 @@ import {
 } from "./talents.data.ts";
 import { deathmistGuide } from "./tierset.data.ts";
 import { trainerCategories, trainerSpellInfo, trainerSpells } from "./trainer.data.ts";
+
+/** An Orc is still in Durotar at level 10, before the shared route starts at 13. */
+const orcStart: RouteStep = {
+  levels: { min: 10, max: 12 },
+  zones: "Durotar",
+  hub: "Razor Hill (the Horde town in the middle of Durotar)",
+  how: "You're already here.",
+  notes:
+    "Quest around Razor Hill. Your Voidwalker quest starts here with Ophek (54.2, 41.2), who sends you to Gan'rul Bloodeye in Orgrimmar (48.2, 45.4).",
+  changedInForever: false,
+};
 
 /** Mooncloth is a Tailoring recipe with a cooldown, so the route leaves it out and the Gold page says why. */
 const mooncloth: GoldTip = {
@@ -111,7 +124,7 @@ export const warlock: ClassGuide = {
   enchantsAt60,
   consumables,
 
-  route,
+  route: classRoute(route, {}, [orcStart]),
   checkpoints,
   abilities,
   milestones,
