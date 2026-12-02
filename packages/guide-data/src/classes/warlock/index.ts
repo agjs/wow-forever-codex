@@ -51,8 +51,8 @@ const orcStart: RouteStep = {
 
 /** Mooncloth is a Tailoring recipe with a cooldown, so the route leaves it out and the Gold page says why. */
 const mooncloth: GoldTip = {
-  title: "Mooncloth has a cooldown",
-  text: "Mooncloth has a cooldown of 3.958 days, so you cannot craft it in bulk.",
+  title: "Mooncloth every four days",
+  text: "Once every 3.958 days a tailor can turn 2 Felcloth into 1 Mooncloth at a moonwell. You need Tailoring 230, which means Artisan Tailoring from Daryl Stack in Hillsbrad Foothills (Tailoring 200, 5 gold), and Pattern: Mooncloth from Qia in Everlook, Winterspring (61.2, 37.2) for 1 gold 90 silver. The pattern binds when picked up, so this character has to walk to Everlook once. Felcloth can be traded: farm it on another character from level 50+ demons and satyrs in Felwood and Azshara, or buy it.",
   origin: "forever",
 };
 

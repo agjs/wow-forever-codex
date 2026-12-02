@@ -2,7 +2,7 @@
 ## Title: Forever Codex
 ## Notes: The Forever Codex guide in game for your class: what to do at your level, a level 60 checklist, dungeon quests and guides, talents, rotation, gear and enchants, professions with the materials in your bags, and colored dungeon quests in your quest log. Your class's guide is picked when you log in. Type /codex or click the minimap button.
 ## Author: Forever Codex
-## Version: 4.3.1
+## Version: 4.3.2
 ## SavedVariables: ForeverCodexDB
 
 Core\Namespace.lua
