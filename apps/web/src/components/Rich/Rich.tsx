@@ -1,13 +1,13 @@
-import { guideLinker, type Linker, linkify } from "../../lib/wowhead/index.ts";
+import { linkify, useLinker } from "../../lib/wowhead/index.ts";
 import { WowLink } from "../WowLink/index.ts";
 
 interface RichProps {
   readonly text: string | undefined;
-  readonly linker?: Linker;
 }
 
 /** Guide text with spell, item, NPC and quest names linked to Wowhead (first mention of each). */
-export function Rich({ text, linker = guideLinker }: RichProps) {
+export function Rich({ text }: RichProps) {
+  const linker = useLinker();
   if (!text) return null;
   let offset = 0;
   return linkify(text, linker).map((part) => {

@@ -1,4 +1,4 @@
-import type { Origin, ProfessionRank } from "@btc/guide-data";
+import type { Origin, ProfessionRank } from "@codex/guide-data";
 import { type ReactNode, useEffect, useState } from "react";
 import { Rich } from "../../components/Rich/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";

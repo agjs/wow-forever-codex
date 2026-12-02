@@ -1,5 +1,5 @@
 {
-  "name": "bear-tank-codex",
+  "name": "forever-codex",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.33.2",
@@ -7,12 +7,12 @@
     "node": ">=26.4.0"
   },
   "scripts": {
-    "dev": "pnpm build:addon && pnpm --filter @btc/web dev",
-    "build": "pnpm build:addon && pnpm --filter @btc/web build",
-    "build:addon": "pnpm --filter @btc/build-addon start",
+    "dev": "pnpm build:addon && pnpm --filter @codex/web dev",
+    "build": "pnpm build:addon && pnpm --filter @codex/web build",
+    "build:addon": "pnpm --filter @codex/build-addon start",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "test:addon": "pnpm --filter @btc/addon test",
+    "test:addon": "pnpm --filter @codex/addon test",
     "check": "biome check .",
     "format": "biome check --write .",
     "verify": "pnpm typecheck && pnpm check && pnpm test && pnpm test:addon"

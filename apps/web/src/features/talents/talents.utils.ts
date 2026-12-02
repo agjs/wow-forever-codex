@@ -1,68 +1,76 @@
-import { type TalentEffect, type TalentNode, talentOrder, talents, talentTree } from "@btc/guide-data";
+import type { ClassGuide, TalentEffect, TalentFilter, TalentNode } from "@codex/guide-data";
+import { perGuide } from "../../lib/character/index.ts";
 import { MIN_LEVEL, ranksAfter, TALENT_POINTS_AT_60, talentPointsAt } from "../../lib/level/index.ts";
-
-export const TREES = ["balance", "feral", "restoration"] as const;
-export type TreeKey = (typeof TREES)[number];
-
-/** Wowhead's Classic talent tree background images. */
-export const TREE_BACKGROUND: Readonly<Record<TreeKey, number>> = { balance: 283, feral: 281, restoration: 282 };
 
 const POINTS_PER_ROW = 5;
 
-export const allNodes: readonly (TalentNode & { readonly tree: TreeKey })[] = TREES.flatMap((tree) =>
-  talentTree[tree].map((node) => ({ ...node, tree })),
+/** A talent node with the key of its tree. */
+export type TreeNode = TalentNode & { readonly tree: string };
+
+/** Tree keys in display order. */
+export const treeKeys = (guide: ClassGuide): string[] => Object.keys(guide.talentTreeNames);
+
+export const allNodes = perGuide((guide): readonly TreeNode[] =>
+  treeKeys(guide).flatMap((tree) => (guide.talentTree[tree] ?? []).map((node) => ({ ...node, tree }))),
 );
-export const nodeByKey = (key: string) => allNodes.find((node) => node.key === key);
 
-export const tankRanksAt = (level: number) => ranksAfter(talentOrder, talentPointsAt(level));
-export const FINAL_RANKS = ranksAfter(talentOrder, TALENT_POINTS_AT_60);
+const nodeMap = perGuide((guide) => new Map(allNodes(guide).map((node) => [node.key, node] as const)));
+export const nodeByKey = (guide: ClassGuide, key: string): TreeNode | undefined => nodeMap(guide).get(key);
 
-/** Filters on the talent page: "show talents that improve ..." */
-export const EFFECT_FILTERS: Readonly<Record<string, (effect: TalentEffect) => boolean>> = {
-  Maul: (e) => e.spell === "Maul",
-  Swipe: (e) => e.spell === "Swipe",
-  Lacerate: (e) => e.spell === "Lacerate",
-  "Primal Bite": (e) => e.spell === "Primal Bite",
-  Rage: (e) => e.stat === "cost" || e.spell === "Rage gen",
-  Crit: (e) => e.spell === "Crit" || e.spell === "Crit dmg",
-  Hit: (e) => e.spell === "Hit",
-  Dodge: (e) => e.spell === "Dodge",
-  Armor: (e) => e.spell === "Armor",
-  Stamina: (e) => e.spell === "Stamina",
-  "Attack power": (e) => e.spell === "AP",
+/** Ranks per talent after the points the character has at a level. */
+export const tankRanksAt = (guide: ClassGuide, level: number): Readonly<Record<string, number>> =>
+  ranksAfter(guide.talentOrder, talentPointsAt(level));
+
+/** Ranks per talent at level 60, from the whole talent order. */
+export const finalRanks = perGuide((guide) => ranksAfter(guide.talentOrder, TALENT_POINTS_AT_60));
+
+/** Points spent per tree at level 60, in display order: "9 Balance, 32 Feral Combat, 10 Restoration". */
+export const pointsPerTree = (guide: ClassGuide): string => {
+  const ranks = finalRanks(guide);
+  return treeKeys(guide)
+    .map((tree) => {
+      const spent = (guide.talentTree[tree] ?? []).reduce((total, node) => total + (ranks[node.key] ?? 0), 0);
+      return `${spent} ${guide.talentTreeNames[tree] ?? tree}`;
+    })
+    .join(", ");
 };
 
-export const improves = (key: string): string[] => {
-  const effects = talents[key]?.effects ?? [];
-  return Object.entries(EFFECT_FILTERS)
-    .filter(([, matches]) => effects.some(matches))
-    .map(([name]) => name);
+export const matchesFilter = (filter: TalentFilter, effect: TalentEffect): boolean =>
+  filter.spells.includes(effect.spell) || (filter.stats ?? []).includes(effect.stat);
+
+/** The filter chips a talent improves. */
+export const improves = (guide: ClassGuide, key: string): string[] => {
+  const effects = guide.talents[key]?.effects ?? [];
+  return guide.talentFilters
+    .filter((filter) => effects.some((effect) => matchesFilter(filter, effect)))
+    .map((filter) => filter.label);
 };
 
 /** Every rule a spend order breaks: row gates, max ranks, level requirements, prerequisites. */
-export function orderProblems(order: readonly string[]): string[] {
+export function orderProblems(guide: ClassGuide, order: readonly string[] = guide.talentOrder): string[] {
   const problems: string[] = [];
-  const spent: Record<TreeKey, number> = { balance: 0, feral: 0, restoration: 0 };
-  const ranks: Record<string, number> = {};
+  const spent = new Map<string, number>();
+  const ranks = new Map<string, number>();
   order.forEach((key, index) => {
     const level = index + MIN_LEVEL;
-    const node = nodeByKey(key);
+    const node = nodeByKey(guide, key);
     if (!node) {
       problems.push(`level ${level}: unknown talent ${key}`);
       return;
     }
-    const required = talents[key]?.requiredLevel;
-    if (spent[node.tree] < node.row * POINTS_PER_ROW) problems.push(`level ${level} ${node.name}: row locked`);
-    if ((ranks[key] ?? 0) >= node.maxRank) problems.push(`level ${level} ${node.name}: too many ranks`);
+    const required = guide.talents[key]?.requiredLevel;
+    const spentHere = spent.get(node.tree) ?? 0;
+    if (spentHere < node.row * POINTS_PER_ROW) problems.push(`level ${level} ${node.name}: row locked`);
+    if ((ranks.get(key) ?? 0) >= node.maxRank) problems.push(`level ${level} ${node.name}: too many ranks`);
     if (required !== undefined && level < required)
       problems.push(`level ${level} ${node.name}: needs level ${required}`);
     if (node.requires) {
-      const prerequisite = nodeByKey(node.requires);
-      if (!prerequisite || (ranks[node.requires] ?? 0) < prerequisite.maxRank)
+      const prerequisite = nodeByKey(guide, node.requires);
+      if (!prerequisite || (ranks.get(node.requires) ?? 0) < prerequisite.maxRank)
         problems.push(`level ${level} ${node.name}: prerequisite missing`);
     }
-    ranks[key] = (ranks[key] ?? 0) + 1;
-    spent[node.tree] += 1;
+    ranks.set(key, (ranks.get(key) ?? 0) + 1);
+    spent.set(node.tree, spentHere + 1);
   });
   if (order.length !== TALENT_POINTS_AT_60) problems.push(`${order.length} points instead of ${TALENT_POINTS_AT_60}`);
   return problems;

@@ -1,4 +1,10 @@
-import { type ChainStep, type DungeonQuest, type DungeonQuestList, parseWhere, type QuestStop } from "@btc/guide-data";
+import {
+  type ChainStep,
+  type DungeonQuest,
+  type DungeonQuestList,
+  parseWhere,
+  type QuestStop,
+} from "@codex/guide-data";
 
 /** 0 not picked up, 1 in your quest log, 2 done. Same values the original site saved. */
 export type QuestStatus = 0 | 1 | 2;

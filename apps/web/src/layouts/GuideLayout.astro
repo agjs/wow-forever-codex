@@ -1,21 +1,33 @@
 ---
-import { meta } from "@btc/guide-data";
+import { type ClassKey, classGuides } from "@codex/guide-data";
+import ClassSwitcher from "../components/ClassSwitcher/ClassSwitcher.astro";
 import { LevelStepper } from "../components/LevelStepper/index.ts";
+import { RememberCharacter } from "../components/RememberCharacter/index.ts";
 import { iconUrl } from "../lib/wowhead/index.ts";
-import { pageHref, SECTION_GROUPS, SECTIONS, sectionBySlug } from "../navigation/index.ts";
+import { classPath, pageHref, SECTION_GROUPS, sectionFor, sectionsFor } from "../navigation/index.ts";
 import "../styles/global.css";
 
 interface Props {
+  /** The class this page is for. */
+  readonly character: ClassKey;
   /** The section this page shows ("" for Today). */
   readonly slug: string;
 }
 
-const { slug } = Astro.props;
-const section = sectionBySlug(slug);
+const { character, slug } = Astro.props;
+const guide = classGuides[character];
+const section = sectionFor(guide, slug);
+if (!section) throw new Error(`${guide.className} has no page "${slug}"`);
+
 const base = import.meta.env.BASE_URL;
-const title = slug ? `${section.heading} · Bear Tank Codex` : "Bear Tank Codex: WoW: Forever bear tank guide";
-const canonical = new URL(pageHref(base, slug), Astro.site).href;
-const legacyTabs = Object.fromEntries(SECTIONS.map((s) => [s.legacyHash, pageHref(base, s.slug)]));
+const title = `${section.heading} · ${guide.className} · Forever Codex`;
+const canonical = new URL(pageHref(base, classPath(character, slug)), Astro.site).href;
+const sections = sectionsFor(guide);
+const groups = SECTION_GROUPS.map((group) => ({
+  group,
+  label: group === "Character" ? `Your ${guide.className.toLowerCase()}` : group,
+  items: sections.filter((s) => s.group === group),
+})).filter((g) => g.items.length > 0);
 ---
 
 <!doctype html>
@@ -26,12 +38,12 @@ const legacyTabs = Object.fromEntries(SECTIONS.map((s) => [s.legacyHash, pageHre
     <title>{title}</title>
     <meta name="description" content={section.description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href={iconUrl("ability_racial_bearform", "medium")} />
+    <link rel="icon" href={iconUrl(guide.icon, "medium")} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={section.description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={iconUrl("ability_racial_bearform")} />
+    <meta property="og:image" content={iconUrl(guide.icon)} />
     <link rel="sitemap" href={pageHref(base, "sitemap-index.xml").replace(/\/$/, "")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
@@ -42,35 +54,32 @@ const legacyTabs = Object.fromEntries(SECTIONS.map((s) => [s.legacyHash, pageHre
       const whTooltips = { colorLinks: true, iconizeLinks: false, renameLinks: false };
     </script>
     <script is:inline src="https://wow.zamimg.com/js/tooltips.js" defer></script>
-    {
-      slug === "" && (
-        <script is:inline define:vars={{ legacyTabs }}>
-          const target = legacyTabs[location.hash.slice(1)];
-          if (target && target !== location.pathname) location.replace(target);
-        </script>
-      )
-    }
   </head>
   <body>
     <header class="top">
       <div class="wrap wide bar">
-        <a class="brand" href={pageHref(base, "")}>
-          <img class="logo" src={iconUrl("ability_racial_bearform")} alt="Bear Form" />
-          <div><b>Bear Tank Codex</b><small>WoW: Forever · Patch {meta.patch}</small></div>
+        <a class="brand" href={pageHref(base, classPath(character, ""))}>
+          <img class="logo" src={iconUrl(guide.icon)} alt="" />
+          <div>
+            <b>Forever Codex</b>
+            <small>{guide.className} · WoW: Forever · Patch {guide.meta.patch}</small>
+          </div>
         </a>
-        <LevelStepper client:load />
+        <ClassSwitcher character={character} slug={slug} />
+        <RememberCharacter client:load character={character} />
+        <LevelStepper client:load character={character} />
       </div>
     </header>
 
     <div class="shell">
       <nav class="tabs side" aria-label="Sections">
         {
-          SECTION_GROUPS.map((group) => (
+          groups.map(({ group, label, items }) => (
             <>
-              <div class="grp">{group}</div>
-              {SECTIONS.filter((s) => s.group === group).map((s) => (
+              <div class="grp">{label}</div>
+              {items.map((s) => (
                 <a
-                  href={pageHref(base, s.slug)}
+                  href={pageHref(base, classPath(character, s.slug))}
                   class={s.slug === slug ? "on" : undefined}
                   aria-current={s.slug === slug ? "page" : undefined}
                 >
@@ -83,12 +92,13 @@ const legacyTabs = Object.fromEntries(SECTIONS.map((s) => [s.legacyHash, pageHre
         }
       </nav>
       <main class="content">
-        <section class="panel on" id={section.legacyHash}>
+        <section class="panel on">
+          {slug !== "" && <h2>{section.heading}</h2>}
           <slot />
         </section>
       </main>
     </div>
-    <footer class="wrap small muted">Fan-made reference. Not affiliated with Blizzard.</footer>
+    <footer class="wrap small muted">Forever Codex is a fan-made reference. Not affiliated with Blizzard.</footer>
     <script>
       const header = document.querySelector<HTMLElement>(".top");
       const setHeaderHeight = () =>

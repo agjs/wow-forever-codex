@@ -1,5 +1,5 @@
 /** Turns guide text into plain text and Wowhead links. Pure, so the same output renders on server and client. */
-import type { WowheadLinks } from "@btc/guide-data";
+import type { WowheadLinks } from "@codex/guide-data";
 
 export type TextPart = { readonly text: string; readonly path?: string };
 

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
+import { withCharacter } from "../../lib/character/index.ts";
 import { MAX_LEVEL, MIN_LEVEL, useLevel } from "../../lib/level/index.ts";
 
-/** The level picker in the header. Every section on the site follows it. */
-export function LevelStepper() {
+/** The level picker in the header. Every section of the class's guide follows it. */
+function LevelStepperView() {
   const [level, setLevel] = useLevel();
   const [draft, setDraft] = useState(String(level));
   useEffect(() => setDraft(String(level)), [level]);
@@ -34,3 +35,5 @@ export function LevelStepper() {
     </fieldset>
   );
 }
+
+export const LevelStepper = withCharacter(LevelStepperView);

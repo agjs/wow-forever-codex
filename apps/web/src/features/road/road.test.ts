@@ -1,4 +1,4 @@
-import type { Checkpoint, RouteStep } from "@btc/guide-data";
+import type { Checkpoint, RouteStep } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { checkpointIndexAt, routeDuring, routeStepAt, talentsDuring } from "./road.utils.ts";
 

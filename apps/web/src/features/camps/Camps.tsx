@@ -1,15 +1,16 @@
-import { camps } from "@btc/guide-data";
+import { camps } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { Notes, Steps } from "../../components/TextLists/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { withCharacter } from "../../lib/character/index.ts";
 
 const ItemLink = ({ name, itemId }: { readonly name: string; readonly itemId?: number | undefined }) =>
   itemId ? <WowLink path={`item=${itemId}`}>{name}</WowLink> : name;
 
 /** Camps, Waylaid Crates and Craftsman's Writs. Nothing here depends on your level, so it renders as static HTML. */
-export function Camps() {
+function CampsPage() {
   return (
     <>
       <h3>Camps</h3>
@@ -90,3 +91,5 @@ export function Camps() {
     </>
   );
 }
+
+export const Camps = withCharacter(CampsPage);

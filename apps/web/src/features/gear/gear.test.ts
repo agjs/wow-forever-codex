@@ -1,4 +1,4 @@
-import type { EnchantBand, GearItem } from "@btc/guide-data";
+import type { EnchantBand, GearItem } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { enchantBands, slotPlan } from "./gear.utils.ts";
 

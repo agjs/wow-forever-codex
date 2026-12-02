@@ -1,5 +1,6 @@
-import { type CraftStep, type ProfessionRank, professions, type Subcraft } from "@btc/guide-data";
+import { type CraftStep, classGuides, type ProfessionRank, type Subcraft } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
+import { fail } from "../../testing/fail.ts";
 import {
   clampSkill,
   expandSubcrafts,
@@ -83,7 +84,7 @@ describe("profession utils", () => {
   });
 
   it("matches Wowhead's shopping list for Leatherworking from 210 to 300", () => {
-    const lw = professions.leatherworking;
+    const lw = classGuides.druid.crafting[0] ?? fail("no crafting profession");
     const { left } = splitSteps(lw.steps, 210);
     const totals = totalMaterials(
       expandSubcrafts(left.flatMap(materialsFor), lw.subcrafts, producedBySteps(left, lw.subcrafts)),

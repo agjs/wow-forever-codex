@@ -1,6 +1,6 @@
-import { checkpoints, milestones, talentOrder, talentSummaries, talents } from "@btc/guide-data";
 import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import {
   formatRange,
   MAX_LEVEL,
@@ -11,27 +11,29 @@ import {
   useLevel,
 } from "../../lib/level/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
-import { sectionHref } from "../../navigation/index.ts";
+import { useSectionHref } from "../../navigation/index.ts";
 import { dungeonsForLevel, isForHorde } from "../dungeons/index.ts";
 import { checkpointIndexAt, LootList, nextRouteStep, routeStepAt } from "../road/index.ts";
 import { nextTrainerLevel, spellsAt, TrainerCard } from "../trainer/index.ts";
 
 const UPCOMING_MILESTONES = 3;
 
-/** The home page: what to do at your level, right now. */
-export function Today() {
+/** The class's home page: what to do at the visitor's level, right now. */
+function TodayPage() {
+  const guide = useGuide();
   const [level] = useLevel();
+  const sectionHref = useSectionHref();
   useWowheadRefresh();
 
   const step = routeStepAt(level);
   const nextStep = step ? nextRouteStep(step) : undefined;
-  const talentKey = talentTakenAt(talentOrder, level);
-  const talent = talentKey ? talents[talentKey] : undefined;
-  const summary = talentKey ? talentSummaries[talentKey] : undefined;
-  const trainNow = spellsAt(level).length > 0;
-  const checkpoint = checkpoints[checkpointIndexAt(level)];
+  const talentKey = talentTakenAt(guide.talentOrder, level);
+  const talent = talentKey ? guide.talents[talentKey] : undefined;
+  const summary = talentKey ? guide.talentSummaries[talentKey] : undefined;
+  const trainNow = spellsAt(level, guide.trainerSpells).length > 0;
+  const checkpoint = guide.checkpoints[checkpointIndexAt(level, guide.checkpoints)];
   const dungeons = dungeonsForLevel(level).filter(isForHorde);
-  const upcoming = milestones.filter((m) => m.level > level).slice(0, UPCOMING_MILESTONES);
+  const upcoming = guide.milestones.filter((m) => m.level > level).slice(0, UPCOMING_MILESTONES);
   const progress = ((level - MIN_LEVEL) / (MAX_LEVEL - MIN_LEVEL)) * 100;
 
   return (
@@ -56,7 +58,7 @@ export function Today() {
             ) : (
               <>
                 <b>Not yet</b>
-                <em>next at {nextTrainerLevel(level) ?? "–"}</em>
+                <em>next at {nextTrainerLevel(guide, level) ?? "–"}</em>
               </>
             )}
           </div>
@@ -65,7 +67,7 @@ export function Today() {
               <span>Talent</span>
               <b>
                 {summary && <Icon name={summary.icon} className="ico sm" />} {talent.name}{" "}
-                {rankTakenAt(talentOrder, level)}/{talent.maxRank}
+                {rankTakenAt(guide.talentOrder, level)}/{talent.maxRank}
               </b>
               {summary && <em>{summary.summary}</em>}
             </div>
@@ -138,3 +140,5 @@ export function Today() {
     </>
   );
 }
+
+export const Today = withCharacter(TodayPage);

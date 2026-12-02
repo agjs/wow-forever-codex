@@ -1,5 +1,5 @@
 /**
- * The data contract between this build tool and the Lua addon (apps/addon/BearTankCodex/Data/*.lua).
+ * The data contract between this build tool and the Lua addon (apps/addon/ForeverCodex/Data).
  * Field names here are what the Lua selectors read. Change both sides together.
  */
 
@@ -84,17 +84,36 @@ export interface AddonTrainerSpell {
   readonly cost: number;
   /** Icon file name under Interface\\Icons. */
   readonly icon: string;
-  /** A caster spell a bear rarely uses: shown, but not counted as "to learn". */
+  /** The guide marks it optional ("skip"): shown, but not counted as "to learn". */
   readonly optional: boolean;
   /** Learned from a class quest, not bought from the trainer. */
   readonly quest: boolean;
+  /** The newer spell that replaces this one in the spellbook once learned, e.g. "Dire Bear Form" for "Bear Form". */
+  readonly replacedBy?: string;
+}
+
+/** One talent tree, in the order the guide shows them. */
+export interface AddonTalentTree {
+  readonly key: string;
+  readonly name: string;
+}
+
+/** Who the class data is for. The addon picks the class data by `classToken` at login. */
+export interface AddonClassInfo {
+  readonly key: string;
+  readonly className: string;
+  readonly classToken: string;
+  readonly specName: string;
+  readonly icon: string;
+  readonly color: string;
 }
 
 export interface AddonTalent {
   readonly name: string;
   readonly max: number;
   readonly summary: string;
-  readonly tree: "balance" | "feral" | "restoration";
+  /** Key of the talent tree it is in (see talentTrees). */
+  readonly tree: string;
 }
 
 export interface AddonRank {
@@ -131,6 +150,13 @@ export interface AddonProfession {
   readonly name: string;
   readonly trainers: readonly AddonRank[];
   readonly steps: readonly AddonProfessionStep[];
+  /** The gathering profession that feeds it, when the class has one (Skinning for Leatherworking). */
+  readonly gathering?: AddonGathering;
+}
+
+export interface AddonGathering {
+  readonly name: string;
+  readonly trainers: readonly AddonRank[];
 }
 
 // ---------- website sections ----------
@@ -189,13 +215,17 @@ export interface AddonEmergency {
   readonly level: number;
 }
 
+/** One priority list (for example 1 target or Cat Form) and the notes shown under it. */
+export interface AddonRotationList {
+  readonly key: string;
+  readonly label: string;
+  readonly steps: readonly AddonPriorityStep[];
+  readonly notes?: readonly string[];
+}
+
 export interface AddonRotation {
-  readonly single: readonly AddonPriorityStep[];
-  readonly cleave: readonly AddonPriorityStep[];
-  readonly aoe: readonly AddonPriorityStep[];
-  readonly cat: readonly AddonPriorityStep[];
+  readonly lists: readonly AddonRotationList[];
   readonly prePull: readonly string[];
-  readonly catNote: readonly string[];
   readonly emergency: readonly AddonEmergency[];
 }
 
@@ -228,8 +258,12 @@ export interface AddonDungeonGuide {
   readonly dangers: readonly string[];
 }
 
-/** One generated Lua file: its name and the `ns.data.*` entries in it. */
+/** Where a generated file's entries go in the addon: the shared data, or one class's data. */
+export type AddonDataTarget = { readonly kind: "shared" } | { readonly kind: "class"; readonly classToken: string };
+
+/** One generated Lua file: its path under Data/ (for example "Classes/DRUID/Talents.lua") and the entries in it. */
 export interface AddonDataFile {
-  readonly file: string;
+  readonly path: string;
+  readonly target: AddonDataTarget;
   readonly entries: Readonly<Record<string, unknown>>;
 }

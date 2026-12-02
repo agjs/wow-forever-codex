@@ -1,9 +1,9 @@
-import { talentTree, talentTreeNames } from "@btc/guide-data";
 import type { ReactNode } from "react";
 import { Icon } from "../../components/Icon/index.ts";
+import { useGuide } from "../../lib/character/index.ts";
 import { plural } from "../../lib/level/index.ts";
 import { wowheadUrl } from "../../lib/wowhead/index.ts";
-import { TREE_BACKGROUND, TREES } from "./talents.utils.ts";
+import { treeKeys } from "./talents.utils.ts";
 
 type Ranks = Readonly<Record<string, number>>;
 
@@ -26,22 +26,28 @@ interface TalentTreesProps {
 const sum = (keys: readonly string[], ranks: Ranks) => keys.reduce((total, key) => total + (ranks[key] ?? 0), 0);
 
 export function TalentTrees({ ranks, planned, next, selected, isDimmed, onSelect, children }: TalentTreesProps) {
+  const guide = useGuide();
   return (
     <div className="trees">
-      {TREES.map((tree) => {
-        const nodes = talentTree[tree];
+      {treeKeys(guide).map((tree) => {
+        const nodes = guide.talentTree[tree] ?? [];
         const keys = nodes.map((n) => n.key);
         const have = sum(keys, ranks);
+        const background = guide.talentTreeBackgrounds[tree];
         return (
           <div
             key={tree}
             className="tree"
-            style={{
-              "--bg": `url(https://wow.zamimg.com/images/wow/talents/backgrounds/classic/${TREE_BACKGROUND[tree]}.jpg)`,
-            }}
+            style={
+              background === undefined
+                ? undefined
+                : {
+                    "--bg": `url(https://wow.zamimg.com/images/wow/talents/backgrounds/classic/${background}.jpg)`,
+                  }
+            }
           >
             <header>
-              <b>{talentTreeNames[tree]}</b>
+              <b>{guide.talentTreeNames[tree]}</b>
               <span>
                 {have} {plural(have, "point")} now · {sum(keys, planned)} at 60
               </span>

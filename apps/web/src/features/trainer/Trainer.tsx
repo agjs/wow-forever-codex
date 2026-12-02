@@ -1,20 +1,22 @@
-import { type ClassQuest, classQuests, type TrainerSpell } from "@btc/guide-data";
+import type { ClassQuest, TrainerSpell } from "@codex/guide-data";
 import { HiddenNote } from "../../components/HiddenNote/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import { formatMoney } from "../../lib/format/index.ts";
 import { useLevel } from "../../lib/level/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { TrainerSpellName } from "./TrainerSpellName.tsx";
-import { CATEGORY_LABEL, costOfNeeded, isOptional, spellInfo, spellsAt, trainerLevels } from "./trainer.utils.ts";
+import { categoryLabel, costOfNeeded, isOptional, spellInfo, spellsAt, trainerLevels } from "./trainer.utils.ts";
 
 function SpellRow({ spell }: { readonly spell: TrainerSpell }) {
-  const { category, text } = spellInfo(spell);
+  const guide = useGuide();
+  const { category, text } = spellInfo(guide, spell);
   return (
     <li className={`tr-${category}`}>
       <div className="tr-n">
         <TrainerSpellName spell={spell} />
-        {category !== "skip" && <span className={`tag tc-${category}`}>{CATEGORY_LABEL[category]}</span>}
+        {category !== "skip" && <span className={`tag tc-${category}`}>{categoryLabel(guide, category)}</span>}
         {spell.fromQuest && <span className="tag q">Quest</span>}
       </div>
       {spell.rank <= 1 && <span className="tr-d">{text}</span>}
@@ -28,11 +30,12 @@ function QuestName({ quest }: { readonly quest: ClassQuest }) {
 }
 
 function ClassQuests({ level }: { readonly level: number }) {
-  const passed = classQuests.quests.filter((q) => q.level < level && q.required);
-  const upcoming = classQuests.quests.filter((q) => q.level >= level);
+  const guide = useGuide();
+  const passed = guide.classQuests.quests.filter((q) => q.level < level && q.required);
+  const upcoming = guide.classQuests.quests.filter((q) => q.level >= level);
   return (
     <div>
-      <h3>Druid class quests</h3>
+      <h3>{guide.className} class quests</h3>
       {passed.length > 0 && (
         <p className="hidnote">
           Already behind you, make sure you did: {passed.map((q) => `${q.name.split(" (")[0]} (${q.level})`).join(", ")}
@@ -76,27 +79,31 @@ function ClassQuests({ level }: { readonly level: number }) {
   );
 }
 
-export function Trainer() {
+/** The trainer page: class quests, then the spells the trainer teaches at each level from yours on. */
+function TrainerPage() {
+  const guide = useGuide();
   const [level] = useLevel();
   useWowheadRefresh();
-  const levels = trainerLevels.filter((l) => l >= level);
+  const levels = trainerLevels(guide).filter((l) => l >= level);
+  const total = trainerLevels(guide).length;
 
   return (
     <>
+      <p className="lead">{guide.pageCopy.trainerLead}</p>
       <ClassQuests level={level} />
       <h3>New spells by level</h3>
       <div className="trainer-list">
-        <HiddenNote count={trainerLevels.length - levels.length} what="trainer levels are" />
+        <HiddenNote count={total - levels.length} what="trainer levels are" />
         {levels.map((l) => {
-          const spells = spellsAt(l);
-          const needed = spells.filter((s) => !isOptional(s));
-          const optional = spells.filter(isOptional);
+          const spells = spellsAt(l, guide.trainerSpells);
+          const needed = spells.filter((s) => !isOptional(guide, s));
+          const optional = spells.filter((s) => isOptional(guide, s));
           return (
             <div key={l} className={`tr-lv${l === level ? " now" : ""}`} id={`tr-${l}`}>
               <div className="tr-h">
                 <b>Level {l}</b>
                 <span>
-                  {formatMoney(costOfNeeded(spells))} for the ones you need
+                  {formatMoney(costOfNeeded(guide, spells))} for the ones you need
                   {l === level && (
                     <>
                       {" · "}
@@ -132,3 +139,5 @@ export function Trainer() {
     </>
   );
 }
+
+export const Trainer = withCharacter(TrainerPage);

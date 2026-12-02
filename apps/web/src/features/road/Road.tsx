@@ -1,38 +1,38 @@
-import { checkpoints, talentOrder, talentSummaries, talents } from "@btc/guide-data";
 import { HiddenNote } from "../../components/HiddenNote/index.ts";
 import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
+import { perCharacter, useCharacterStored, useGuide, withCharacter } from "../../lib/character/index.ts";
 import { formatRange, TALENT_POINTS_AT_60, useLevel } from "../../lib/level/index.ts";
-import { isRecordOf, storedValue, useStored } from "../../lib/storage/index.ts";
+import { isRecordOf } from "../../lib/storage/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { LootList } from "./LootList.tsx";
 import { checkpointIndexAt, routeDuring, talentsDuring } from "./road.utils.ts";
 
 const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
 /** Ticked "done when" boxes, keyed "cp<index>" like the original site. */
-const doneStore = storedValue<Readonly<Record<string, boolean>>>("done", {}, isRecordOf(isBoolean));
+const doneStore = perCharacter<Readonly<Record<string, boolean>>>("done", {}, isRecordOf(isBoolean));
 
-const ranksBy = (key: string, maxLevel: number) =>
-  talentOrder.slice(0, Math.min(TALENT_POINTS_AT_60, maxLevel - 9)).filter((k) => k === key).length;
-
-export function Road() {
+function RoadPage() {
+  const guide = useGuide();
   const [level] = useLevel();
-  const [done, setDone] = useStored(doneStore);
+  const [done, setDone] = useCharacterStored(doneStore);
   useWowheadRefresh();
-  const current = checkpointIndexAt(level);
+  const current = checkpointIndexAt(level, guide.checkpoints);
+  const ranksBy = (key: string, maxLevel: number) =>
+    guide.talentOrder.slice(0, Math.min(TALENT_POINTS_AT_60, maxLevel - 9)).filter((k) => k === key).length;
 
   return (
     <>
       <HiddenNote count={current} what={current === 1 ? "stop is" : "stops are"} />
       <ol className="timeline">
-        {checkpoints.map((checkpoint, index) => {
+        {guide.checkpoints.map((checkpoint, index) => {
           if (index < current) return null;
           const id = `cp${index}`;
           const isDone = done[id] === true;
           const isCurrent = index === current;
           const { min, max } = checkpoint.levels;
           const zones = routeDuring(checkpoint).filter((step) => step.levels.max > level || !isCurrent);
-          const taken = talentsDuring(checkpoint);
+          const taken = talentsDuring(checkpoint, guide.talentOrder);
           return (
             <li key={id} className={`stop${isCurrent ? " current" : ""}${isDone ? " done" : ""}`}>
               <div className="dot">
@@ -92,15 +92,19 @@ export function Road() {
                     <h4>Talents</h4>
                     {taken.length ? (
                       <div className="tchips">
-                        {taken.map((key) => (
-                          <span key={key} className="tchip">
-                            {talentSummaries[key] && <Icon name={talentSummaries[key].icon} className="ico sm" />}
-                            {talents[key]?.name ?? key}{" "}
-                            <small>
-                              {ranksBy(key, max)}/{talents[key]?.maxRank}
-                            </small>
-                          </span>
-                        ))}
+                        {taken.map((key) => {
+                          const talent = guide.talents[key];
+                          const summary = guide.talentSummaries[key];
+                          return (
+                            <span key={key} className="tchip">
+                              {summary && <Icon name={summary.icon} className="ico sm" />}
+                              {talent?.name ?? key}{" "}
+                              <small>
+                                {ranksBy(key, max)}/{talent?.maxRank}
+                              </small>
+                            </span>
+                          );
+                        })}
                       </div>
                     ) : (
                       <span className="muted">None</span>
@@ -132,3 +136,5 @@ export function Road() {
     </>
   );
 }
+
+export const Road = withCharacter(RoadPage);

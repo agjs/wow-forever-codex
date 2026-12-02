@@ -1,4 +1,4 @@
-import type { CheckpointItem } from "@btc/guide-data";
+import type { CheckpointItem } from "@codex/guide-data";
 import { Rich } from "../../components/Rich/index.ts";
 import { ConfidenceTag } from "../../components/Tag/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";

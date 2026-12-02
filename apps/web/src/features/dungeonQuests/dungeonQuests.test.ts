@@ -1,4 +1,4 @@
-import { type DungeonQuestList, questStops } from "@btc/guide-data";
+import { type DungeonQuestList, questStops } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { nextStep, pickDungeon, progress, questNext, withStatus } from "./dungeonQuests.utils.ts";
 

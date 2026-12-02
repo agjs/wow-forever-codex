@@ -1,0 +1,20 @@
+---
+import { Road } from "../../features/road/index.ts";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { characterOf } from "../../lib/character/index.ts";
+import { pathsFor } from "../../navigation/index.ts";
+
+export function getStaticPaths() {
+  return pathsFor("road");
+}
+
+const character = characterOf(Astro.params.character);
+---
+
+<GuideLayout character={character} slug="road">
+  <p class="lead">
+    Your current stop and what comes next. Tags on loot: <span class="tag v">Confirmed</span> stats confirmed for Forever,
+    <span class="tag q">Quest</span> quest reward, <span class="tag c">Classic</span> Classic item whose stats may have changed.
+  </p>
+  <Road client:load character={character} />
+</GuideLayout>

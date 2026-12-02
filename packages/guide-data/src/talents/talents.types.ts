@@ -1,18 +1,20 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 import type { Source } from "../common/index.ts";
 
 export interface Talent {
   readonly key: string;
   readonly name: string;
   readonly spellId: number;
-  readonly tree: "balance" | "feral" | "restoration";
+  /** Key of the talent tree it is in (see `talentTreeNames`). */
+  readonly tree: string;
   readonly row: number;
   readonly column: number;
   readonly maxRank: number;
   readonly rankOneText: string;
   readonly maxRankText?: string;
   readonly effects: readonly TalentEffect[];
-  readonly tankValue: number;
+  /** How much the talent is worth to this guide's build, 0 to 5 stars. */
+  readonly value: number;
   readonly why: string;
   readonly requiredLevel?: number;
   readonly requires?: string;
@@ -24,17 +26,14 @@ export interface TalentEffect {
   readonly value: number | string;
 }
 
-export interface TalentTreeNames {
-  readonly balance: string;
-  readonly feral: string;
-  readonly restoration: string;
-}
+/** Tree key -> the tree's name in game. Key order is the order the trees are shown in. */
+export type TalentTreeNames = Readonly<Record<string, string>>;
 
-export interface TalentTree {
-  readonly balance: readonly TalentNode[];
-  readonly feral: readonly TalentNode[];
-  readonly restoration: readonly TalentNode[];
-}
+/** Tree key -> every talent in that tree. */
+export type TalentTree = Readonly<Record<string, readonly TalentNode[]>>;
+
+/** Tree key -> the number of Wowhead's background image for that tree. */
+export type TalentTreeBackgrounds = Readonly<Record<string, number>>;
 
 export interface TalentNode {
   readonly key: string;
@@ -50,12 +49,14 @@ export interface TalentNode {
 
 export interface SecondSpec {
   readonly dualSpecNotes: readonly string[];
-  readonly cat: SecondSpecBuild;
-  readonly balance: SecondSpecBuild;
+  readonly builds: readonly SecondSpecBuild[];
   readonly dualSpecSources: readonly Source[];
 }
 
 export interface SecondSpecBuild {
+  readonly key: string;
+  /** Short name on the build picker. */
+  readonly label: string;
   readonly title: string;
   readonly pointSplit: string;
   readonly why: string;
@@ -64,6 +65,13 @@ export interface SecondSpecBuild {
   readonly rotation: readonly string[];
   readonly stats: string;
   readonly sources: readonly Source[];
+}
+
+/** A chip on the talent page: show the talents whose effects name one of these spells or stats. */
+export interface TalentFilter {
+  readonly label: string;
+  readonly spells: readonly string[];
+  readonly stats?: readonly string[];
 }
 
 /** A talent's icon and a one-line, plain-language summary for lists and cards. */

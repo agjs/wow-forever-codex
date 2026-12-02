@@ -1,13 +1,13 @@
--- Dependency-free test runner for the Bear Tank Codex addon.
+-- Dependency-free test runner for the Forever Codex addon.
 -- Runs on LuaJIT (Lua 5.1, same dialect as the WoW client). From apps/addon:
 --   pnpm test:addon                     run every *.test.lua (from the repo root)
 --   luajit tools/test.lua Dungeons      from apps/addon: only test files whose path contains "Dungeons"
 
-local ADDON_DIR = "BearTankCodex/"
+local ADDON_DIR = "ForeverCodex/"
 local function out(line)
   io.write(line, "\n") -- not print: integration tests replace print with the game's chat mock
 end
-local ADDON_NAME = "BearTankCodex"
+local ADDON_NAME = "ForeverCodex"
 local filter = arg and arg[1]
 
 local results = { passed = 0, failed = 0, failures = {} }

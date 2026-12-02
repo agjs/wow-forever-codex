@@ -6,11 +6,11 @@ import type {
   EnchantPlan,
   GearItem,
   Milestone,
-  PriorityListKey,
+  PriorityListInfo,
   PriorityStep,
   SpellInfo,
   TalentSummary,
-} from "@btc/guide-data";
+} from "@codex/guide-data";
 import type {
   AddonCheckpoint,
   AddonDungeonGuide,
@@ -19,6 +19,7 @@ import type {
   AddonMilestone,
   AddonPriorityStep,
   AddonRotation,
+  AddonRotationList,
 } from "./addonData.types.ts";
 
 const UNKNOWN_ICON = "inv_misc_questionmark";
@@ -55,19 +56,20 @@ export const toEnchantBands = (plan: EnchantPlan): AddonEnchantBand[] =>
   }));
 
 interface RotationInput {
-  readonly priorityLists: Readonly<Record<PriorityListKey, readonly PriorityStep[]>>;
+  readonly priorityListInfo: readonly PriorityListInfo[];
+  readonly priorityLists: Readonly<Record<string, readonly PriorityStep[]>>;
   readonly spells: Readonly<Record<string, SpellInfo>>;
   readonly emergencyButtons: readonly EmergencyButton[];
   readonly prePull: readonly string[];
-  readonly catFormNote: readonly string[];
 }
 
+/** The class's priority lists in the order its guide lists them; each list keeps its label and notes. */
 export function toRotation({
+  priorityListInfo,
   priorityLists,
   spells,
   emergencyButtons,
   prePull,
-  catFormNote,
 }: RotationInput): AddonRotation {
   const step = (s: PriorityStep): AddonPriorityStep => ({
     spell: s.spell,
@@ -78,13 +80,15 @@ export function toRotation({
     ...(s.unlock.talent ? { talent: s.unlock.talent } : {}),
     ...(s.unlock.onlyBefore ? { onlyBefore: s.unlock.onlyBefore } : {}),
   });
+  const lists: AddonRotationList[] = priorityListInfo.map((info) => ({
+    key: info.key,
+    label: info.label,
+    steps: (priorityLists[info.key] ?? []).map(step),
+    ...(info.notes?.length ? { notes: info.notes } : {}),
+  }));
   return {
-    single: priorityLists.single.map(step),
-    cleave: priorityLists.cleave.map(step),
-    aoe: priorityLists.aoe.map(step),
-    cat: priorityLists.cat.map(step),
+    lists,
     prePull,
-    catNote: catFormNote,
     emergency: emergencyButtons.map((b) => ({
       spell: b.spell,
       icon: spells[b.spell]?.icon ?? UNKNOWN_ICON,

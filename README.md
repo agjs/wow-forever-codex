@@ -1,24 +1,26 @@
-# Bear Tank Codex
+# Forever Codex
 
-A WoW: Forever guide for a Horde Feral Druid bear tank, from level 10 to 60: where to quest, what to train, which
-talent to take, how to tank every dungeon, the Horde dungeon quests for 50–60, gear, enchants, professions, Camps &
-Crates, PvP and the math behind it all.
+A WoW: Forever guide for Horde characters, one class at a time, from level 10 to 60: where to quest, what to train,
+which talent to take, every dungeon, the Horde dungeon quests for 50–60, gear, enchants, professions, Camps & Crates
+and PvP. Pick your class at the top of the site; the addon picks it from the character you log in on.
 
-- **Website:** https://agjs.github.io/wow-forever-bear-tank/
-- **In-game addon:** type `/btq`. Install or update it on Windows by pasting this into PowerShell:
+Classes so far: Druid (Feral bear tank).
+
+- **Website:** https://agjs.github.io/wow-forever-codex/
+- **In-game addon:** type `/codex`. Install or update it on Windows by pasting this into PowerShell:
 
   ```powershell
-  irm https://agjs.github.io/wow-forever-bear-tank/update.ps1 | iex
+  irm https://agjs.github.io/wow-forever-codex/update.ps1 | iex
   ```
 
-  Or download [BearTankCodex.zip](https://agjs.github.io/wow-forever-bear-tank/BearTankCodex.zip) and unzip it into
+  Or download [ForeverCodex.zip](https://agjs.github.io/wow-forever-codex/ForeverCodex.zip) and unzip it into
   `World of Warcraft\_forever_\Interface\AddOns`.
 
 ## Development
 
 ```bash
 nvm use && pnpm i
-pnpm dev       # website at http://localhost:4321/wow-forever-bear-tank/
+pnpm dev       # website at http://localhost:4321/wow-forever-codex/
 pnpm verify    # typecheck, Biome, Vitest, addon tests (needs luajit)
 pnpm build     # addon zip + static site in apps/web/dist
 ```

@@ -1,4 +1,4 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 
 export interface Rotation {
   readonly prePull: readonly string[];
@@ -6,6 +6,8 @@ export interface Rotation {
   readonly cleave: readonly RotationStep[];
   readonly aoe: readonly RotationStep[];
   readonly defensive: readonly RotationStep[];
+  /** Heading for `forms`, for example "When to change form". */
+  readonly formsTitle: string;
   readonly forms: readonly RotationStep[];
 }
 
@@ -38,8 +40,15 @@ export interface Keybind {
   readonly action: string;
 }
 
-/** Which of the rotation's priority lists: bear on one, two or three+ enemies, or cat while questing. */
-export type PriorityListKey = "single" | "cleave" | "aoe" | "cat";
+/** Which of the rotation's priority lists, for example "single", "cleave" or "aoe". Each class names its own. */
+export type PriorityListKey = string;
+
+/** A priority list's name on the picker, and paragraphs shown above the list when it needs explaining. */
+export interface PriorityListInfo {
+  readonly key: PriorityListKey;
+  readonly label: string;
+  readonly notes?: readonly string[];
+}
 
 /** When a button becomes available: a trained level, a talent, or (onlyBefore) until a talent replaces it. */
 export interface Unlock {

@@ -1,156 +1,189 @@
-/** Every page of the guide, in sidebar order. `slug` "" is the home page (Today). */
-export interface Section {
-  readonly slug: string;
+import type { ClassGuide, ClassKey } from "@codex/guide-data";
+
+/** Sidebar groups in order. "Character" is titled "Your <class>" on the page. */
+export const SECTION_GROUPS = ["Play", "Character", "Professions", "More"] as const;
+export type SectionGroup = (typeof SECTION_GROUPS)[number];
+
+/** What a section says on the page, in the sidebar and to search engines. */
+export interface SectionText {
   readonly title: string;
   readonly icon: string;
-  readonly group: "Play" | "Your bear" | "Professions" | "More";
-  /** Page title and description for search engines. */
   readonly heading: string;
   readonly description: string;
-  /** The tab id this section had on the original one-page site (#today, #dq, ...). */
-  readonly legacyHash: string;
 }
 
-export const SECTIONS: readonly Section[] = [
+export interface SectionDef {
+  /** Address under the class: "" is the class's home page (Today). */
+  readonly slug: string;
+  readonly group: SectionGroup;
+  /** Only these classes have the section. Omit it when every class has one. */
+  readonly classes?: readonly ClassKey[];
+  /** The section's text for a class, or undefined when the class does not have the section. */
+  readonly text: (guide: ClassGuide) => SectionText | undefined;
+}
+
+/** "Druid (Bear tank)": how a class is named in descriptions. */
+const who = (guide: ClassGuide): string => `${guide.className} (${guide.specName})`;
+
+/** Every page of the guide. A class gets a section only when its text is defined for it. */
+export const SECTION_DEFS: readonly SectionDef[] = [
   {
     slug: "",
-    title: "Today",
-    icon: "inv_misc_pocketwatch_01",
     group: "Play",
-    heading: "What to do at your level",
-    description:
-      "WoW: Forever Feral Druid bear tank: where to quest, what to train and which talent to take at your level.",
-    legacyHash: "today",
+    text: (guide) => ({
+      title: "Today",
+      icon: "inv_misc_pocketwatch_01",
+      heading: "What to do at your level",
+      description: `WoW: Forever ${who(guide)}: where to quest, what to train and which talent to take at your level.`,
+    }),
   },
   {
     slug: "road",
-    title: "Road to 60",
-    icon: "inv_misc_map_01",
     group: "Play",
-    heading: "Road to 60",
-    description: "A checkpointed leveling plan for a WoW: Forever bear tank: zones, dungeons, talents and loot.",
-    legacyHash: "road",
+    text: (guide) => ({
+      title: "Road to 60",
+      icon: "inv_misc_map_01",
+      heading: "Road to 60",
+      description: `A checkpointed leveling plan for a WoW: Forever ${who(guide)}: zones, dungeons, talents and loot.`,
+    }),
   },
   {
     slug: "level-60",
-    title: "Level 60 plan",
-    icon: "inv_misc_head_dragon_01",
     group: "Play",
-    heading: "Level 60 plan: getting ready for raids",
-    description:
-      "A checklist for a level 60 WoW: Forever bear tank: epic mount, Rugged Leather, Leatherworking to 300, dungeon gear in order and raid preparation.",
-    legacyHash: "plan",
+    text: (guide) =>
+      guide.endgamePlan && {
+        title: "Level 60 plan",
+        icon: "inv_misc_head_dragon_01",
+        heading: "Level 60 plan: getting ready for raids",
+        description: `A checklist for a level 60 WoW: Forever ${who(guide)}: mount, gear, professions and dungeons, in the order to do them.`,
+      },
   },
   {
-    slug: "feralheart",
-    title: "Feralheart set",
-    icon: "inv_bracer_09",
+    slug: "dungeon-set",
     group: "Play",
-    heading: "Feralheart set: the Wildheart upgrade quest chain",
-    description:
-      "Every step of the Feralheart (dungeon set 2) quest chain for a Horde druid in WoW: Forever: where the Wildheart pieces drop, where Mokvar is and what each quest asks for.",
-    legacyHash: "feralheart",
+    text: (guide) =>
+      guide.tierSet && {
+        title: guide.tierSet.title,
+        icon: guide.tierSet.icon,
+        heading: guide.tierSet.heading,
+        description: guide.tierSet.description,
+      },
   },
   {
     slug: "dungeons",
-    title: "Dungeons",
-    icon: "inv_misc_key_03",
     group: "Play",
-    heading: "Dungeon cheat sheets",
-    description: "Tank route, bosses and dangers for every WoW: Forever dungeon from Ragefire Chasm to Scholomance.",
-    legacyHash: "dungeons",
+    text: (guide) => ({
+      title: "Dungeons",
+      icon: "inv_misc_key_03",
+      heading: "Dungeon cheat sheets",
+      description: `Route, bosses and dangers for every WoW: Forever dungeon from Ragefire Chasm to Scholomance, for ${who(guide)}.`,
+    }),
   },
   {
     slug: "dungeon-quests",
-    title: "Dungeon quests",
-    icon: "inv_misc_note_01",
     group: "Play",
-    heading: "Dungeon quests",
-    description: "Every Horde dungeon quest for levels 50–60 in WoW: Forever, grouped by where you pick it up.",
-    legacyHash: "dq",
+    text: () => ({
+      title: "Dungeon quests",
+      icon: "inv_misc_note_01",
+      heading: "Dungeon quests",
+      description: "Every Horde dungeon quest for levels 50–60 in WoW: Forever, grouped by where you pick it up.",
+    }),
   },
   {
     slug: "talents",
-    title: "Talents",
-    icon: "ability_druid_catform",
-    group: "Your bear",
-    heading: "Talents",
-    description:
-      "Bear tank talent order for every level from 10 to 60 in WoW: Forever, plus cat and balance second specs.",
-    legacyHash: "talents",
+    group: "Character",
+    text: (guide) => ({
+      title: "Talents",
+      icon: guide.icon,
+      heading: "Talents",
+      description: `Talent order for every level from 10 to 60 in WoW: Forever for ${who(guide)}.`,
+    }),
   },
   {
     slug: "rotation",
-    title: "Rotation",
-    icon: "ability_druid_maul",
-    group: "Your bear",
-    heading: "Rotation",
-    description: "Which button to press as a WoW: Forever bear tank on one, two or many enemies, and in Cat Form.",
-    legacyHash: "rotation",
+    group: "Character",
+    text: (guide) => ({
+      title: "Rotation",
+      icon: guide.icon,
+      heading: "Rotation",
+      description: `Which button to press as a WoW: Forever ${who(guide)} on one, two or many enemies.`,
+    }),
   },
   {
     slug: "trainer",
-    title: "Trainer",
-    icon: "inv_misc_book_09",
-    group: "Your bear",
-    heading: "Trainer: new spells by level",
-    description: "Druid trainer spells and class quests by level in WoW: Forever, with costs.",
-    legacyHash: "trainer",
+    group: "Character",
+    text: (guide) => ({
+      title: "Trainer",
+      icon: "inv_misc_book_09",
+      heading: "Trainer: new spells by level",
+      description: `${guide.className} spells and class quests by level in WoW: Forever, with costs.`,
+    }),
   },
   {
     slug: "gear",
-    title: "Gear",
-    icon: "inv_chest_leather_04",
-    group: "Your bear",
-    heading: "What to wear",
-    description: "Bear tank gear and enchants for every slot and level in WoW: Forever.",
-    legacyHash: "gear",
+    group: "Character",
+    text: (guide) => ({
+      title: "Gear",
+      icon: "inv_chest_leather_04",
+      heading: "What to wear",
+      description: `Gear and enchants for every slot and level in WoW: Forever for ${who(guide)}.`,
+    }),
   },
   {
     slug: "professions",
-    title: "Professions",
-    icon: "trade_leatherworking",
     group: "Professions",
-    heading: "Professions",
-    description: "Leatherworking, Skinning, Cooking and Fishing 1–300 in WoW: Forever, plus making gold.",
-    legacyHash: "prof",
+    text: (guide) => {
+      const crafts = guide.crafting.map((profession) => profession.name).join(", ");
+      return {
+        title: "Professions",
+        icon: guide.crafting[0]?.icon ?? "trade_engineering",
+        heading: "Professions",
+        description: `${crafts}, Cooking and Fishing 1–300 in WoW: Forever for ${who(guide)}, plus making gold.`,
+      };
+    },
   },
   {
     slug: "camps",
-    title: "Camps & Crates",
-    icon: "spell_fire_fire",
     group: "Professions",
-    heading: "Camps & Crates",
-    description: "How WoW: Forever camps, Waylaid Crates, Merchant's Favor and Craftsman's Writs work.",
-    legacyHash: "camps",
+    text: () => ({
+      title: "Camps & Crates",
+      icon: "spell_fire_fire",
+      heading: "Camps & Crates",
+      description: "How WoW: Forever camps, Waylaid Crates, Merchant's Favor and Craftsman's Writs work.",
+    }),
   },
   {
     slug: "pvp",
-    title: "PvP",
-    icon: "ability_dualwield",
     group: "More",
-    heading: "PvP",
-    description: "Feral Druid PvP in WoW: Forever: how to beat every Alliance class.",
-    legacyHash: "pvp",
+    text: (guide) =>
+      guide.pvp && {
+        title: "PvP",
+        icon: "ability_dualwield",
+        heading: "PvP",
+        description: `${who(guide)} PvP in WoW: Forever: how to beat every Alliance class.`,
+      },
   },
   {
     slug: "setup",
-    title: "Setup",
-    icon: "inv_misc_gear_01",
     group: "More",
-    heading: "Setup",
-    description: "Action bars, settings, macros, keybinds and addons for a WoW: Forever bear tank.",
-    legacyHash: "setup",
+    text: (guide) => ({
+      title: "Setup",
+      icon: "inv_misc_gear_01",
+      heading: "Setup",
+      description: `Action bars, settings, macros, keybinds and addons for ${who(guide)} in WoW: Forever.`,
+    }),
   },
   {
     slug: "deep-dive",
-    title: "Deep dive",
-    icon: "inv_misc_book_11",
     group: "More",
-    heading: "Deep dive",
-    description: "Bear tank math for WoW: Forever: armor, talent effects, stat priority and what changed from Classic.",
-    legacyHash: "deep",
+    // Only the Feral druid has the deep dive: its armor, bear form and talent math are not general.
+    classes: ["druid"],
+    text: () => ({
+      title: "Deep dive",
+      icon: "inv_misc_book_11",
+      heading: "Deep dive",
+      description:
+        "Bear tank math for WoW: Forever: armor, talent effects, stat priority and what changed from Classic.",
+    }),
   },
 ];
-
-export const SECTION_GROUPS = ["Play", "Your bear", "Professions", "More"] as const;

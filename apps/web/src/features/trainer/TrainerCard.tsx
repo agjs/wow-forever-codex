@@ -1,14 +1,16 @@
+import { useGuide } from "../../lib/character/index.ts";
 import { formatMoney } from "../../lib/format/index.ts";
 import { TrainerSpellName } from "./TrainerSpellName.tsx";
 import { costOfNeeded, isOptional, nextTrainerLevel, spellsAt } from "./trainer.utils.ts";
 
 /** What the trainer has for you now, or at your next visit. */
 export function TrainerCard({ level }: { readonly level: number }) {
-  const now = spellsAt(level);
-  const next = nextTrainerLevel(level);
-  const shown = now.length ? now : next !== undefined ? spellsAt(next) : [];
-  const needed = shown.filter((s) => !isOptional(s));
-  const optional = shown.filter(isOptional);
+  const guide = useGuide();
+  const now = spellsAt(level, guide.trainerSpells);
+  const next = nextTrainerLevel(guide, level);
+  const shown = now.length ? now : next !== undefined ? spellsAt(next, guide.trainerSpells) : [];
+  const needed = shown.filter((s) => !isOptional(guide, s));
+  const optional = shown.filter((s) => isOptional(guide, s));
 
   return (
     <div className="card">
@@ -16,7 +18,7 @@ export function TrainerCard({ level }: { readonly level: number }) {
       <p className="tr-go">
         {now.length ? (
           <>
-            <b>Go train now.</b> {formatMoney(costOfNeeded(now))}
+            <b>Go train now.</b> {formatMoney(costOfNeeded(guide, now))}
           </>
         ) : (
           <>

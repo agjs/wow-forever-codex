@@ -1,4 +1,4 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 
 /** An inclusive character level range. */
 export interface LevelRange {

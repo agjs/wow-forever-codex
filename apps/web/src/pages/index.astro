@@ -1,8 +1,73 @@
 ---
-import { Today } from "../features/today/index.ts";
-import GuideLayout from "../layouts/GuideLayout.astro";
+import { classGuides, classKeys, DEFAULT_CLASS } from "@codex/guide-data";
+import { iconUrl } from "../lib/wowhead/index.ts";
+import { pageHref } from "../navigation/index.ts";
+import "../styles/global.css";
+
+const base = import.meta.env.BASE_URL;
+const title = "Forever Codex: WoW: Forever class guides";
+const description = "Class guides for WoW: Forever: talents, rotations, gear, professions, dungeons and leveling.";
+const canonical = new URL(pageHref(base, ""), Astro.site).href;
+const classes = classKeys.map((key) => classGuides[key]);
 ---
 
-<GuideLayout slug="">
-  <Today client:load />
-</GuideLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={iconUrl("inv_misc_book_11", "medium")} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline define:vars={{ base, keys: classKeys, fallback: DEFAULT_CLASS }}>
+      // Open the class the visitor looked at last. Without JavaScript, the links below still work.
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem("btc:character") ?? "null");
+      } catch {
+        saved = null;
+      }
+      location.replace(base + (keys.includes(saved) ? saved : fallback) + "/");
+    </script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap wide bar">
+        <a class="brand" href={pageHref(base, "")}>
+          <img class="logo" src={iconUrl("inv_misc_book_11")} alt="" />
+          <div><b>Forever Codex</b><small>WoW: Forever class guides</small></div>
+        </a>
+      </div>
+    </header>
+    <main class="wrap picker">
+      <h1>Pick your class</h1>
+      <p class="muted">Each guide follows your level and remembers your progress per class.</p>
+      <ul class="picker-list">
+        {
+          classes.map((guide) => (
+            <li>
+              <a class="link-chip" href={pageHref(base, guide.key)}>
+                <img src={iconUrl(guide.icon, "medium")} alt="" width="32" height="32" />
+                <span>
+                  <b>{guide.className}</b>
+                  <small>{guide.specName}</small>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <footer class="wrap small muted">Forever Codex is a fan-made reference. Not affiliated with Blizzard.</footer>
+  </body>
+</html>

@@ -1,35 +1,42 @@
-import { endgamePlan, feralheartGuide } from "@btc/guide-data";
+import type { EndgamePlan } from "@codex/guide-data";
 import { WowLink } from "../../components/WowLink/index.ts";
-import { isRecordOf, storedValue, useStored } from "../../lib/storage/index.ts";
+import { perCharacter, useCharacterStored, useGuide, withCharacter } from "../../lib/character/index.ts";
+import { isRecordOf } from "../../lib/storage/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { allGoals, countDone, currentPhase } from "./plan.utils.ts";
 
 const isBoolean = (value: unknown): value is boolean => typeof value === "boolean";
-/** Ticked goals of the level 60 plan and the Feralheart set guide, keyed by goal id. */
-const ticksStore = storedValue<Readonly<Record<string, boolean>>>("plan", {}, isRecordOf(isBoolean));
+/** Ticked goals of a class's checklists (the level 60 plan and its dungeon set), keyed by goal id. */
+const ticksStore = perCharacter<Readonly<Record<string, boolean>>>("plan", {}, isRecordOf(isBoolean));
 
-const PLANS = { "level-60": endgamePlan, feralheart: feralheartGuide };
+const ENDGAME_LEAD =
+  "What to work on at level 60 to get ready for raids, in order. Tick a goal when it is done: your ticks are saved in this browser. The addon shows the same list and ticks gear, profession and quest goals by itself.";
 
 interface PlanProps {
-  /** Which checklist to show. Both save their ticks in the same place. */
-  readonly plan?: keyof typeof PLANS;
+  /** Which checklist to show: the level 60 plan, or the class's dungeon set quest chain. */
+  readonly source?: "endgame" | "tierSet";
 }
 
-export function Plan({ plan = "level-60" }: PlanProps) {
-  const [ticks, setTicks] = useStored(ticksStore);
+function PlanPage({ source = "endgame" }: PlanProps) {
+  const guide = useGuide();
+  const [ticks, setTicks] = useCharacterStored(ticksStore);
   useWowheadRefresh();
-  const { phases, sources } = PLANS[plan];
+  const plan = source === "tierSet" ? guide.tierSet?.plan : guide.endgamePlan;
+  if (!plan) return null;
+  const lead = source === "tierSet" ? guide.tierSet?.lead : ENDGAME_LEAD;
+  const { phases, sources } = plan;
   const overall = countDone(allGoals(phases), ticks);
   const current = currentPhase(phases, ticks);
 
   return (
     <>
+      <p className="lead">{lead}</p>
       <div className="card plan-total">
         <b>
           {overall.done} of {overall.total} goals done
         </b>
         <div className="progress">
-          <i style={{ width: `${(100 * overall.done) / overall.total}%` }} />
+          <i style={{ width: `${overall.total ? (100 * overall.done) / overall.total : 0}%` }} />
         </div>
       </div>
       <ol className="timeline">
@@ -89,17 +96,25 @@ export function Plan({ plan = "level-60" }: PlanProps) {
           );
         })}
       </ol>
-      <p className="small muted">
-        Sources:{" "}
-        {sources.map((source, index) => (
-          <span key={source.url}>
-            {index > 0 && ", "}
-            <a href={source.url} target="_blank" rel="noopener">
-              {source.title}
-            </a>
-          </span>
-        ))}
-      </p>
+      <SourceLinks sources={sources} />
     </>
   );
 }
+
+function SourceLinks({ sources }: { readonly sources: EndgamePlan["sources"] }) {
+  return (
+    <p className="small muted">
+      Sources:{" "}
+      {sources.map((source, index) => (
+        <span key={source.url}>
+          {index > 0 && ", "}
+          <a href={source.url} target="_blank" rel="noopener">
+            {source.title}
+          </a>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+export const Plan = withCharacter(PlanPage);

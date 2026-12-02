@@ -1,4 +1,4 @@
-import { type Dungeon, dungeons } from "@btc/guide-data";
+import { type Dungeon, dungeons } from "@codex/guide-data";
 
 /** Dungeons worth running at a level: from one level before the range starts until it ends. */
 export const dungeonsForLevel = (level: number, list: readonly Dungeon[] = dungeons): Dungeon[] =>

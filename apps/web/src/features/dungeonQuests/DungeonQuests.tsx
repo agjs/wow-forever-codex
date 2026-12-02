@@ -6,12 +6,13 @@ import {
   type QuestStop,
   questStops,
   wayCommand,
-} from "@btc/guide-data";
+} from "@codex/guide-data";
 import { CopyButton } from "../../components/CopyButton/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { perCharacter, useCharacterStored, withCharacter } from "../../lib/character/index.ts";
 import { formatRange, plural, useLevel } from "../../lib/level/index.ts";
-import { isRecordOf, isString, storedValue, useStored } from "../../lib/storage/index.ts";
+import { isRecordOf, isString } from "../../lib/storage/index.ts";
 import { useWowheadRefresh, wowheadUrl } from "../../lib/wowhead/index.ts";
 import {
   isQuestStatus,
@@ -26,8 +27,8 @@ import {
   withStatus,
 } from "./dungeonQuests.utils.ts";
 
-const statusStore = storedValue<QuestStatuses>("dqst", {}, isRecordOf(isQuestStatus));
-const selectedStore = storedValue<string | null>("dqsel", null, (v): v is string | null => v === null || isString(v));
+const statusStore = perCharacter<QuestStatuses>("dqst", {}, isRecordOf(isQuestStatus));
+const selectedStore = perCharacter<string | null>("dqsel", null, (v): v is string | null => v === null || isString(v));
 
 const Giver = ({ quest }: { readonly quest: DungeonQuest }) =>
   quest.npcId ? <WowLink path={`npc=${quest.npcId}`}>{quest.giver}</WowLink> : quest.giver;
@@ -193,10 +194,11 @@ function NextStepText({
   );
 }
 
-export function DungeonQuests() {
+/** Dungeon quests for Horde and both-faction quests, with your status for each (saved per class). */
+function DungeonQuestsPage() {
   const [level] = useLevel();
-  const [statuses, setStatuses] = useStored(statusStore);
-  const [saved, setSaved] = useStored(selectedStore);
+  const [statuses, setStatuses] = useCharacterStored(statusStore);
+  const [saved, setSaved] = useCharacterStored(selectedStore);
   const list = pickDungeon(dungeonQuests, level, statuses, saved);
   useWowheadRefresh();
   if (!list) return null;
@@ -271,8 +273,8 @@ export function DungeonQuests() {
         </div>
         <div className="dqsync">
           <span className="small muted">
-            <b>In game:</b> the Bear Tank Codex addon shows this same list with your real quest status, updating as you
-            play. Type <code>/btq</code> to open it. <a href="#addon">How to install</a>
+            <b>In game:</b> the Forever Codex addon shows this same list with your real quest status, updating as you
+            play. Type <code>/codex</code> to open it. <a href="#addon">How to install</a>
           </span>
         </div>
       </div>
@@ -320,3 +322,5 @@ export function DungeonQuests() {
     </>
   );
 }
+
+export const DungeonQuests = withCharacter(DungeonQuestsPage);

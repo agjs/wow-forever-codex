@@ -1,6 +1,8 @@
+import { classGuides } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
+import { fakeGuide } from "../../testing/fakeGuide.ts";
 import { createLinker, linkify } from "./linkify.ts";
-import { guideLinks } from "./wowhead.links.ts";
+import { linkerFor, linksFor } from "./wowhead.links.ts";
 
 const linker = createLinker({ "Bear Form": "spell=5487", "Dire Bear Form": "spell=9634", Maul: "spell=9881" });
 
@@ -25,9 +27,24 @@ describe("linkify", () => {
 });
 
 describe("guide links", () => {
-  it("cover rotation spells, talents and extra items", () => {
-    expect(guideLinks.Maul).toBe("spell=9881");
-    expect(guideLinks["Primal Bite"]).toMatch(/^spell=/);
-    expect(guideLinks["Wolfshead Helm"]).toBe("item=8345");
+  const druid = classGuides.druid;
+
+  it("cover rotation spells, talents and extra items of the guide", () => {
+    const links = linksFor(druid);
+    expect(links.Maul).toBe("spell=9881");
+    expect(links["Primal Bite"]).toMatch(/^spell=/);
+    expect(links["Wolfshead Helm"]).toBe("item=8345");
+  });
+
+  it("are built once per guide", () => {
+    expect(linksFor(druid)).toBe(linksFor(druid));
+    expect(linkerFor(druid)).toBe(linkerFor(druid));
+  });
+
+  it("are not shared between guides", () => {
+    const fake = fakeGuide({ spells: {}, extraLinks: { Zap: "spell=1" } });
+    expect(linksFor(fake).Maul).toBeUndefined();
+    expect(linksFor(fake).Zap).toBe("spell=1");
+    expect(linkerFor(fake)).not.toBe(linkerFor(druid));
   });
 });

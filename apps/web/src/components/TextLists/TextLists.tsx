@@ -1,4 +1,4 @@
-import type { TitledText } from "@btc/guide-data";
+import type { TitledText } from "@codex/guide-data";
 import { Rich } from "../Rich/index.ts";
 
 /** Bold title with an explanation, one per row. */

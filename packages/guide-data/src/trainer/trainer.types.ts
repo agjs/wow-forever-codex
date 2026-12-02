@@ -1,4 +1,4 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 import type { Origin, Source } from "../common/index.ts";
 
 export interface TrainerSpell {
@@ -11,7 +11,8 @@ export interface TrainerSpell {
 }
 
 export interface TrainerSpellInfo {
-  readonly category: "bear" | "cat" | "heal" | "util" | "skip";
+  /** Key into the class's `trainerCategories`. "skip" marks spells this build rarely uses. */
+  readonly category: string;
   readonly icon: string;
   readonly text: string;
 }

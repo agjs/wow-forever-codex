@@ -146,6 +146,17 @@ function M.install(state)
   _G.UnitLevel = function()
     return state.level or 50
   end
+  -- the character: class name and class token as the client returns them (state.classToken picks the class data)
+  _G.UnitClass = function()
+    local token = state.classToken or "DRUID"
+    return token:sub(1, 1) .. token:sub(2):lower(), token, 11
+  end
+  _G.UnitName = function()
+    return state.name or "Tankner", nil
+  end
+  _G.GetRealmName = function()
+    return state.realm or "Forever Realm"
+  end
   _G.GetRealZoneText = function()
     return state.zone or "Searing Gorge"
   end

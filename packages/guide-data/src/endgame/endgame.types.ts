@@ -1,4 +1,4 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 import type { Source } from "../common/index.ts";
 
 /** The level 60 plan: phases in the order to work on them, each a list of goals to tick off. */
@@ -33,6 +33,19 @@ export interface EndgameGoal {
 export interface SkillTarget {
   readonly name: string;
   readonly rank: number;
+}
+
+/** A class's dungeon set upgrade (Feralheart for a druid): its own page with a quest chain to tick off. */
+export interface TierSet {
+  /** Sidebar title, for example "Feralheart set". */
+  readonly title: string;
+  readonly icon: string;
+  /** Page heading and description for search engines. */
+  readonly heading: string;
+  readonly description: string;
+  /** The paragraph under the page heading. */
+  readonly lead: string;
+  readonly plan: EndgamePlan;
 }
 
 /** Where every point of Defense comes from at level 60, and how far gear before raids can take it. */

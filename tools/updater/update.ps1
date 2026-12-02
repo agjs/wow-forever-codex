@@ -1,15 +1,17 @@
 <#
-  Bear Tank Codex updater for Windows.
+  Forever Codex updater for Windows.
 
   Run once from PowerShell:
-    irm https://agjs.github.io/wow-forever-bear-tank/update.ps1 | iex
+    irm https://agjs.github.io/wow-forever-codex/update.ps1 | iex
 
   What it does:
     1. Finds your WoW: Forever AddOns folder (registry, common paths, or asks once) and remembers it.
     2. Compares the installed version with the latest one on the site; downloads only when newer.
-    3. Replaces AddOns\BearTankCodex and removes the old AddOns\BearTankQuests.
+    3. Replaces AddOns\ForeverCodex and removes the old AddOns\BearTankCodex and AddOns\BearTankQuests.
     4. On the first run, offers to update automatically every time you sign in to Windows,
-       and puts an "Update Bear Tank Codex" shortcut on your desktop.
+       and puts an "Update Forever Codex" shortcut on your desktop.
+    5. Moves over from the Bear Tank Codex updater: its settings, sign-in task and desktop shortcut are
+       replaced by the Forever Codex ones, so only one updater runs.
 
   Flags (when run as a saved script): -Quiet (no prompts, used by the automatic task), -Force (reinstall).
 #>
@@ -18,18 +20,26 @@ param([switch]$Quiet, [switch]$Force)
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"   # makes Invoke-WebRequest much faster in Windows PowerShell 5.1
 
-$Site = "https://agjs.github.io/wow-forever-bear-tank"
-$AddonName = "BearTankCodex"
-$LegacyAddons = @("BearTankQuests")
-$ConfigDir = Join-Path $env:APPDATA "BearTankCodex"
+$Site = "https://agjs.github.io/wow-forever-codex"
+$AddonName = "ForeverCodex"
+# Folders of earlier versions of the addon (Bear Tank Codex, and before it Bear Tank Quests), removed on install
+$LegacyAddons = @("BearTankCodex", "BearTankQuests")
+$ConfigDir = Join-Path $env:APPDATA "ForeverCodex"
 $ConfigFile = Join-Path $ConfigDir "config.json"
 $LocalScript = Join-Path $ConfigDir "update.ps1"
-$TaskName = "Bear Tank Codex updater"
+$TaskName = "Forever Codex updater"
+# What the Bear Tank Codex updater left behind on this PC: its sign-in task, desktop shortcut and settings folder
+$LegacyTaskName = "Bear Tank Codex updater"
+$LegacyShortcut = "Update Bear Tank Codex.lnk"
+$LegacyConfigFile = Join-Path $env:APPDATA "BearTankCodex\config.json"
 
 function Say($msg, $color = "Gray") { if (-not $Quiet) { Write-Host $msg -ForegroundColor $color } }
 
 function Read-Config {
-  if (Test-Path $ConfigFile) { return Get-Content $ConfigFile -Raw | ConvertFrom-Json }
+  # the settings from the Bear Tank Codex updater (the WoW folder) carry over when there are none yet
+  foreach ($file in @($ConfigFile, $LegacyConfigFile)) {
+    if (Test-Path $file) { return Get-Content $file -Raw | ConvertFrom-Json }
+  }
   return [pscustomobject]@{ addonsPath = $null }
 }
 
@@ -104,7 +114,7 @@ function Get-LatestVersion {
 # ---------- install ----------
 
 function Install-Latest($addonsPath, $version) {
-  $tmp = Join-Path $env:TEMP "BearTankCodex-$version"
+  $tmp = Join-Path $env:TEMP "ForeverCodex-$version"
   $zip = "$tmp.zip"
   Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
   Invoke-WebRequest -UseBasicParsing "$Site/$AddonName.zip?v=$version" -OutFile $zip
@@ -119,6 +129,17 @@ function Install-Latest($addonsPath, $version) {
   Remove-Item -Recurse -Force $tmp, $zip -ErrorAction SilentlyContinue
 }
 
+# ---------- moving over from the Bear Tank Codex updater ----------
+
+# Removes the old updater's desktop shortcut, sign-in task and settings folder. Its sign-in task would otherwise keep
+# running the old script, which installs the old addon again.
+function Remove-Legacy {
+  $desktop = [Environment]::GetFolderPath("Desktop")
+  Remove-Item -Force (Join-Path $desktop $LegacyShortcut) -ErrorAction SilentlyContinue
+  Unregister-ScheduledTask -TaskName $LegacyTaskName -Confirm:$false -ErrorAction SilentlyContinue
+  Remove-Item -Recurse -Force (Join-Path $env:APPDATA "BearTankCodex") -ErrorAction SilentlyContinue
+}
+
 # ---------- first-run setup: keep a local copy, desktop shortcut, optional sign-in task ----------
 
 function Ensure-LocalCopy {
@@ -128,7 +149,7 @@ function Ensure-LocalCopy {
 
 function Ensure-Shortcut {
   $desktop = [Environment]::GetFolderPath("Desktop")
-  $lnk = Join-Path $desktop "Update Bear Tank Codex.lnk"
+  $lnk = Join-Path $desktop "Update Forever Codex.lnk"
   if (Test-Path $lnk) { return }
   $shell = New-Object -ComObject WScript.Shell
   $s = $shell.CreateShortcut($lnk)
@@ -136,12 +157,14 @@ function Ensure-Shortcut {
   $s.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$LocalScript`""
   $s.WorkingDirectory = $ConfigDir
   $s.Save()
-  Say "Added an 'Update Bear Tank Codex' shortcut to your desktop." Green
+  Say "Added an 'Update Forever Codex' shortcut to your desktop." Green
 }
 
-function Ensure-SignInTask($config) {
-  if ($Quiet -or $config.askedAboutTask) { return }
-  $answer = Read-Host "Update automatically every time you sign in to Windows? (Y/n)"
+# $hadLegacyTask: the Bear Tank Codex updater had a sign-in task, so the new one takes its place without asking again.
+function Ensure-SignInTask($config, $hadLegacyTask) {
+  if ($Quiet) { return }
+  if (-not $hadLegacyTask -and $config.askedAboutTask) { return }
+  $answer = if ($hadLegacyTask) { "y" } else { Read-Host "Update automatically every time you sign in to Windows? (Y/n)" }
   $config | Add-Member -NotePropertyName askedAboutTask -NotePropertyValue $true -Force
   Save-Config $config
   if ($answer -match "^(n|no)$") { return }
@@ -157,21 +180,24 @@ function Ensure-SignInTask($config) {
 try {
   $config = Read-Config
   $addonsPath = Resolve-AddonsPath $config
+  Save-Config $config
   $installed = Get-InstalledVersion $addonsPath
   $latest = Get-LatestVersion
+  $hadLegacyTask = [bool](Get-ScheduledTask -TaskName $LegacyTaskName -ErrorAction SilentlyContinue)
 
   if ($Force -or $installed -ne $latest) {
-    Say "Installing Bear Tank Codex $latest into $addonsPath ..." Cyan
+    Say "Installing Forever Codex $latest into $addonsPath ..." Cyan
     Install-Latest $addonsPath $latest
-    Say "Bear Tank Codex $latest installed. Type /reload in game (or restart it) to load it." Green
+    Say "Forever Codex $latest installed. Type /reload in game (or restart it) to load it." Green
   } else {
-    Say "Bear Tank Codex is up to date ($installed)." Green
+    Say "Forever Codex is up to date ($installed)." Green
   }
+  Remove-Legacy
 
   if (-not $Quiet) {
     Ensure-LocalCopy
     Ensure-Shortcut
-    Ensure-SignInTask $config
+    Ensure-SignInTask $config $hadLegacyTask
   }
 } catch {
   if ($Quiet) { exit 1 }

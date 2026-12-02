@@ -1,5 +1,6 @@
-import { type DefenseSource, defensePlan } from "@btc/guide-data";
+import type { DefenseSource } from "@codex/guide-data";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 
 function Rows({ sources }: { readonly sources: readonly DefenseSource[] }) {
   return sources.map((source) => (
@@ -33,8 +34,11 @@ function Total({ label, value }: { readonly label: string; readonly value: numbe
 }
 
 /** Every point of Defense before raids: the gear list, its enchants, then the swaps that add more. */
-export function Defense() {
-  const { base, cap, intro, gear, enchants, standardTotal, extras, maxTotal, verdict } = defensePlan;
+function DefensePage() {
+  const guide = useGuide();
+  const plan = guide.defensePlan;
+  if (!plan) return null;
+  const { base, cap, intro, gear, enchants, standardTotal, extras, maxTotal, verdict } = plan;
   return (
     <>
       <p>{intro}</p>
@@ -62,3 +66,5 @@ export function Defense() {
     </>
   );
 }
+
+export const Defense = withCharacter(DefensePage);

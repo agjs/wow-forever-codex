@@ -1,0 +1,17 @@
+---
+import { Dungeons } from "../../features/dungeons/index.ts";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { characterOf } from "../../lib/character/index.ts";
+import { pathsFor } from "../../navigation/index.ts";
+
+export function getStaticPaths() {
+  return pathsFor("dungeons");
+}
+
+const character = characterOf(Astro.params.character);
+---
+
+<GuideLayout character={character} slug="dungeons">
+  <p class="lead">Quests to grab, the route, and every boss. Your level's dungeons are highlighted.</p>
+  <Dungeons client:load character={character} />
+</GuideLayout>

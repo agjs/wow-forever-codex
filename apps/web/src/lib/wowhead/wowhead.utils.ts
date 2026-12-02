@@ -1,4 +1,4 @@
-import type { ItemConfidence } from "@btc/guide-data";
+import type { ItemConfidence } from "@codex/guide-data";
 
 const WOWHEAD = "https://www.wowhead.com";
 const ICONS = "https://wow.zamimg.com/images/wow/icons";

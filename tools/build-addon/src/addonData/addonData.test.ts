@@ -1,4 +1,4 @@
-import type { DungeonQuestList } from "@btc/guide-data";
+import type { DungeonQuestList } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { toChainStep, toDungeonQuests, toQuestTags, toTrainer } from "./addonData.ts";
 

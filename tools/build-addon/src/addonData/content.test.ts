@@ -1,11 +1,11 @@
-import * as guide from "@btc/guide-data";
+import * as guide from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { toDungeonGuides, toEnchantBands, toGear, toRotation } from "./content.ts";
 
 describe("website content for the addon", () => {
   it("keeps every gear item with an icon and quality", () => {
-    const gear = toGear(guide.gear);
-    expect(gear).toHaveLength(guide.gear.length);
+    const gear = toGear(guide.classGuides.druid.gear);
+    expect(gear).toHaveLength(guide.classGuides.druid.gear.length);
     for (const item of gear) {
       expect(item.icon.length, item.name).toBeGreaterThan(0);
       expect(item.quality, item.name).toBeGreaterThanOrEqual(0);
@@ -13,25 +13,20 @@ describe("website content for the addon", () => {
   });
 
   it("explains how to get every enchant", () => {
-    for (const band of toEnchantBands(guide.enchantPlan))
+    for (const band of toEnchantBands(guide.classGuides.druid.enchantPlan))
       for (const choice of band.choices) expect(choice.how, choice.name).not.toContain("Enchanting ?");
   });
 
   it("gives every rotation button an icon and spell ID", () => {
+    const druid = guide.classGuides.druid;
     const rotation = toRotation({
-      priorityLists: guide.priorityLists,
-      spells: guide.spells,
-      emergencyButtons: guide.emergencyButtons,
-      prePull: guide.rotation.prePull,
-      catFormNote: guide.catFormNote,
+      priorityListInfo: druid.priorityListInfo,
+      priorityLists: druid.priorityLists,
+      spells: druid.spells,
+      emergencyButtons: druid.emergencyButtons,
+      prePull: druid.rotation.prePull,
     });
-    for (const step of [
-      ...rotation.single,
-      ...rotation.cleave,
-      ...rotation.aoe,
-      ...rotation.cat,
-      ...rotation.emergency,
-    ])
+    for (const step of [...rotation.lists.flatMap((l) => l.steps), ...rotation.emergency])
       expect(step.spellId, step.spell).toBeGreaterThan(0);
   });
 

@@ -1,0 +1,27 @@
+---
+import type { ClassKey } from "@codex/guide-data";
+import { classGuides } from "@codex/guide-data";
+import { iconUrl } from "../../lib/wowhead/index.ts";
+import { switcherLinks } from "../../navigation/index.ts";
+
+interface Props {
+  /** The class being shown. */
+  readonly character: ClassKey;
+  /** The section being shown ("" for the home page). */
+  readonly slug: string;
+}
+
+const { character, slug } = Astro.props;
+const links = switcherLinks(import.meta.env.BASE_URL, classGuides[character], slug);
+---
+
+<nav class="class-switch" aria-label="Class">
+  {
+    links.map((link) => (
+      <a class="link-chip" href={link.href} aria-current={link.current ? "page" : undefined}>
+        <img src={iconUrl(link.icon, "medium")} alt="" width="24" height="24" />
+        <span>{link.className}</span>
+      </a>
+    ))
+  }
+</nav>

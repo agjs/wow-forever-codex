@@ -7,6 +7,6 @@ dist/
 .tsbuild
 
 # Built by tools/build-addon (pnpm build:addon); CI rebuilds them on every deploy
-apps/web/public/BearTankCodex.zip
+apps/web/public/ForeverCodex.zip
 apps/web/public/addon-version.txt
 apps/web/public/update.ps1

@@ -1,40 +1,41 @@
-import { secondSpec } from "@btc/guide-data";
+import type { ClassGuide, SecondSpec as SecondSpecData } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { Segmented } from "../../components/Segmented/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { PlainList, Steps } from "../../components/TextLists/index.ts";
+import { perCharacter, useCharacterStored, useGuide } from "../../lib/character/index.ts";
 import { ranksAfter, TALENT_POINTS_AT_60, talentPointsAt } from "../../lib/level/index.ts";
-import { isOneOf, storedValue, useStored } from "../../lib/storage/index.ts";
+import { isString } from "../../lib/storage/index.ts";
 import { TalentTrees } from "./TalentTrees.tsx";
 import { nodeByKey } from "./talents.utils.ts";
 
-const SPECS = ["cat", "balance"] as const;
-const specStore = storedValue("spec2", "cat", isOneOf(SPECS));
-const nameOf = (key: string) => nodeByKey(key)?.name ?? key;
+/** The build the visitor picked last. Defaults to the first build of the class. */
+const specStore = perCharacter("spec2", "", isString);
 
-/** The dual-spec build: cat DPS or Balance, spent the way it should be at your level. */
-export function SecondSpec({ level }: { readonly level: number }) {
-  const [spec, setSpec] = useStored(specStore);
-  const build = secondSpec[spec];
+const nameOf = (guide: ClassGuide, key: string): string => nodeByKey(guide, key)?.name ?? key;
+
+/** The dual-spec build (second spec): its talents, spent the way they should be at your level. */
+export function SecondSpec({ level, secondSpec }: { readonly level: number; readonly secondSpec: SecondSpecData }) {
+  const guide = useGuide();
+  const [saved, setSpec] = useCharacterStored(specStore);
+  const build = secondSpec.builds.find((b) => b.key === saved) ?? secondSpec.builds[0];
+  if (!build) return null;
   const points = talentPointsAt(level);
   const ranks = ranksAfter(build.order, points);
   const planned = ranksAfter(build.order, TALENT_POINTS_AT_60);
-  const now = Object.entries(ranks).map(([key, rank]) => `${nameOf(key)} ${rank}`);
+  const now = Object.entries(ranks).map(([key, rank]) => `${nameOf(guide, key)} ${rank}`);
   const later = Object.entries(planned)
     .filter(([key, rank]) => (ranks[key] ?? 0) < rank)
-    .map(([key, rank]) => `${nameOf(key)} ${ranks[key] ? `${ranks[key]}→${rank}` : rank}`);
+    .map(([key, rank]) => `${nameOf(guide, key)} ${ranks[key] ? `${ranks[key]}→${rank}` : rank}`);
 
   return (
     <>
       <PlainList items={secondSpec.dualSpecNotes} />
       <Segmented
         label="Second spec"
-        options={[
-          ["cat", "Feral cat DPS"],
-          ["balance", "Balance"],
-        ]}
-        value={spec}
+        options={secondSpec.builds.map((b) => [b.key, b.label] as const)}
+        value={build.key}
         onChange={setSpec}
       />
       <div className="card">

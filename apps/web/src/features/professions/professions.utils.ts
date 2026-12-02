@@ -1,4 +1,4 @@
-import type { CraftStep, ProfessionRank, Subcraft } from "@btc/guide-data";
+import type { CraftStep, ProfessionRank, Subcraft } from "@codex/guide-data";
 
 export const MAX_SKILL = 300;
 /** Each trainer rank raises your skill cap by 75 when the data doesn't give one. */

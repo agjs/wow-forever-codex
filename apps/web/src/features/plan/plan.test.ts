@@ -1,4 +1,4 @@
-import type { EndgamePhase } from "@btc/guide-data";
+import type { EndgamePhase } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { allGoals, countDone, currentPhase } from "./plan.utils.ts";
 

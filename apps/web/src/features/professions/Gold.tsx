@@ -1,8 +1,9 @@
-import { type GoldBand, gold } from "@btc/guide-data";
+import type { GoldBand } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { Notes, PlainList } from "../../components/TextLists/index.ts";
+import { useGuide } from "../../lib/character/index.ts";
 import { formatRange } from "../../lib/level/index.ts";
 
 function Band({ band }: { readonly band: GoldBand }) {
@@ -29,7 +30,9 @@ function Band({ band }: { readonly band: GoldBand }) {
   );
 }
 
+/** Making gold: what to sell and farm at your level, and what to save for. */
 export function Gold({ level }: { readonly level: number }) {
+  const { gold } = useGuide();
   const [current, ...later] = gold.bands.filter((band) => band.levels.max >= level);
   return (
     <>

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { isNumber, isOneOf, isRecordOf, storedValue } from "./storage.ts";
+import { isNumber, isOneOf, isRecordOf, storageKey, storedValue } from "./storage.ts";
 
 beforeEach(() => localStorage.clear());
 
@@ -11,6 +11,7 @@ describe("storedValue", () => {
     level.set(42);
     expect(level.get()).toBe(42);
     expect(localStorage.getItem("btc:level")).toBe("42");
+    expect(localStorage.getItem(storageKey("level"))).toBe("42");
   });
 
   it("reads values saved by the original site and ignores invalid ones", () => {

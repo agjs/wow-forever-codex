@@ -1,22 +1,32 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 import type { Origin, Reagent, Source } from "../common/index.ts";
 
+/** The secondary professions every character can have next to its two main ones. */
 export interface Professions {
-  readonly leatherworking: Leatherworking;
   readonly cooking: Cooking;
   readonly fishing: Fishing;
 }
 
-export interface Leatherworking {
+/** A main profession that crafts items (Leatherworking, Tailoring, Enchanting, ...), leveled from 1 to 300. */
+export interface CraftingProfession {
+  readonly key: string;
+  readonly name: string;
+  readonly icon: string;
   readonly changes: readonly string[];
   readonly ranks: readonly ProfessionRank[];
-  readonly skinningRanks: readonly ProfessionRank[];
+  /** The gathering profession that feeds it, when the character has one (Skinning for Leatherworking). */
+  readonly gathering?: GatheringProfession;
   readonly steps: readonly CraftStep[];
   readonly subcrafts: readonly Subcraft[];
   readonly farming: readonly FarmingSpot[];
   readonly usefulCrafts: readonly UsefulCraft[];
   readonly gold: readonly string[];
   readonly sources: readonly Source[];
+}
+
+export interface GatheringProfession {
+  readonly name: string;
+  readonly ranks: readonly ProfessionRank[];
 }
 
 export interface ProfessionRank {

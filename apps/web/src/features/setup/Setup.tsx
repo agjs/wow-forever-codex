@@ -1,15 +1,17 @@
-import { addons, keybinds, macros, qualityOfLife } from "@btc/guide-data";
 import { CopyButton } from "../../components/CopyButton/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { Notes } from "../../components/TextLists/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 
 /** Action bars, settings, habits and the first-login checklist. Static HTML. */
-export function QualityOfLife() {
+function QualityOfLifeView() {
+  const { qualityOfLife, pageCopy } = useGuide();
   const { actionBars, settings, habits, checklist, sources } = qualityOfLife;
   return (
     <>
-      <h3>Make every bar change with your form</h3>
+      <p className="lead">{pageCopy.setupLead}</p>
+      <h3>Set up your action bars</h3>
       <p className="lead" style={{ marginBottom: 12 }}>
         {actionBars.intro}
       </p>
@@ -19,7 +21,7 @@ export function QualityOfLife() {
         ))}
       </ol>
       <p className="small muted">
-        {actionBars.alt} No addon? The "One button" macros below do a different thing in each form.
+        {actionBars.alt} {pageCopy.noAddonMacros}
       </p>
       <h3>Settings to change once</h3>
       <Notes items={settings} />
@@ -41,7 +43,8 @@ export function QualityOfLife() {
 }
 
 /** Macros with copy buttons (an island: the buttons need JavaScript). */
-export function Macros() {
+function MacrosView() {
+  const { macros } = useGuide();
   return (
     <div className="macros">
       {macros.map((macro) => (
@@ -65,7 +68,8 @@ export function Macros() {
   );
 }
 
-export function KeybindsAndAddons() {
+function KeybindsAndAddonsView() {
+  const { keybinds, addons } = useGuide();
   return (
     <div className="cards2">
       <div className="card">
@@ -94,3 +98,7 @@ export function KeybindsAndAddons() {
     </div>
   );
 }
+
+export const QualityOfLife = withCharacter(QualityOfLifeView);
+export const Macros = withCharacter(MacrosView);
+export const KeybindsAndAddons = withCharacter(KeybindsAndAddonsView);

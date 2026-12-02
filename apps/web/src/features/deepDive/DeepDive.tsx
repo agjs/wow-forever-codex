@@ -1,26 +1,17 @@
-import {
-  abilities,
-  consumables,
-  enchantsAt60,
-  mechanics,
-  meta,
-  racials,
-  sources,
-  statPriority,
-  talents,
-} from "@btc/guide-data";
 import { useState } from "react";
 import { Rich } from "../../components/Rich/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import { useLevel } from "../../lib/level/index.ts";
-import { FINAL_RANKS, tankRanksAt } from "../talents/index.ts";
+import { finalRanks, tankRanksAt } from "../talents/index.ts";
 import { armorReduction, derivedStats } from "./deepDive.utils.ts";
 
 /** "Your numbers at this level": an island, it follows the level. */
-export function DerivedStats() {
+function DerivedStatsView() {
+  const guide = useGuide();
   const [level] = useLevel();
   return (
     <div className="stats">
-      {derivedStats(level, tankRanksAt(level)).map((stat) => (
+      {derivedStats(level, tankRanksAt(guide, level)).map((stat) => (
         <div key={stat.name} className="stat">
           <div className="k">{stat.name}</div>
           <div className="v">{stat.value}</div>
@@ -40,7 +31,7 @@ const FORMS = [
 const numberFrom = (text: string, fallback = 0) => (Number.isFinite(Number(text)) ? Number(text) : fallback);
 
 /** Armor calculator: an island. */
-export function ArmorCalculator() {
+function ArmorCalculatorView() {
   const [gearArmor, setGearArmor] = useState("1500");
   const [agility, setAgility] = useState("150");
   const [formMultiplier, setForm] = useState(4.6);
@@ -107,8 +98,10 @@ const MATRIX_COLUMNS = [
   "Rage gen",
 ];
 
-export function TalentMatrix() {
-  const rows = Object.entries(talents).filter(([key, t]) => FINAL_RANKS[key] && t.effects.length);
+function TalentMatrixView() {
+  const guide = useGuide();
+  const ranksAt60 = finalRanks(guide);
+  const rows = Object.entries(guide.talents).filter(([key, t]) => ranksAt60[key] && t.effects.length);
   return (
     <div className="tablewrap">
       <table className="mx">
@@ -122,7 +115,7 @@ export function TalentMatrix() {
         </thead>
         <tbody>
           {rows.map(([key, talent]) => {
-            const ranks = FINAL_RANKS[key] ?? 0;
+            const ranks = ranksAt60[key] ?? 0;
             return (
               <tr key={key}>
                 <td>
@@ -167,7 +160,8 @@ function KeyValues({ items }: { readonly items: readonly { readonly name: string
   );
 }
 
-export function Mechanics() {
+function MechanicsView() {
+  const { mechanics } = useGuide();
   return (
     <ul className="kv">
       {mechanics.map((m) => (
@@ -180,7 +174,8 @@ export function Mechanics() {
   );
 }
 
-export function StatPriority() {
+function StatPriorityView() {
+  const { statPriority } = useGuide();
   return (
     <ul className="kv">
       <li>
@@ -196,7 +191,8 @@ export function StatPriority() {
   );
 }
 
-export function EnchantsAndConsumables() {
+function EnchantsAndConsumablesView() {
+  const { enchantsAt60, consumables } = useGuide();
   return (
     <div className="cards2">
       <div>
@@ -211,9 +207,13 @@ export function EnchantsAndConsumables() {
   );
 }
 
-export const Racials = () => <KeyValues items={racials} />;
+function RacialsView() {
+  const { racials } = useGuide();
+  return <KeyValues items={racials} />;
+}
 
-export function Abilities() {
+function AbilitiesView() {
+  const { abilities } = useGuide();
   return (
     <div className="tablewrap">
       <table className="mx">
@@ -242,7 +242,8 @@ export function Abilities() {
   );
 }
 
-export function Sources() {
+function SourcesView() {
+  const { sources, meta } = useGuide();
   return (
     <>
       <ul>
@@ -258,3 +259,13 @@ export function Sources() {
     </>
   );
 }
+
+export const DerivedStats = withCharacter(DerivedStatsView);
+export const ArmorCalculator = withCharacter(ArmorCalculatorView);
+export const TalentMatrix = withCharacter(TalentMatrixView);
+export const Mechanics = withCharacter(MechanicsView);
+export const StatPriority = withCharacter(StatPriorityView);
+export const EnchantsAndConsumables = withCharacter(EnchantsAndConsumablesView);
+export const Racials = withCharacter(RacialsView);
+export const Abilities = withCharacter(AbilitiesView);
+export const Sources = withCharacter(SourcesView);

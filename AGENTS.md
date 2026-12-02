@@ -1,8 +1,8 @@
 ## AI Assistant Instructions
 
-You are an expert TypeScript and Lua developer working on **Bear Tank Codex**: a WoW: Forever guide for a Horde
-Feral Druid bear tank, published as a website (https://agjs.github.io/wow-forever-bear-tank/) and as an in-game
-addon. Both are built from one typed data package.
+You are an expert TypeScript and Lua developer working on **Forever Codex**: a WoW: Forever guide for Horde
+characters, one guide per class (the first was a Feral Druid bear tank), published as a website
+(https://agjs.github.io/wow-forever-codex/) and as an in-game addon. Both are built from one typed data package.
 
 ## Quick reference
 
@@ -21,8 +21,8 @@ addon. Both are built from one typed data package.
 
 ```
 apps/
-  web/            Astro 7 site, React 19 islands, Tailwind 4: one static page per section (SEO)
-  addon/          BearTankCodex WoW addon (Lua 5.1) + its LuaJIT test runner and WoW mock
+  web/            Astro 7 site, React 19 islands, Tailwind 4: one static page per class and section (SEO)
+  addon/          ForeverCodex WoW addon (Lua 5.1) + its LuaJIT test runner and WoW mock
 packages/
   guide-data/     ALL guide content as typed data, one folder per domain
 tools/
@@ -35,13 +35,23 @@ tools/
 The single source of truth. The website and the addon must never hold their own copy of guide content.
 
 ```
-src/<domain>/
-├── <domain>.data.ts     # the content, typed
+src/<domain>/            # one folder per domain: talents, combat, trainer, gear, dungeons, leveling, ...
 ├── <domain>.types.ts    # interfaces for it
-├── <domain>.test.ts     # integrity rules (talent trees valid, route has no gaps, ...)
+├── <domain>.data.ts     # the content, ONLY when it is the same for every character (dungeons, route, camps, ...)
+├── <domain>.test.ts     # integrity rules for that shared content (route has no gaps, ...)
 └── index.ts             # public exports
+src/classes/
+├── classes.types.ts     # ClassKey and ClassGuide: everything the codex says about one class
+├── classes.data.ts      # classGuides, classKeys, DEFAULT_CLASS
+├── classes.test.ts      # integrity rules run for EVERY class (talent trees valid, rotation spells exist, ...)
+└── <class>/             # one folder per class: <domain>.data.ts files and an index.ts that builds its ClassGuide
 src/common/              # shared types: LevelRange, Source, TitledText, QuestRef, Reagent, Origin
 ```
+
+**General or class-specific?** Content that reads the same for every character is exported on its own (dungeons,
+dungeon quests, the leveling route, camps, Cooking, Fishing). Everything else belongs to a class guide. To add a
+class: add its key to `ClassKey`, create `src/classes/<class>/`, and list it in `classes.data.ts`. Parts a new class
+does not have yet (level 60 plan, dungeon set, PvP, second spec) are optional; the site and the addon hide them.
 
 **Rules**
 
@@ -52,12 +62,15 @@ src/common/              # shared types: LevelRange, Source, TitledText, QuestRe
 
 ## Website (`apps/web`)
 
-- One Astro page per section in `src/pages`, all inside `src/layouts/GuideLayout.astro`. Sections are listed once in
-  `src/navigation/navigation.constants.ts` (sidebar, titles, SEO descriptions, redirects from old `#tab` links).
+- One Astro page per class and section in `src/pages/[character]`, all inside `src/layouts/GuideLayout.astro`.
+  Sections are listed once in `src/navigation/navigation.constants.ts` (sidebar, titles, SEO descriptions, and which
+  classes have them). The class picker in the header links to the same section for another class.
+- Components never import class data directly: they read the current class's guide from the character context
+  (`lib/character`), so the same component serves every class.
 - Anything that depends on the player's level is a React island (`client:load`). Islands render on the server at
   level 10 so every page's full content is in the HTML for search engines, then switch to the saved level.
-- Browser state goes through `lib/storage` (`storedValue` + `useStored`). Keys keep the original site's `btc:` names,
-  so saved levels, ticks and quest statuses carry over.
+- Browser state goes through `lib/storage` and is saved per character. The druid keeps the original site's `btc:`
+  keys (so saved levels, ticks and quest statuses carry over); other classes use `btc:<class>:<key>`.
 - Guide text renders through `<Rich>`, which links spell, item, NPC and quest names to Wowhead (`lib/wowhead`).
 - `src/styles/guide.css` is the site's design (ported from the first version). Tailwind utilities are available, its
   base reset is not loaded.

@@ -1,0 +1,26 @@
+---
+import { classGuides } from "@codex/guide-data";
+import { Defense, Plan } from "../../features/plan/index.ts";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { characterOf } from "../../lib/character/index.ts";
+import { pathsFor } from "../../navigation/index.ts";
+
+export function getStaticPaths() {
+  return pathsFor("level-60");
+}
+
+const character = characterOf(Astro.params.character);
+const guide = classGuides[character];
+---
+
+<GuideLayout character={character} slug="level-60">
+  <Plan client:load character={character} />
+  {
+    guide.defensePlan && (
+      <>
+        <h2 id="defense">Defense, point by point</h2>
+        <Defense character={character} />
+      </>
+    )
+  }
+</GuideLayout>

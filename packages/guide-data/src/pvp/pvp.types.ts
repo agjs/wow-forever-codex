@@ -1,16 +1,17 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 import type { Origin, Source } from "../common/index.ts";
 
 export interface Pvp {
   readonly basics: readonly string[];
-  readonly feral: FeralPvp;
+  /** How this guide's spec fights in PvP. */
+  readonly spec: SpecPvp;
   readonly classes: readonly PvpClass[];
   readonly allianceRaces: readonly AllianceRace[];
   readonly general: readonly PvpTip[];
   readonly sources: readonly Source[];
 }
 
-export interface FeralPvp {
+export interface SpecPvp {
   readonly summary: string;
   readonly tips: readonly PvpTip[];
   readonly byLevel: readonly PvpLevelNote[];

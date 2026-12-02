@@ -1,4 +1,4 @@
-import type { EndgameGoal, EndgamePhase } from "@btc/guide-data";
+import type { EndgameGoal, EndgamePhase } from "@codex/guide-data";
 
 export type Ticks = Readonly<Record<string, boolean>>;
 

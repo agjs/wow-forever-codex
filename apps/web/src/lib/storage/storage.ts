@@ -14,8 +14,12 @@ export interface StoredValue<T> {
   readonly subscribe: (listener: () => void) => () => void;
 }
 
+/** The full localStorage key for a name, for example "level" -> "btc:level". */
+export const storageKey = (name: string): string => PREFIX + name;
+
+/** `key` is the name after the "btc:" prefix (see `storageKey`). */
 export function storedValue<T>(key: string, fallback: T, isValid: (value: unknown) => value is T): StoredValue<T> {
-  const fullKey = PREFIX + key;
+  const fullKey = storageKey(key);
   const listeners = new Set<() => void>();
   let cachedRaw: string | null | undefined;
   let cached = fallback;

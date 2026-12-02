@@ -1,0 +1,20 @@
+---
+import { Camps } from "../../features/camps/index.ts";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { characterOf } from "../../lib/character/index.ts";
+import { pathsFor } from "../../navigation/index.ts";
+
+export function getStaticPaths() {
+  return pathsFor("camps");
+}
+
+const character = characterOf(Astro.params.character);
+---
+
+<GuideLayout character={character} slug="camps">
+  <p class="lead">
+    Forever's new systems for your professions: camp items you place at a campfire, Waylaid Crates you fill for
+    Merchant's Favor, and Craftsman's Writs for reputation.
+  </p>
+  <Camps character={character} />
+</GuideLayout>

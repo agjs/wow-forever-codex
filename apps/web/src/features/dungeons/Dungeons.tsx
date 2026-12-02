@@ -1,6 +1,7 @@
-import type { Dungeon } from "@btc/guide-data";
+import type { Dungeon } from "@codex/guide-data";
 import { useEffect, useState } from "react";
 import { Rich } from "../../components/Rich/index.ts";
+import { withCharacter } from "../../lib/character/index.ts";
 import { formatRange, useLevel } from "../../lib/level/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { byStartLevel, dungeonsForLevel, isNewInForever } from "./dungeons.utils.ts";
@@ -105,7 +106,7 @@ function DungeonView({ dungeon, fits }: { readonly dungeon: Dungeon; readonly fi
 }
 
 /** Dungeon list (outleveled ones hidden) and the selected dungeon's cheat sheet. Open one with #key. */
-export function Dungeons() {
+function DungeonsPage() {
   const [level] = useLevel();
   const [selected, setSelected] = useState<string | undefined>();
   useEffect(() => {
@@ -148,3 +149,5 @@ export function Dungeons() {
     </div>
   );
 }
+
+export const Dungeons = withCharacter(DungeonsPage);

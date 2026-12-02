@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 
 export default defineConfig({
   site: "https://agjs.github.io",
-  base: "/wow-forever-bear-tank",
+  base: "/wow-forever-codex",
   trailingSlash: "always",
   integrations: [react(), sitemap()],
   vite: { plugins: [tailwindcss()] },

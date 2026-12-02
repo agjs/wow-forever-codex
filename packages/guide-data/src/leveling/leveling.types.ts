@@ -1,4 +1,4 @@
-// Bear Tank Codex guide data. The website and the addon are both built from this package.
+// Forever Codex guide data. The website and the addon are both built from this package.
 import type { ItemConfidence, LevelRange } from "../common/index.ts";
 
 export interface RouteStep {
@@ -33,7 +33,7 @@ export interface Ability {
   readonly level: number;
   readonly name: string;
   readonly text: string;
-  readonly kind: "core" | "util" | "cat";
+  readonly kind: string;
 }
 
 /** A big moment on the way to 60, shown as "coming up" on the Today page. */

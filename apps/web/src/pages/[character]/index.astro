@@ -1,0 +1,16 @@
+---
+import { Today } from "../../features/today/index.ts";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { characterOf } from "../../lib/character/index.ts";
+import { pathsFor } from "../../navigation/index.ts";
+
+export function getStaticPaths() {
+  return pathsFor("");
+}
+
+const character = characterOf(Astro.params.character);
+---
+
+<GuideLayout character={character} slug="">
+  <Today client:load character={character} />
+</GuideLayout>

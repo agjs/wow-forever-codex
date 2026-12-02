@@ -1,50 +1,52 @@
 import { Segmented } from "../../components/Segmented/index.ts";
+import { useCharacterStored, useGuide, withCharacter } from "../../lib/character/index.ts";
 import { useLevel } from "../../lib/level/index.ts";
-import { isNumber, isOneOf, type StoredValue, storedValue, useStored } from "../../lib/storage/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { Cooking } from "./Cooking.tsx";
-import { Farming } from "./Farming.tsx";
+import { Crafting } from "./Crafting.tsx";
 import { Fishing } from "./Fishing.tsx";
+import { Gathering } from "./Gathering.tsx";
 import { Gold } from "./Gold.tsx";
-import { Leatherworking } from "./Leatherworking.tsx";
+import { tabStore } from "./professions.store.ts";
+import { type ProfessionTab, professionTabs } from "./professions.tabs.ts";
 
-const TABS = [
-  ["lw", "Leatherworking"],
-  ["farm", "Leather farming"],
-  ["cook", "Cooking"],
-  ["fish", "Fishing"],
-  ["gold", "Gold"],
-] as const;
-type Tab = (typeof TABS)[number][0];
+function TabView({ tab, level }: { readonly tab: ProfessionTab; readonly level: number }) {
+  const view = tab.view;
+  switch (view.kind) {
+    case "craft":
+      return <Crafting profession={view.profession} />;
+    case "gather":
+      return <Gathering profession={view.profession} gathering={view.gathering} level={level} />;
+    case "cook":
+      return <Cooking level={level} />;
+    case "fish":
+      return <Fishing />;
+    case "gold":
+      return <Gold level={level} />;
+  }
+}
 
-const tabStore = storedValue<Tab>("prof", "lw", isOneOf(TABS.map(([tab]) => tab)));
-
-/** Skill per profession, saved as "skill:lw" etc. like the original site. Leatherworking starts at 150. */
-const skillStore = (key: string, fallback = 1): StoredValue<number> => storedValue(`skill:${key}`, fallback, isNumber);
-const SKILLS = {
-  lw: skillStore("lw", 150),
-  skin: skillStore("skin"),
-  cook: skillStore("cook"),
-  fish: skillStore("fish"),
-} as const;
-
-export function Professions() {
+/** The professions page: one tab per profession, with the skill you enter and what to do at it. */
+function ProfessionsPage() {
+  const guide = useGuide();
   const [level] = useLevel();
-  const [tab, setTab] = useStored(tabStore);
-  const [lw, setLw] = useStored(SKILLS.lw);
-  const [skin, setSkin] = useStored(SKILLS.skin);
-  const [cook, setCook] = useStored(SKILLS.cook);
-  const [fish, setFish] = useStored(SKILLS.fish);
+  const [saved, setTab] = useCharacterStored(tabStore);
   useWowheadRefresh();
+  const tabs = professionTabs(guide);
+  const tab = tabs.find((t) => t.id === saved) ?? tabs[0];
+  if (!tab) return null;
 
   return (
     <>
-      <Segmented label="Profession" options={TABS} value={tab} onChange={setTab} />
-      {tab === "lw" && <Leatherworking skill={lw} onSkill={setLw} />}
-      {tab === "farm" && <Farming level={level} skill={skin} onSkill={setSkin} />}
-      {tab === "cook" && <Cooking level={level} skill={cook} onSkill={setCook} />}
-      {tab === "fish" && <Fishing skill={fish} onSkill={setFish} />}
-      {tab === "gold" && <Gold level={level} />}
+      <Segmented
+        label="Profession"
+        options={tabs.map((t) => [t.id, t.label] as const)}
+        value={tab.id}
+        onChange={setTab}
+      />
+      <TabView tab={tab} level={level} />
     </>
   );
 }
+
+export const Professions = withCharacter(ProfessionsPage);

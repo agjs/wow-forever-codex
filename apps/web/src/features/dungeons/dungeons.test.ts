@@ -1,4 +1,4 @@
-import type { Dungeon } from "@btc/guide-data";
+import type { Dungeon } from "@codex/guide-data";
 import { describe, expect, it } from "vitest";
 import { byStartLevel, dungeonsForLevel, isForHorde } from "./dungeons.utils.ts";
 

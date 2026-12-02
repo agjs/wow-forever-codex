@@ -1,18 +1,19 @@
-import { pvp, spells, trainerSpellInfo } from "@btc/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { Notes, PlainList } from "../../components/TextLists/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { perCharacter, useCharacterStored, useGuide, withCharacter } from "../../lib/character/index.ts";
 import { levelTextIncludes, useLevel } from "../../lib/level/index.ts";
-import { isString, storedValue, useStored } from "../../lib/storage/index.ts";
-import { classIcon, guideLinks, useWowheadRefresh } from "../../lib/wowhead/index.ts";
+import { isString } from "../../lib/storage/index.ts";
+import { classIcon, linksFor, useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { counterName, splitThreat } from "./pvp.utils.ts";
 
 const MAX_DANGER = 5;
 const SKULLS = [1, 2, 3, 4, 5] as const;
-const classStore = storedValue<string | null>("pvpCls", null, (v): v is string | null => v === null || isString(v));
+/** The enemy class picked last (a class name). */
+const classStore = perCharacter<string | null>("pvpCls", null, (v): v is string | null => v === null || isString(v));
 
 function Skulls({ danger }: { readonly danger: number }) {
   return (
@@ -24,8 +25,8 @@ function Skulls({ danger }: { readonly danger: number }) {
   );
 }
 
-function AbilityName({ name }: { readonly name: string }) {
-  const path = guideLinks[name];
+function AbilityName({ name, links }: { readonly name: string; readonly links: Readonly<Record<string, string>> }) {
+  const path = links[name];
   return path ? (
     <WowLink path={path} className="wh">
       {name}
@@ -35,13 +36,18 @@ function AbilityName({ name }: { readonly name: string }) {
   );
 }
 
-export function Pvp() {
+/** PvP: pick the class you fight to see what to watch out for, and how your spec plays against the rest. */
+function PvpPage() {
+  const guide = useGuide();
   const [level] = useLevel();
-  const [selected, setSelected] = useStored(classStore);
+  const [selected, setSelected] = useCharacterStored(classStore);
   useWowheadRefresh();
+  const pvp = guide.pvp;
+  if (!pvp) return null;
+  const links = linksFor(guide);
 
   const current = pvp.classes.find((c) => c.className === selected) ?? pvp.classes[0];
-  const tools = pvp.feral.byLevel.find((note) => levelTextIncludes(note.levels, level));
+  const tools = pvp.spec.byLevel.find((note) => levelTextIncludes(note.levels, level));
 
   return (
     <>
@@ -84,7 +90,7 @@ export function Pvp() {
                       {threat.ability && (
                         <>
                           <b>
-                            <AbilityName name={threat.ability} />
+                            <AbilityName name={threat.ability} links={links} />
                           </b>
                           {threat.note && <span className="muted small"> ({threat.note})</span>}:{" "}
                         </>
@@ -114,10 +120,10 @@ export function Pvp() {
               <div className="mats">
                 {current.counters.map((line) => {
                   const name = counterName(line);
-                  const icon = trainerSpellInfo[name]?.icon ?? spells[name]?.icon;
+                  const icon = guide.trainerSpellInfo[name]?.icon ?? guide.spells[name]?.icon;
                   return (
                     <span key={line} className="mat">
-                      {icon && <Icon name={icon} />} <AbilityName name={name} />
+                      {icon && <Icon name={icon} />} <AbilityName name={name} links={links} />
                     </span>
                   );
                 })}
@@ -146,16 +152,16 @@ export function Pvp() {
         </div>
       )}
 
-      <h3>Playing Feral in PvP</h3>
-      {pvp.feral.summary && (
+      <h3>Playing {guide.specName.toLowerCase()} in PvP</h3>
+      {pvp.spec.summary && (
         <p className="lead" style={{ marginBottom: 14 }}>
-          <Rich text={pvp.feral.summary} />
+          <Rich text={pvp.spec.summary} />
         </p>
       )}
-      <Notes items={pvp.feral.tips} />
+      <Notes items={pvp.spec.tips} />
       <Fold title="Talents for PvP">
         <p>
-          <Rich text={pvp.feral.talents} />
+          <Rich text={pvp.spec.talents} />
         </p>
       </Fold>
       <Fold title="General PvP tips">
@@ -176,7 +182,7 @@ export function Pvp() {
       </Fold>
       <Fold title="Your tools at every level">
         <ul className="kv">
-          {pvp.feral.byLevel.map((note) => (
+          {pvp.spec.byLevel.map((note) => (
             <li key={note.levels}>
               <b>{note.levels}</b>
               <Rich text={note.text} />
@@ -188,3 +194,5 @@ export function Pvp() {
     </>
   );
 }
+
+export const Pvp = withCharacter(PvpPage);

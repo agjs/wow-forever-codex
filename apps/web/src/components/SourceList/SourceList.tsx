@@ -1,4 +1,4 @@
-import type { Source } from "@btc/guide-data";
+import type { Source } from "@codex/guide-data";
 
 export function SourceList({ sources }: { readonly sources: readonly Source[] }) {
   if (!sources.length) return null;

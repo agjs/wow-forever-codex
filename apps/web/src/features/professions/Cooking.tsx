@@ -1,22 +1,19 @@
-import { professions } from "@btc/guide-data";
+import { professions } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { PlainList } from "../../components/TextLists/index.ts";
+import { useCharacterStored, useGuide } from "../../lib/character/index.ts";
 import { levelTextIncludes } from "../../lib/level/index.ts";
 import { ItemName, SkillInput, StepList, TrainerRanks } from "./ProfessionParts.tsx";
+import { skillStore } from "./professions.store.ts";
 
 const cooking = professions.cooking;
 
-export function Cooking({
-  level,
-  skill,
-  onSkill,
-}: {
-  readonly level: number;
-  readonly skill: number;
-  readonly onSkill: (skill: number) => void;
-}) {
+/** Cooking, shared by every class: what to cook next, the best food for your class and the Well Fed buff. */
+export function Cooking({ level }: { readonly level: number }) {
+  const guide = useGuide();
+  const [skill, setSkill] = useCharacterStored(skillStore("Cooking"));
   return (
     <>
       <div className="ptop">
@@ -24,7 +21,7 @@ export function Cooking({
           Enter your skill to see what to cook next. In Forever almost every cooked food gives the Well Fed buff: 5%
           more experience from kills.
         </p>
-        <SkillInput skill={skill} onChange={onSkill} />
+        <SkillInput skill={skill} onChange={setSkill} />
       </div>
       <TrainerRanks ranks={cooking.ranks} skill={skill} />
       <h3>What to cook</h3>
@@ -57,7 +54,7 @@ export function Cooking({
       />
       {cooking.tankFood.length > 0 && (
         <>
-          <h3>Best food for your bear</h3>
+          <h3>Best food for your {guide.specName.toLowerCase()}</h3>
           <div className="tablewrap">
             <table className="mx farm">
               <thead>

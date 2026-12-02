@@ -1,16 +1,13 @@
-import { talentOrder, talentSummaries, talents } from "@btc/guide-data";
 import { useState } from "react";
 import { HiddenNote } from "../../components/HiddenNote/index.ts";
 import { Icon } from "../../components/Icon/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import { MIN_LEVEL, TALENT_POINTS_AT_60, talentTakenAt, useLevel } from "../../lib/level/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { SecondSpec } from "./SecondSpec.tsx";
 import { TalentDetail } from "./TalentDetail.tsx";
 import { TalentTrees } from "./TalentTrees.tsx";
-import { EFFECT_FILTERS, FINAL_RANKS, orderProblems, tankRanksAt } from "./talents.utils.ts";
-
-const DEFAULT_DETAIL = "primalBite";
-const problems = orderProblems(talentOrder);
+import { finalRanks, orderProblems, pointsPerTree, tankRanksAt } from "./talents.utils.ts";
 
 function TreeKey() {
   return (
@@ -33,41 +30,53 @@ function TreeKey() {
   );
 }
 
-export function Talents() {
+/** The talent page: trees, the talent for your level, the full order and the dual spec. */
+function TalentsPage() {
+  const guide = useGuide();
   const [level] = useLevel();
   const [filter, setFilter] = useState<string | undefined>();
   const [selected, setSelected] = useState<string | undefined>();
   useWowheadRefresh();
 
-  const ranks = tankRanksAt(level);
-  const next = talentTakenAt(talentOrder, level);
-  const detailKey = selected ?? next ?? DEFAULT_DETAIL;
-  const matches = filter ? EFFECT_FILTERS[filter] : undefined;
-  const isDimmed = (key: string) => matches !== undefined && !talents[key]?.effects.some(matches);
+  const ranks = tankRanksAt(guide, level);
+  const next = talentTakenAt(guide.talentOrder, level);
+  const detailKey = selected ?? next ?? guide.talentOrder[0] ?? "";
+  const activeFilter = guide.talentFilters.find((f) => f.label === filter);
+  const isDimmed = (key: string) =>
+    activeFilter !== undefined &&
+    !(guide.talents[key]?.effects ?? []).some(
+      (e) => activeFilter.spells.includes(e.spell) || (activeFilter.stats ?? []).includes(e.stat),
+    );
   const hiddenLevels = Math.min(TALENT_POINTS_AT_60, level - MIN_LEVEL);
+  const problems = orderProblems(guide);
 
   return (
     <>
-      <div className="chips">
-        <span className="small muted" style={{ alignSelf: "center" }}>
-          Show talents that improve:
-        </span>
-        {Object.keys(EFFECT_FILTERS).map((name) => (
-          <button
-            key={name}
-            type="button"
-            className={`chip${filter === name ? " on" : ""}`}
-            aria-pressed={filter === name}
-            onClick={() => setFilter(filter === name ? undefined : name)}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
+      <p className="lead">
+        At 60: <b>{pointsPerTree(guide)}</b>. Click a talent to read it.
+      </p>
+      {guide.talentFilters.length > 0 && (
+        <div className="chips">
+          <span className="small muted" style={{ alignSelf: "center" }}>
+            Show talents that improve:
+          </span>
+          {guide.talentFilters.map((f) => (
+            <button
+              key={f.label}
+              type="button"
+              className={`chip${filter === f.label ? " on" : ""}`}
+              aria-pressed={filter === f.label}
+              onClick={() => setFilter(filter === f.label ? undefined : f.label)}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="talent-layout">
         <TalentTrees
           ranks={ranks}
-          planned={FINAL_RANKS}
+          planned={finalRanks(guide)}
           next={next}
           selected={selected}
           isDimmed={isDimmed}
@@ -81,20 +90,20 @@ export function Talents() {
       <h3>Which talent to take at each level</h3>
       <div className="order">
         <HiddenNote count={hiddenLevels} what="levels are" />
-        {talentOrder.map((key, index) => {
+        {guide.talentOrder.map((key, index) => {
           const at = index + MIN_LEVEL;
           if (at < level) return null;
-          const rank = talentOrder.slice(0, index + 1).filter((k) => k === key).length;
-          const summary = talentSummaries[key];
+          const rank = guide.talentOrder.slice(0, index + 1).filter((k) => k === key).length;
+          const summary = guide.talentSummaries[key];
           return (
             <div key={at} className={`ostep${at === level ? " now" : ""}`}>
               <span className="l">{at}</span>
               {summary && <Icon name={summary.icon} className="ico sm" />}
               <div>
-                {talents[key]?.name ?? key}
+                {guide.talents[key]?.name ?? key}
                 <br />
                 <small>
-                  {rank}/{talents[key]?.maxRank}
+                  {rank}/{guide.talents[key]?.maxRank}
                 </small>
               </div>
             </div>
@@ -104,11 +113,17 @@ export function Talents() {
       <p className="small muted">
         {problems.length
           ? `⚠ ${problems.join(" · ")}`
-          : "✓ Checked: 51 points, every row unlocked in time, level requirements (Lacerate 25, Primal Bite 40) and prerequisites met."}
+          : "✓ Checked: 51 points, every row unlocked in time, level requirements and prerequisites met."}
       </p>
 
-      <h3>Second spec (dual spec)</h3>
-      <SecondSpec level={level} />
+      {guide.secondSpec && (
+        <>
+          <h3>Second spec (dual spec)</h3>
+          <SecondSpec level={level} secondSpec={guide.secondSpec} />
+        </>
+      )}
     </>
   );
 }
+
+export const Talents = withCharacter(TalentsPage);

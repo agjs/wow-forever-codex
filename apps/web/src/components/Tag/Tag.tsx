@@ -1,4 +1,4 @@
-import type { ItemConfidence, Origin } from "@btc/guide-data";
+import type { ItemConfidence, Origin } from "@codex/guide-data";
 
 const CONFIDENCE: Readonly<Record<ItemConfidence, readonly [className: string, label: string]>> = {
   confirmed: ["v", "Confirmed"],

@@ -31,7 +31,7 @@ importers:
       '@astrojs/sitemap':
         specifier: 3.7.6
         version: 3.7.6
-      '@btc/guide-data':
+      '@codex/guide-data':
         specifier: workspace:*
         version: link:../../packages/guide-data
       '@tailwindcss/vite':
@@ -67,7 +67,7 @@ importers:
 
   tools/build-addon:
     dependencies:
-      '@btc/guide-data':
+      '@codex/guide-data':
         specifier: workspace:*
         version: link:../../packages/guide-data
 

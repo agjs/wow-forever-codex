@@ -1,9 +1,9 @@
-import { talentOrder, talentSummaries, talents, talentTreeNames } from "@btc/guide-data";
 import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { useGuide } from "../../lib/character/index.ts";
 import { levelsTaking, plural } from "../../lib/level/index.ts";
-import { FINAL_RANKS, improves, nodeByKey } from "./talents.utils.ts";
+import { finalRanks, improves, nodeByKey } from "./talents.utils.ts";
 
 const MAX_STARS = 5;
 
@@ -14,14 +14,16 @@ interface TalentDetailProps {
 
 /** The side panel on the talent page: plain summary, in-game text, when to take it and why. */
 export function TalentDetail({ talentKey, rank }: TalentDetailProps) {
-  const node = nodeByKey(talentKey);
+  const guide = useGuide();
+  const node = nodeByKey(guide, talentKey);
   if (!node) return null;
-  const talent = talents[talentKey];
-  const levels = levelsTaking(talentOrder, talentKey);
+  const talent = guide.talents[talentKey];
+  const levels = levelsTaking(guide.talentOrder, talentKey);
   const shownRank = Math.max(1, rank);
-  const affects = improves(talentKey);
-  const prerequisite = node.requires ? nodeByKey(node.requires) : undefined;
-  const planned = FINAL_RANKS[talentKey];
+  const affects = improves(guide, talentKey);
+  const prerequisite = node.requires ? nodeByKey(guide, node.requires) : undefined;
+  const planned = finalRanks(guide)[talentKey];
+  const summary = guide.talentSummaries[talentKey];
 
   return (
     <aside className="tdetail">
@@ -32,11 +34,11 @@ export function TalentDetail({ talentKey, rank }: TalentDetailProps) {
             <WowLink path={`spell=${node.spellId}`}>{node.name}</WowLink>
           </b>
           <span>
-            {talentTreeNames[node.tree]} · {node.maxRank} {plural(node.maxRank, "rank")}
+            {guide.talentTreeNames[node.tree]} · {node.maxRank} {plural(node.maxRank, "rank")}
           </span>
         </div>
       </div>
-      {talentSummaries[talentKey] && <p className="big">{talentSummaries[talentKey].summary}</p>}
+      {summary && <p className="big">{summary.summary}</p>}
       <div className="gametip">
         <small>In-game text, rank {shownRank}</small>
         {node.descriptions[shownRank - 1]}
@@ -52,11 +54,11 @@ export function TalentDetail({ talentKey, rank }: TalentDetailProps) {
       <dl>
         {talent && (
           <>
-            <dt>For a tank</dt>
+            <dt>For your build</dt>
             <dd>
               <span className="stars">
-                {"★".repeat(talent.tankValue)}
-                {"☆".repeat(MAX_STARS - talent.tankValue)}
+                {"★".repeat(talent.value)}
+                {"☆".repeat(Math.max(0, MAX_STARS - talent.value))}
               </span>
             </dd>
           </>

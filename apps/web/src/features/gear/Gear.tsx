@@ -1,13 +1,14 @@
-import { type EnchantBand, type EnchantChoice, enchantPlan, type GearItem } from "@btc/guide-data";
+import type { EnchantBand, EnchantChoice, GearItem } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { Notes } from "../../components/TextLists/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import { formatRange, useLevel } from "../../lib/level/index.ts";
 import { itemDatabase, useWowheadRefresh } from "../../lib/wowhead/index.ts";
-import { enchantBands, SLOTS, slotPlan } from "./gear.utils.ts";
+import { enchantBands, slotPlan } from "./gear.utils.ts";
 
 function GearEntry({ item }: { readonly item: GearItem }) {
   return (
@@ -30,10 +31,11 @@ function GearEntry({ item }: { readonly item: GearItem }) {
 }
 
 function GearTable({ level }: { readonly level: number }) {
+  const guide = useGuide();
   return (
     <div className="gtable">
-      {SLOTS.map((slot) => {
-        const { now, next } = slotPlan(slot, level);
+      {guide.gearSlots.map((slot) => {
+        const { now, next } = slotPlan(slot, level, guide.gear);
         return (
           <div key={slot} className="grow">
             <div className="gs">{slot}</div>
@@ -116,7 +118,8 @@ function EnchantList({ band }: { readonly band: EnchantBand }) {
 const bandTitle = (band: EnchantBand) => `Levels ${formatRange(band.levels)}`;
 
 function Enchants({ level }: { readonly level: number }) {
-  const bands = enchantBands(enchantPlan.bands, level);
+  const guide = useGuide();
+  const bands = enchantBands(guide.enchantPlan.bands, level);
   if (!bands) return null;
   return (
     <>
@@ -130,7 +133,7 @@ function Enchants({ level }: { readonly level: number }) {
         </Fold>
       ))}
       <Fold title="How enchants work (read once)">
-        <Notes items={enchantPlan.rules} />
+        <Notes items={guide.enchantPlan.rules} />
       </Fold>
       {bands.earlier.length > 0 && (
         <Fold title={`Earlier levels (${bands.earlier.map(bandTitle).join(", ")})`}>
@@ -142,16 +145,21 @@ function Enchants({ level }: { readonly level: number }) {
           ))}
         </Fold>
       )}
-      <SourceList sources={enchantPlan.sources} />
+      <SourceList sources={guide.enchantPlan.sources} />
     </>
   );
 }
 
-export function Gear() {
+/** The gear page: the best item you can wear per slot now and next, then the enchants by level. */
+function GearPage() {
   const [level] = useLevel();
   useWowheadRefresh();
   return (
     <>
+      <p className="lead">
+        For each slot: the best item from this guide you can wear at your level, and the next upgrade. "Best" means
+        highest item level, so glance at the stats too.
+      </p>
       <div className="gh">
         <span>Slot</span>
         <span>Wear now</span>
@@ -166,3 +174,5 @@ export function Gear() {
     </>
   );
 }
+
+export const Gear = withCharacter(GearPage);

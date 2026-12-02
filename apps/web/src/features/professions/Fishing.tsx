@@ -1,18 +1,22 @@
-import { professions } from "@btc/guide-data";
+import { professions } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { PlainList } from "../../components/TextLists/index.ts";
+import { useCharacterStored } from "../../lib/character/index.ts";
 import { ItemName, SkillInput, StepList, TrainerRanks } from "./ProfessionParts.tsx";
+import { skillStore } from "./professions.store.ts";
 
 const fishing = professions.fishing;
 
-export function Fishing({ skill, onSkill }: { readonly skill: number; readonly onSkill: (skill: number) => void }) {
+/** Fishing, shared by every class: where to fish next and the poles and lures that help. */
+export function Fishing() {
+  const [skill, setSkill] = useCharacterStored(skillStore("Fishing"));
   return (
     <>
       <div className="ptop">
         <p className="lead">Enter your skill to see where to fish next. Fishing doesn't use a profession slot.</p>
-        <SkillInput skill={skill} onChange={onSkill} />
+        <SkillInput skill={skill} onChange={setSkill} />
       </div>
       <TrainerRanks ranks={fishing.ranks} skill={skill} />
       <h3>Where to fish</h3>

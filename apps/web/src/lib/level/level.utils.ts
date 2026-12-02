@@ -1,4 +1,4 @@
-import type { LevelRange, Unlock } from "@btc/guide-data";
+import type { LevelRange, Unlock } from "@codex/guide-data";
 
 export const MIN_LEVEL = 10;
 export const MAX_LEVEL = 60;

@@ -1,38 +1,37 @@
-/** Maps @btc/guide-data into the addon's data contract (see addonData.types.ts). Pure functions only. */
+/** Maps @codex/guide-data into the addon's data contract (see addonData.types.ts). Pure functions only. */
 import type {
-  Checkpoint,
-  DefensePlan,
+  ClassGuide,
+  ClassKey,
+  CraftingProfession,
   Dungeon,
   DungeonQuestList,
-  EmergencyButton,
-  EnchantPlan,
-  EndgamePlan,
-  GearItem,
-  Milestone,
-  PriorityListKey,
-  PriorityStep,
+  ProfessionRank,
   Professions,
   QuestRef,
   RouteStep,
-  SpellInfo,
   Talent,
   TalentSummary,
   TrainerSpell,
   TrainerSpellInfo,
-} from "@btc/guide-data";
-import { type ChainStep, parseWhere, questStops } from "@btc/guide-data";
+} from "@codex/guide-data";
+import { type ChainStep, parseWhere, questStops } from "@codex/guide-data";
+import { checkLayout } from "../layout/layout.ts";
 import type {
   AddonChainStep,
+  AddonClassInfo,
   AddonDataFile,
+  AddonDataTarget,
   AddonDungeon,
   AddonDungeonQuests,
   AddonPlace,
   AddonProfession,
   AddonQuest,
   AddonQuestTags,
+  AddonRank,
   AddonRouteStep,
   AddonStop,
   AddonTalent,
+  AddonTalentTree,
   AddonTrainerSpell,
 } from "./addonData.types.ts";
 import {
@@ -77,7 +76,7 @@ export function toChainStep(step: ChainStep): AddonChainStep {
   return { id: step.id, name: step.name, giver: step.giver, ...toPlace(step.where), task: step.task };
 }
 
-/** A dungeon's quests as pickup stops (see questStops in @btc/guide-data), in the addon's shape. */
+/** A dungeon's quests as pickup stops (see questStops in @codex/guide-data), in the addon's shape. */
 export function toDungeonQuests(list: DungeonQuestList): AddonDungeonQuests {
   const stops: AddonStop[] = questStops(list).map(({ title, pickup, quests }) => ({
     title,
@@ -116,16 +115,30 @@ export function toQuestTags(
 
 // ---------- leveling ----------
 
+const UNKNOWN_ICON = "inv_misc_questionmark";
+
 export const toRoute = (route: readonly RouteStep[]): AddonRouteStep[] =>
   route.map((r) => ({ lo: r.levels.min, hi: r.levels.max, zones: r.zones, hub: r.hub, how: r.how }));
 
-const UNKNOWN_ICON = "inv_misc_questionmark";
+/** "Replaces Bear Form: much more armor..." in a spell's text means the spell replaces Bear Form. */
+const REPLACES = /^Replaces (.+?):/;
+
+/** Old spell name -> the newer spell that replaces it, read from the trainer texts. */
+export function replacedBy(info: Readonly<Record<string, TrainerSpellInfo>>): Readonly<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (const [name, entry] of Object.entries(info)) {
+    const old = entry.text.match(REPLACES)?.[1];
+    if (old) out[old] = name;
+  }
+  return out;
+}
 
 export const toTrainer = (
   spells: readonly TrainerSpell[],
   info: Readonly<Record<string, TrainerSpellInfo>>,
-): AddonTrainerSpell[] =>
-  spells.map(({ level, name, rank, spellId, cost, fromQuest }) => ({
+): AddonTrainerSpell[] => {
+  const replaces = replacedBy(info);
+  return spells.map(({ level, name, rank, spellId, cost, fromQuest }) => ({
     level,
     name,
     rank,
@@ -134,9 +147,14 @@ export const toTrainer = (
     icon: info[name]?.icon ?? UNKNOWN_ICON,
     optional: info[name]?.category === "skip",
     quest: fromQuest,
+    ...(replaces[name] ? { replacedBy: replaces[name] } : {}),
   }));
+};
 
 /** Talents with the website's plain-language summary where there is one, else the in-game rank 1 text. */
+export const toTalentTrees = (names: Readonly<Record<string, string>>): AddonTalentTree[] =>
+  Object.entries(names).map(([key, name]) => ({ key, name }));
+
 export const toTalents = (
   talents: Readonly<Record<string, Talent>>,
   summaries: Readonly<Record<string, TalentSummary>> = {},
@@ -150,7 +168,9 @@ export const toTalents = (
 
 // ---------- professions ----------
 
-const rank = (r: Professions["cooking"]["ranks"][number]) => ({
+type RankLike = Pick<ProfessionRank, "skill" | "cap" | "name" | "where" | "requirement">;
+
+const rank = (r: RankLike): AddonRank => ({
   skill: r.skill,
   cap: r.cap,
   what: r.name,
@@ -158,25 +178,30 @@ const rank = (r: Professions["cooking"]["ranks"][number]) => ({
   req: r.requirement,
 });
 
-export function toProfessions(p: Professions): AddonProfession[] {
-  return [
-    {
-      key: "lw",
-      name: "Leatherworking",
-      trainers: p.leatherworking.ranks.map(rank),
-      steps: p.leatherworking.steps.map((s) => ({
-        from: s.from,
-        to: s.to,
-        craft: s.craft,
-        count: s.count,
-        spellId: s.spellId,
-        reagents: s.reagents.map((r) => ({ qty: r.quantity, name: r.name, itemId: r.itemId })),
-        recipeFrom: s.recipeFrom,
-        note: s.note,
-      })),
-    },
-    { key: "skin", name: "Skinning", trainers: p.leatherworking.skinningRanks.map(rank), steps: [] },
-    {
+/** A crafting profession (Leatherworking, Tailoring, ...) with its gathering profession (Skinning), if it has one. */
+export function toCraftingProfession(p: CraftingProfession): AddonProfession {
+  return {
+    key: p.key,
+    name: p.name,
+    trainers: p.ranks.map(rank),
+    steps: p.steps.map((s) => ({
+      from: s.from,
+      to: s.to,
+      craft: s.craft,
+      count: s.count,
+      spellId: s.spellId,
+      reagents: s.reagents.map((r) => ({ qty: r.quantity, name: r.name, itemId: r.itemId })),
+      recipeFrom: s.recipeFrom,
+      note: s.note,
+    })),
+    ...(p.gathering ? { gathering: { name: p.gathering.name, trainers: p.gathering.ranks.map(rank) } } : {}),
+  };
+}
+
+/** The shared secondary professions every character can take. */
+export function toSharedProfessions(p: Professions): { cooking: AddonProfession; fishing: AddonProfession } {
+  return {
+    cooking: {
       key: "cook",
       name: "Cooking",
       trainers: p.cooking.ranks.map(rank),
@@ -189,99 +214,136 @@ export function toProfessions(p: Professions): AddonProfession[] {
         recipeFrom: s.recipeFrom,
       })),
     },
-    {
+    fishing: {
       key: "fish",
       name: "Fishing",
       trainers: p.fishing.ranks.map(rank),
       steps: p.fishing.steps.map((s) => ({ from: s.from, to: s.to, zone: s.zone, catch: s.catch, note: s.note })),
     },
-  ];
+  };
 }
 
-// ---------- all files ----------
+// ---------- files ----------
 
-export interface GuideInput extends ContentInput {
-  readonly dungeons: readonly { key: string; name: string; levels: { min: number; max: number } }[];
+/** Everything every character shares: dungeons, the leveling route, Cooking and Fishing. */
+export interface SharedInput {
+  readonly dungeons: readonly Dungeon[];
   readonly dungeonQuests: readonly DungeonQuestList[];
   readonly questChains: Readonly<Record<string, readonly QuestRef[]>>;
   readonly route: readonly RouteStep[];
-  readonly trainerSpells: readonly TrainerSpell[];
-  readonly trainerSpellInfo: Readonly<Record<string, TrainerSpellInfo>>;
-  readonly talentOrder: readonly string[];
-  readonly talents: Readonly<Record<string, Talent>>;
   readonly professions: Professions;
 }
 
-/** The parts of @btc/guide-data the website sections in the addon need. */
-export interface ContentInput {
-  readonly gear: readonly GearItem[];
-  readonly enchantPlan: EnchantPlan;
-  readonly priorityLists: Readonly<Record<PriorityListKey, readonly PriorityStep[]>>;
-  readonly spells: Readonly<Record<string, SpellInfo>>;
-  readonly emergencyButtons: readonly EmergencyButton[];
-  readonly rotation: { readonly prePull: readonly string[] };
-  readonly catFormNote: readonly string[];
-  readonly talentSummaries: Readonly<Record<string, TalentSummary>>;
-  readonly milestones: readonly Milestone[];
-  readonly checkpoints: readonly Checkpoint[];
-  readonly dungeonList: readonly Dungeon[];
-  readonly endgamePlan: EndgamePlan;
-  readonly feralheartGuide: EndgamePlan;
-  readonly defensePlan: DefensePlan;
-}
+const SHARED: AddonDataTarget = { kind: "shared" };
 
-export function addonDataFiles(guide: GuideInput): AddonDataFile[] {
-  const dungeons: AddonDungeon[] = guide.dungeons.map((d) => ({
+export function sharedDataFiles(input: SharedInput): AddonDataFile[] {
+  const dungeons: AddonDungeon[] = input.dungeons.map((d) => ({
     key: d.key,
     name: d.name,
     lo: d.levels.min,
     hi: d.levels.max,
   }));
+  const { cooking, fishing } = toSharedProfessions(input.professions);
   return [
     {
-      file: "Dungeons.lua",
+      path: "Shared/Dungeons.lua",
+      target: SHARED,
       entries: {
-        dungeonQuests: guide.dungeonQuests.map(toDungeonQuests),
-        questTags: toQuestTags(guide.dungeonQuests, guide.questChains),
+        dungeonQuests: input.dungeonQuests.map(toDungeonQuests),
+        questTags: toQuestTags(input.dungeonQuests, input.questChains),
         dungeons,
       },
     },
-    { file: "Route.lua", entries: { route: toRoute(guide.route) } },
-    { file: "Trainer.lua", entries: { trainer: toTrainer(guide.trainerSpells, guide.trainerSpellInfo) } },
+    { path: "Shared/DungeonGuides.lua", target: SHARED, entries: { dungeonGuides: toDungeonGuides(input.dungeons) } },
+    { path: "Shared/Route.lua", target: SHARED, entries: { route: toRoute(input.route) } },
+    { path: "Shared/Professions.lua", target: SHARED, entries: { cooking, fishing } },
+  ];
+}
+
+/**
+ * Everything one class needs. Files for optional parts (the level 60 plan, the tier set) exist only when the guide
+ * has them.
+ */
+export function classDataFiles(guide: ClassGuide): AddonDataFile[] {
+  if (!/^[A-Z]+$/.test(guide.classToken))
+    throw new Error(`Class token "${guide.classToken}" must be uppercase letters`);
+  const target: AddonDataTarget = { kind: "class", classToken: guide.classToken };
+  const dir = `Classes/${guide.classToken}`;
+  const info: AddonClassInfo = {
+    key: guide.key,
+    className: guide.className,
+    classToken: guide.classToken,
+    specName: guide.specName,
+    icon: guide.icon,
+    color: guide.color,
+  };
+  const files: AddonDataFile[] = [
+    { path: `${dir}/Info.lua`, target, entries: { info } },
     {
-      file: "Talents.lua",
+      path: `${dir}/Talents.lua`,
+      target,
       entries: {
+        talentTrees: toTalentTrees(guide.talentTreeNames),
         talentOrder: guide.talentOrder,
         talents: toTalents(guide.talents, guide.talentSummaries),
         talentIcons: toTalentIcons(guide.talentSummaries),
       },
     },
-    { file: "Professions.lua", entries: { professions: toProfessions(guide.professions) } },
-    { file: "Gear.lua", entries: { gear: toGear(guide.gear), enchants: toEnchantBands(guide.enchantPlan) } },
     {
-      file: "Rotation.lua",
+      path: `${dir}/Trainer.lua`,
+      target,
+      entries: { trainer: toTrainer(guide.trainerSpells, guide.trainerSpellInfo) },
+    },
+    {
+      path: `${dir}/Gear.lua`,
+      target,
+      entries: { gear: toGear(guide.gear), gearSlots: guide.gearSlots, enchants: toEnchantBands(guide.enchantPlan) },
+    },
+    {
+      path: `${dir}/Rotation.lua`,
+      target,
       entries: {
         rotation: toRotation({
+          priorityListInfo: guide.priorityListInfo,
           priorityLists: guide.priorityLists,
           spells: guide.spells,
           emergencyButtons: guide.emergencyButtons,
           prePull: guide.rotation.prePull,
-          catFormNote: guide.catFormNote,
         }),
       },
     },
     {
-      file: "Leveling.lua",
+      path: `${dir}/Leveling.lua`,
+      target,
       entries: { milestones: toMilestones(guide.milestones), checkpoints: toCheckpoints(guide.checkpoints) },
     },
-    { file: "DungeonGuides.lua", entries: { dungeonGuides: toDungeonGuides(guide.dungeonList) } },
+    { path: `${dir}/Professions.lua`, target, entries: { crafting: guide.crafting.map(toCraftingProfession) } },
     {
-      file: "Plan.lua",
+      path: `${dir}/Plan.lua`,
+      target,
       entries: {
-        plan: guide.endgamePlan.phases,
-        feralheart: guide.feralheartGuide.phases,
+        plan: guide.endgamePlan?.phases,
         defense: guide.defensePlan,
+        tierSet: guide.tierSet ? { title: guide.tierSet.title, icon: guide.tierSet.icon } : undefined,
+        tierSetPlan: guide.tierSet?.plan.phases,
       },
     },
   ];
+  // a file whose entries are all missing (a class without a level 60 plan) is not generated at all
+  return files.filter((f) => Object.values(f.entries).some((v) => v !== undefined));
+}
+
+export interface AddonInput extends SharedInput {
+  readonly classKeys: readonly ClassKey[];
+  readonly classGuides: Readonly<Record<ClassKey, ClassGuide>>;
+}
+
+/** Every generated file: the shared data first, then each class in the order the class picker shows them. */
+export function addonDataFiles(input: AddonInput): AddonDataFile[] {
+  const files = [
+    ...sharedDataFiles(input),
+    ...input.classKeys.flatMap((key) => classDataFiles(input.classGuides[key])),
+  ];
+  checkLayout(files);
+  return files;
 }

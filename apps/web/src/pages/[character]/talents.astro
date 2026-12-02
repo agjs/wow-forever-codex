@@ -1,0 +1,16 @@
+---
+import { Talents } from "../../features/talents/index.ts";
+import GuideLayout from "../../layouts/GuideLayout.astro";
+import { characterOf } from "../../lib/character/index.ts";
+import { pathsFor } from "../../navigation/index.ts";
+
+export function getStaticPaths() {
+  return pathsFor("talents");
+}
+
+const character = characterOf(Astro.params.character);
+---
+
+<GuideLayout character={character} slug="talents">
+  <Talents client:load character={character} />
+</GuideLayout>
