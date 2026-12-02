@@ -27,6 +27,15 @@ describe("profession tabs", () => {
     ]);
   });
 
+  it("gives the Warlock Tailoring and Enchanting tabs with no gathering tab", () => {
+    expect(professionTabs(classGuides.warlock).map((tab) => [tab.id, tab.label])).toEqual([
+      ["tailoring", "Tailoring"],
+      ["enchanting", "Enchanting"],
+      ["cook", "Cooking"],
+      ["fish", "Fishing"],
+    ]);
+  });
+
   it("adds no gathering tab for a profession without one", () => {
     const [craft] = fakeGuide().crafting;
     const { gathering: _gathering, ...plain } = craft ?? fail("no crafting profession");

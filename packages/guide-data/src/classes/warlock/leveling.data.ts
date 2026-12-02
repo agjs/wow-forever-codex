@@ -8,7 +8,7 @@ export const checkpoints: readonly Checkpoint[] = [
     levels: { min: 10, max: 12 },
     title: "Voidwalker and your first spells",
     where:
-      "Orgrimmar (Horde). The Voidwalker quests start with Ophek, and Gan'rul Bloodeye sends you to summon the demon.",
+      "Durotar and Orgrimmar. The Voidwalker quests start with Ophek in Durotar (54.2, 41.2). He sends you to Gan'rul Bloodeye in Orgrimmar (48.2, 45.4), who has you summon the demon.",
     talents: "Improved Corruption, ranks 1 to 3 (levels 10 to 12)",
     train:
       "At 10: Drain Soul (3 silver), Create Healthstone (3 silver), Demon Skin rank 2 (3 silver), Immolate rank 2 (3 silver). At 12: Curse of Weakness rank 2 (6 silver), Shadow Bolt rank 3 (6 silver), Health Funnel (6 silver).",
@@ -237,7 +237,7 @@ export const milestones: readonly Milestone[] = [
     level: 10,
     title: "Voidwalker quests",
     icon: "spell_shadow_haunting",
-    text: "Start the Voidwalker quests with Ophek in Orgrimmar. They end with your first demon.",
+    text: "Start the Voidwalker quests with Ophek in Durotar (54.2, 41.2). They end with your first demon.",
   },
   {
     level: 20,

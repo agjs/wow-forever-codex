@@ -70,6 +70,37 @@ describe("Professions selectors", function()
     local rows = Selectors.rows(ctx({}, {}), { LW })
     expect(Text.plain(rows[#rows].text)).toContain("None of the guide's professions")
   end)
+
+  it("lists only the gaps your skill has not passed yet", function()
+    local gaps = { { from = 1, to = 5, note = "First recipe at 5." }, { from = 280, to = 285, note = "Mooncloth." } }
+    expect(#Selectors.gapsLeft(gaps, 3)).toBe(2)
+    expect(#Selectors.gapsLeft(gaps, 200)).toBe(1)
+    expect(#Selectors.gapsLeft(nil, 200)).toBe(0)
+  end)
+
+  it("shows a gap row for a range with no verified recipe", function()
+    local gapped = {
+      key = "tailoring",
+      name = "Tailoring",
+      trainers = {},
+      steps = {},
+      gaps = { { from = 280, to = 285, note = "Mooncloth." } },
+    }
+    local rows = Selectors.rows(ctx({ Tailoring = { rank = 281, max = 300 } }, {}), { gapped })
+    expect(Text.plain(rowsText(rows))).toContain("No verified recipe for 280-285 yet")
+  end)
+
+  it("leaves out the recipe line when a step has no recipe source", function()
+    local unsourced = {
+      key = "enchanting",
+      name = "Enchanting",
+      trainers = {},
+      steps = { { from = 5, to = 7, craft = "Runed Copper Rod", count = 2, recipeFrom = "", reagents = {} } },
+    }
+    local text = Text.plain(rowsText(Selectors.rows(ctx({ Enchanting = { rank = 6, max = 300 } }, {}), { unsourced })))
+    expect(text).toContain("Make Runed Copper Rod")
+    expect(string.find(text, "Recipe:", 1, true)).toBe(nil)
+  end)
 end)
 
 describe("Professions list", function()

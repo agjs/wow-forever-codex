@@ -8,7 +8,7 @@ data.milestones = {
     level = 10,
     title = "Voidwalker quests",
     icon = "spell_shadow_haunting",
-    text = "Start the Voidwalker quests with Ophek in Orgrimmar. They end with your first demon.",
+    text = "Start the Voidwalker quests with Ophek in Durotar (54.2, 41.2). They end with your first demon.",
   },
   {
     level = 20,
@@ -47,7 +47,7 @@ data.checkpoints = {
     lo = 10,
     hi = 12,
     title = "Voidwalker and your first spells",
-    where = "Orgrimmar (Horde). The Voidwalker quests start with Ophek, and Gan'rul Bloodeye sends you to summon the demon.",
+    where = "Durotar and Orgrimmar. The Voidwalker quests start with Ophek in Durotar (54.2, 41.2). He sends you to Gan'rul Bloodeye in Orgrimmar (48.2, 45.4), who has you summon the demon.",
     doneWhen = "You have the Voidwalker from quest 1504, and you have trained Drain Soul and Demon Skin.",
     tips = { "Sell your starting gear and food at login. The guide says that pays for rank 1 Immolate at level 1, which costs 10 copper.", "Keep your demon alive between pulls. The guide says a bandage or a resummon is usually better than Health Funnel.", "Bind your DoTs and Fear to focus targeting, so you can cast them on a mob without changing target." },
     items = {},

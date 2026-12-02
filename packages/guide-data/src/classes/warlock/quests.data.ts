@@ -9,9 +9,9 @@ export const classQuests: ClassQuests = {
       level: 10,
       name: "Voidwalker",
       questId: 1506,
-      start: "Ophek in Orgrimmar (Horde).",
+      start: "Ophek in Durotar (54.2, 41.2).",
       steps: [
-        "Speak with Gan'rul Bloodeye in Orgrimmar (quest 1506).",
+        "Speak with Gan'rul Bloodeye in Orgrimmar (48.2, 45.4) (quest 1506).",
         "Retrieve the Tablet of Verga for Gan'rul Bloodeye (quest 1501).",
         "Use the Glyphs of Summoning to summon and subdue a voidwalker, then return the glyphs to Gan'rul Bloodeye (quest 1504).",
       ],

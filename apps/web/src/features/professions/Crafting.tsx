@@ -60,9 +60,11 @@ function CraftStepBody({ step, profession }: { readonly step: CraftStep; readonl
           . {sub.note}
         </span>
       ))}
-      <span>
-        Recipe: <Rich text={step.recipeFrom} />
-      </span>
+      {step.recipeFrom && (
+        <span>
+          Recipe: <Rich text={step.recipeFrom} />
+        </span>
+      )}
       {step.note && (
         <span className="muted">
           <Rich text={step.note} />
@@ -77,6 +79,7 @@ export function Crafting({ profession }: { readonly profession: CraftingProfessi
   const guide = useGuide();
   const [skill, setSkill] = useCharacterStored(skillStore(profession.name));
   const { left } = splitSteps(profession.steps, skill);
+  const gapsLeft = (profession.gaps ?? []).filter((gap) => skill < gap.to);
   const rawTotals = totalMaterials(
     expandSubcrafts(left.flatMap(materialsFor), profession.subcrafts, producedBySteps(left, profession.subcrafts)),
   );
@@ -105,6 +108,23 @@ export function Crafting({ profession }: { readonly profession: CraftingProfessi
         skill={skill}
         render={(step) => <CraftStepBody step={step} profession={profession} />}
       />
+      {gapsLeft.length > 0 && (
+        <div className="card">
+          <div className="label">Skill ranges with no verified recipe yet</div>
+          <ul className="kv">
+            {gapsLeft.map((gap) => (
+              <li key={gap.from}>
+                <b>
+                  Skill {gap.from}–{gap.to}
+                </b>
+                <span>
+                  No verified recipe for this range. <Rich text={gap.note} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {profession.usefulCrafts.length > 0 && (
         <div className="card">
           <div className="label">Crafts worth making for your {guide.className.toLowerCase()}</div>
@@ -112,7 +132,13 @@ export function Crafting({ profession }: { readonly profession: CraftingProfessi
             {profession.usefulCrafts.map((craft) => (
               <li key={craft.name}>
                 <b>
-                  <ItemName name={craft.name} itemId={craft.itemId} origin={craft.origin} />
+                  {craft.itemId || craft.spellId === undefined ? (
+                    <ItemName name={craft.name} itemId={craft.itemId} origin={craft.origin} />
+                  ) : (
+                    <WowLink path={`spell=${craft.spellId}`} className="wh">
+                      {craft.name}
+                    </WowLink>
+                  )}
                 </b>
                 Skill {craft.skill}. <Rich text={craft.why} />
               </li>

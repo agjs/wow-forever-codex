@@ -26,6 +26,17 @@ function Selectors.currentSteps(steps, rank)
   return out
 end
 
+-- Gaps (skill ranges with no verified recipe) that your skill has not passed yet.
+function Selectors.gapsLeft(gaps, rank)
+  local out = {}
+  for _, g in ipairs(gaps or {}) do
+    if rank < g.to then
+      out[#out + 1] = g
+    end
+  end
+  return out
+end
+
 -- Crafts left in a step, scaled from the guide's estimate for the whole step.
 function Selectors.craftsLeft(step, rank)
   if not step.count then
@@ -81,7 +92,7 @@ local function stepRows(ctx, rows, step, rank)
   end
   note(step.mats and ("You need " .. step.mats .. "."))
   note(step.catch and ("You'll catch " .. step.catch .. "."))
-  note(step.recipeFrom and ("Recipe: " .. step.recipeFrom))
+  note((step.recipeFrom and step.recipeFrom ~= "") and ("Recipe: " .. step.recipeFrom) or nil)
   note(step.note)
 end
 
@@ -126,12 +137,20 @@ function Selectors.rows(ctx, professions)
               "muted",
               "Next rank at skill " .. nextRank.skill .. ": "
             )) .. Text.color("white", nextRank.what) .. " (up to " .. nextRank.cap .. ")",
-            hint = nextRank.where,
+            hint = (nextRank.where ~= "") and nextRank.where or nil,
           }
         end
         for _, step in ipairs(Selectors.currentSteps(p.steps, skill.rank)) do
           card[#card + 1] = { kind = "divider" }
           stepRows(ctx, card, step, skill.rank)
+        end
+        for _, g in ipairs(Selectors.gapsLeft(p.gaps, skill.rank)) do
+          card[#card + 1] = { kind = "divider" }
+          card[#card + 1] = {
+            kind = "heading",
+            text = Text.color("orange", "No verified recipe for " .. g.from .. "-" .. g.to .. " yet"),
+          }
+          card[#card + 1] = { kind = "note", text = Text.color("muted", g.note) }
         end
       end
       rows[#rows + 1] = { kind = "card", title = p.name, rows = card }

@@ -13,6 +13,7 @@ import {
 } from "./combat.data.ts";
 import { abilities, checkpoints, milestones } from "./leveling.data.ts";
 import { extraLinks, meta, sources } from "./meta.data.ts";
+import { enchanting, tailoring, warlockProfessionLinks } from "./professions.data.ts";
 import { classQuests, removedSpells } from "./quests.data.ts";
 import { addons, qualityOfLife } from "./setup.data.ts";
 import {
@@ -44,7 +45,7 @@ export const warlock: ClassGuide = {
 
   meta,
   sources,
-  extraLinks,
+  extraLinks: { ...extraLinks, ...warlockProfessionLinks },
 
   talents,
   talentTree,
@@ -71,7 +72,7 @@ export const warlock: ClassGuide = {
   classQuests,
   removedSpells,
 
-  // Not written yet: gear, enchants, consumables and crafting data come in later steps.
+  // Not written yet: gear, enchants and consumables come in later steps.
   gear: [],
   gearSlots: [
     "Head",
@@ -97,7 +98,7 @@ export const warlock: ClassGuide = {
   abilities,
   milestones,
 
-  crafting: [],
+  crafting: [tailoring, enchanting],
 
   addons,
   qualityOfLife,

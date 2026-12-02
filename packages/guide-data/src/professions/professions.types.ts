@@ -17,11 +17,20 @@ export interface CraftingProfession {
   /** The gathering profession that feeds it, when the character has one (Skinning for Leatherworking). */
   readonly gathering?: GatheringProfession;
   readonly steps: readonly CraftStep[];
+  /** Skill ranges with no verified recipe. Shown on the page and in the addon, between the steps. Missing when there are none. */
+  readonly gaps?: readonly SkillGap[];
   readonly subcrafts: readonly Subcraft[];
   readonly farming: readonly FarmingSpot[];
   readonly usefulCrafts: readonly UsefulCraft[];
   readonly gold: readonly string[];
   readonly sources: readonly Source[];
+}
+
+/** A skill range the route cannot cover with a verified recipe. Steps never overlap a gap. */
+export interface SkillGap {
+  readonly from: number;
+  readonly to: number;
+  readonly note: string;
 }
 
 export interface GatheringProfession {
@@ -70,11 +79,13 @@ export interface FarmingSpot {
   readonly origin: Origin;
 }
 
+/** A craft worth making, linked to its item when the item ID is known, otherwise to its spell. */
 export interface UsefulCraft {
   readonly name: string;
   readonly skill: number;
   readonly why: string;
-  readonly itemId: number;
+  readonly itemId?: number;
+  readonly spellId?: number;
   readonly origin: Origin;
 }
 

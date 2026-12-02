@@ -194,6 +194,7 @@ export function toCraftingProfession(p: CraftingProfession): AddonProfession {
       recipeFrom: s.recipeFrom,
       note: s.note,
     })),
+    ...(p.gaps?.length ? { gaps: p.gaps.map((g) => ({ from: g.from, to: g.to, note: g.note })) } : {}),
     ...(p.gathering ? { gathering: { name: p.gathering.name, trainers: p.gathering.ranks.map(rank) } } : {}),
   };
 }

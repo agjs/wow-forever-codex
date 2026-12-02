@@ -177,8 +177,23 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
       }
     });
 
-    it.each(guide.crafting.map((p) => [p.name, p] as const))("%s steps are contiguous and list materials", (_, p) => {
-      for (let i = 1; i < p.steps.length; i++) expect(p.steps[i]?.from).toBe(p.steps[i - 1]?.to);
+    it.each(guide.crafting.map((p) => [p.name, p] as const))("%s steps are in order and never overlap", (_, p) => {
+      for (let i = 1; i < p.steps.length; i++) expect(p.steps[i]?.from).toBeGreaterThanOrEqual(p.steps[i - 1]?.to ?? 0);
+      for (const step of p.steps) expect(step.to, step.craft).toBeGreaterThan(step.from);
+    });
+
+    it.each(guide.crafting.map((p) => [p.name, p] as const))(
+      "%s gaps sit between steps and never overlap them",
+      (_, p) => {
+        for (const gap of p.gaps ?? []) {
+          expect(gap.to, `gap ${gap.from}`).toBeGreaterThan(gap.from);
+          for (const step of p.steps)
+            expect(gap.from >= step.to || gap.to <= step.from, `gap ${gap.from}-${gap.to}`).toBe(true);
+        }
+      },
+    );
+
+    it.each(guide.crafting.map((p) => [p.name, p] as const))("%s steps list materials", (_, p) => {
       for (const step of p.steps) {
         expect(step.reagents.length, step.craft).toBeGreaterThan(0);
         for (const r of step.reagents) expect(r.itemId, `${step.craft}: ${r.name}`).toBeGreaterThan(0);

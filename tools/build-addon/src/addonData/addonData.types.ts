@@ -144,12 +144,20 @@ export interface AddonProfessionStep {
   readonly note?: string;
 }
 
+export interface AddonProfessionGap {
+  readonly from: number;
+  readonly to: number;
+  readonly note: string;
+}
+
 export interface AddonProfession {
   readonly key: string;
   /** The skill line name in game, used to read your rank. */
   readonly name: string;
   readonly trainers: readonly AddonRank[];
   readonly steps: readonly AddonProfessionStep[];
+  /** Skill ranges with no verified recipe. Missing when there are none. */
+  readonly gaps?: readonly AddonProfessionGap[];
   /** The gathering profession that feeds it, when the class has one (Skinning for Leatherworking). */
   readonly gathering?: AddonGathering;
 }

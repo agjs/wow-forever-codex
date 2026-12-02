@@ -2,7 +2,7 @@
 local addonName, ns = ...
 
 ns.name = addonName
-ns.version = "4.1.0"
+ns.version = "4.2.0"
 
 -- Shared data (dungeons, route, Cooking, Fishing), filled by Data/Shared/*.lua. Every character sees it.
 ns.data = ns.data or {}

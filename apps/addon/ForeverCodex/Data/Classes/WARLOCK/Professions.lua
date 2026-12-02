@@ -3,4 +3,572 @@ local _, ns = ...
 
 local data = ns.classData("WARLOCK")
 
-data.crafting = {}
+data.crafting = {
+  {
+    key = "tailoring",
+    name = "Tailoring",
+    trainers = {
+      {
+        skill = 1,
+        cap = 75,
+        what = "Apprentice Tailoring",
+        where = "",
+        req = "",
+      },
+      {
+        skill = 75,
+        cap = 150,
+        what = "Journeyman Tailoring",
+        where = "Snang in Orgrimmar, Vhan in Thunder Bluff, Victor Ward in Undercity, Bowen Brisboise in Tirisfal Glades (52.4, 55.6), Kil'hala in The Barrens (52.2, 31.6).",
+        req = "Learn it before your skill reaches 75. Skill stops at 75 until you do.",
+      },
+      {
+        skill = 150,
+        cap = 225,
+        what = "Expert Tailoring",
+        where = "Magar in Orgrimmar, Tepa in Thunder Bluff, Rhiannon Davis in Undercity, Mahani in The Barrens (44.8, 59.4), Grarnik Goodstitch in Stranglethorn Vale (28.6, 76.8).",
+        req = "Learn it before your skill reaches 150. Skill stops at 150 until you do.",
+      },
+      {
+        skill = 225,
+        cap = 300,
+        what = "Artisan Tailoring",
+        where = "Josef Gregorian in Undercity (level 45).",
+        req = "Learn it before your skill reaches 225. Skill stops at 225 until you do.",
+      },
+    },
+    steps = {
+      {
+        from = 1,
+        to = 47,
+        craft = "White Linen Shirt",
+        count = 46,
+        spellId = 2393,
+        reagents = {
+          {
+            qty = 1,
+            name = "Bolt of Linen Cloth",
+            itemId = 2996,
+          },
+          {
+            qty = 1,
+            name = "Coarse Thread",
+            itemId = 2320,
+          },
+          {
+            qty = 1,
+            name = "Bleach",
+            itemId = 2324,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 47,
+        to = 67,
+        craft = "Linen Belt",
+        count = 20,
+        spellId = 8776,
+        reagents = {
+          {
+            qty = 1,
+            name = "Bolt of Linen Cloth",
+            itemId = 2996,
+          },
+          {
+            qty = 1,
+            name = "Coarse Thread",
+            itemId = 2320,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 67,
+        to = 97,
+        craft = "Woolen Cape",
+        count = 30,
+        spellId = 2402,
+        reagents = {
+          {
+            qty = 1,
+            name = "Bolt of Woolen Cloth",
+            itemId = 2997,
+          },
+          {
+            qty = 1,
+            name = "Fine Thread",
+            itemId = 2321,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 97,
+        to = 127,
+        craft = "Double-stitched Woolen Shoulders",
+        count = 30,
+        spellId = 3848,
+        reagents = {
+          {
+            qty = 3,
+            name = "Bolt of Woolen Cloth",
+            itemId = 2997,
+          },
+          {
+            qty = 2,
+            name = "Fine Thread",
+            itemId = 2321,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 127,
+        to = 160,
+        craft = "Small Silk Pack",
+        count = 33,
+        spellId = 3813,
+        reagents = {
+          {
+            qty = 3,
+            name = "Bolt of Silk Cloth",
+            itemId = 4305,
+          },
+          {
+            qty = 2,
+            name = "Heavy Leather",
+            itemId = 4234,
+          },
+          {
+            qty = 3,
+            name = "Fine Thread",
+            itemId = 2321,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "A bag as well as a skill-up. See the bags under Crafts worth making.",
+      },
+      {
+        from = 160,
+        to = 185,
+        craft = "Long Silken Cloak",
+        count = 25,
+        spellId = 3861,
+        reagents = {
+          {
+            qty = 4,
+            name = "Bolt of Silk Cloth",
+            itemId = 4305,
+          },
+          {
+            qty = 1,
+            name = "Mana Potion",
+            itemId = 3827,
+          },
+          {
+            qty = 1,
+            name = "Silken Thread",
+            itemId = 4291,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 185,
+        to = 210,
+        craft = "Black Mageweave Gloves",
+        count = 25,
+        spellId = 12053,
+        reagents = {
+          {
+            qty = 2,
+            name = "Bolt of Mageweave",
+            itemId = 4339,
+          },
+          {
+            qty = 2,
+            name = "Heavy Silken Thread",
+            itemId = 8343,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 210,
+        to = 240,
+        craft = "Runecloth Belt",
+        count = 30,
+        spellId = 18402,
+        reagents = {
+          {
+            qty = 3,
+            name = "Bolt of Runecloth",
+            itemId = 14048,
+          },
+          {
+            qty = 1,
+            name = "Rune Thread",
+            itemId = 14341,
+          },
+        },
+        recipeFrom = "Tailoring trainer.",
+        note = "",
+      },
+      {
+        from = 240,
+        to = 255,
+        craft = "Runecloth Cloak",
+        count = 15,
+        spellId = 18409,
+        reagents = {
+          {
+            qty = 4,
+            name = "Bolt of Runecloth",
+            itemId = 14048,
+          },
+          {
+            qty = 1,
+            name = "Ironweb Spider Silk",
+            itemId = 14227,
+          },
+          {
+            qty = 1,
+            name = "Rune Thread",
+            itemId = 14341,
+          },
+        },
+        recipeFrom = "Sold by a vendor.",
+        note = "",
+      },
+      {
+        from = 255,
+        to = 280,
+        craft = "Runecloth Cuffs",
+        count = 25,
+        spellId = 1257487,
+        reagents = {
+          {
+            qty = 5,
+            name = "Bolt of Runecloth",
+            itemId = 14048,
+          },
+          {
+            qty = 1,
+            name = "Ironweb Spider Silk",
+            itemId = 14227,
+          },
+          {
+            qty = 1,
+            name = "Rune Thread",
+            itemId = 14341,
+          },
+        },
+        recipeFrom = "Sold by a vendor.",
+        note = "",
+      },
+      {
+        from = 285,
+        to = 292,
+        craft = "Venomspew Gloves",
+        count = 7,
+        spellId = 1297120,
+        reagents = {
+          {
+            qty = 4,
+            name = "Bolt of Runecloth",
+            itemId = 14048,
+          },
+          {
+            qty = 1,
+            name = "Small Brilliant Shard",
+            itemId = 14343,
+          },
+          {
+            qty = 3,
+            name = "Essence of Air",
+            itemId = 7082,
+          },
+          {
+            qty = 6,
+            name = "Rune Thread",
+            itemId = 14341,
+          },
+        },
+        recipeFrom = "Sold by a vendor.",
+        note = "",
+      },
+    },
+    gaps = {
+      {
+        from = 280,
+        to = 285,
+        note = "Mooncloth is yellow in this range, but it has the 3.958-day cooldown, so it is left out. No other verified recipe is orange or yellow here.",
+      },
+      {
+        from = 292,
+        to = 300,
+        note = "Venomspew Gloves turns green at 292. No verified recipe is orange or yellow from 292 to 300 without Mooncloth, and Mooncloth is green here too.",
+      },
+    },
+  },
+  {
+    key = "enchanting",
+    name = "Enchanting",
+    trainers = {
+      {
+        skill = 1,
+        cap = 75,
+        what = "Apprentice Enchanting",
+        where = "",
+        req = "",
+      },
+      {
+        skill = 75,
+        cap = 150,
+        what = "Journeyman Enchanting",
+        where = "Jhag in Orgrimmar, Malcomb Wynn in Undercity, Mot Dawnstrider in Thunder Bluff, Vance Undergloom in Tirisfal Glades, Pa'zula in Durotar.",
+        req = "Learn it before your skill reaches 75. Skill stops at 75 until you do.",
+      },
+      {
+        skill = 150,
+        cap = 225,
+        what = "Expert Enchanting",
+        where = "Godan in Orgrimmar, Lavinia Crowe in Undercity, Teg Dawnstrider in Thunder Bluff.",
+        req = "Learn it before your skill reaches 150. Skill stops at 150 until you do.",
+      },
+      {
+        skill = 225,
+        cap = 300,
+        what = "Artisan Enchanting",
+        where = "Hgarth in Stonetalon Mountains (49.2, 57.2).",
+        req = "Learn it before your skill reaches 225. Skill stops at 225 until you do.",
+      },
+    },
+    steps = {
+      {
+        from = 5,
+        to = 7,
+        craft = "Runed Copper Rod",
+        count = 2,
+        spellId = 7421,
+        reagents = {
+          {
+            qty = 1,
+            name = "Copper Rod",
+            itemId = 6217,
+          },
+          {
+            qty = 1,
+            name = "Mote of Magic",
+            itemId = 247786,
+          },
+        },
+        recipeFrom = "",
+        note = "The first Enchanting recipe. It is the tool for Lesser Magic Wand and the first enchants.",
+      },
+      {
+        from = 10,
+        to = 95,
+        craft = "Lesser Magic Wand",
+        count = 85,
+        spellId = 14293,
+        reagents = {
+          {
+            qty = 1,
+            name = "Simple Wood",
+            itemId = 4470,
+          },
+          {
+            qty = 1,
+            name = "Lesser Magic Essence",
+            itemId = 10938,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "Tool: Runed Copper Rod. Makes a wand, see Crafts worth making.",
+      },
+      {
+        from = 95,
+        to = 130,
+        craft = "Enchant Cloak - Minor Protection",
+        count = 35,
+        spellId = 7771,
+        reagents = {
+          {
+            qty = 2,
+            name = "Strange Dust",
+            itemId = 10940,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "Tool: Runed Copper Rod.",
+      },
+      {
+        from = 130,
+        to = 150,
+        craft = "Runed Silver Rod",
+        count = 20,
+        spellId = 7795,
+        reagents = {
+          {
+            qty = 1,
+            name = "Silver Rod",
+            itemId = 6338,
+          },
+          {
+            qty = 3,
+            name = "Strange Dust",
+            itemId = 10940,
+          },
+          {
+            qty = 4,
+            name = "Lesser Magic Essence",
+            itemId = 10938,
+          },
+          {
+            qty = 1,
+            name = "Shadowgem",
+            itemId = 1210,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "This rod is the tool for the next enchants, from 150 to 195.",
+      },
+      {
+        from = 150,
+        to = 195,
+        craft = "Enchant Bracer - Lesser Intellect",
+        count = 45,
+        spellId = 13622,
+        reagents = {
+          {
+            qty = 1,
+            name = "Greater Astral Essence",
+            itemId = 11082,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "Tool: Runed Silver Rod.",
+      },
+      {
+        from = 195,
+        to = 225,
+        craft = "Enchant Chest - Greater Intellect",
+        count = 30,
+        spellId = 13663,
+        reagents = {
+          {
+            qty = 1,
+            name = "Lesser Mystic Essence",
+            itemId = 11134,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "Tool: Runed Golden Rod. Make one first (learned at 150): 1 Golden Rod, 1 Iridescent Pearl, 1 Greater Astral Essence and 1 Soul Dust.",
+      },
+      {
+        from = 225,
+        to = 240,
+        craft = "Runed Truesilver Rod",
+        count = 15,
+        spellId = 13702,
+        reagents = {
+          {
+            qty = 1,
+            name = "Truesilver Rod",
+            itemId = 11144,
+          },
+          {
+            qty = 1,
+            name = "Black Pearl",
+            itemId = 7971,
+          },
+          {
+            qty = 1,
+            name = "Greater Mystic Essence",
+            itemId = 11135,
+          },
+          {
+            qty = 1,
+            name = "Vision Dust",
+            itemId = 11137,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "This rod is the tool for the next enchants, from 240 to 290.",
+      },
+      {
+        from = 240,
+        to = 275,
+        craft = "Enchant Boots - Agility",
+        count = 35,
+        spellId = 13935,
+        reagents = {
+          {
+            qty = 1,
+            name = "Greater Nether Essence",
+            itemId = 11175,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "Tool: Runed Truesilver Rod.",
+      },
+      {
+        from = 275,
+        to = 290,
+        craft = "Enchant Gloves - Minor Haste",
+        count = 15,
+        spellId = 13948,
+        reagents = {
+          {
+            qty = 1,
+            name = "Large Radiant Shard",
+            itemId = 11178,
+          },
+          {
+            qty = 1,
+            name = "Wildvine",
+            itemId = 8153,
+          },
+        },
+        recipeFrom = "Enchanting trainer.",
+        note = "Tool: Runed Truesilver Rod.",
+      },
+      {
+        from = 290,
+        to = 300,
+        craft = "Enchant Shield - Greater Stamina",
+        count = 10,
+        spellId = 20017,
+        reagents = {
+          {
+            qty = 6,
+            name = "Dream Dust",
+            itemId = 11176,
+          },
+        },
+        recipeFrom = "Sold by a vendor.",
+        note = "Tool: Runed Truesilver Rod.",
+      },
+    },
+    gaps = {
+      {
+        from = 1,
+        to = 5,
+        note = "The first Enchanting recipe is Runed Copper Rod, learned at skill 5. No verified recipe can be learned below that.",
+      },
+      {
+        from = 7,
+        to = 10,
+        note = "Runed Copper Rod is green from 7 to 10 (Wowhead's skill colors). Green crafts give a point less often, so the route does not count it.",
+      },
+    },
+  },
+}

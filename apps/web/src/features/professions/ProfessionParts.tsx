@@ -94,7 +94,14 @@ export function TrainerRanks({
               <b>Skill {rank.skill}</b>
               <span>
                 {index === 0 && <em>Next. </em>}
-                <b>{rank.name}</b> (up to {rankCap(rank)}): <Rich text={rank.where} />
+                <b>{rank.name}</b>{" "}
+                {rank.where ? (
+                  <>
+                    (up to {rankCap(rank)}): <Rich text={rank.where} />
+                  </>
+                ) : (
+                  <>(up to {rankCap(rank)})</>
+                )}
                 {rank.requirement && <span className="muted"> {rank.requirement}</span>}
               </span>
             </li>
