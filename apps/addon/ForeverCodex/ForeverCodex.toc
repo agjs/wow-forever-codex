@@ -2,7 +2,7 @@
 ## Title: Forever Codex
 ## Notes: The Forever Codex guide in game for your class: what to do at your level, a level 60 checklist, dungeon quests and guides, talents, rotation, gear and enchants, professions with the materials in your bags, and colored dungeon quests in your quest log. Your class's guide is picked when you log in. Type /codex or click the minimap button.
 ## Author: Forever Codex
-## Version: 4.2.0
+## Version: 4.2.1
 ## SavedVariables: ForeverCodexDB
 
 Core\Namespace.lua
@@ -17,6 +17,7 @@ Data\Shared\DungeonGuides.lua
 Data\Shared\Route.lua
 Data\Shared\Professions.lua
 Data\Classes\DRUID\Info.lua
+Data\Classes\DRUID\Dungeons.lua
 Data\Classes\DRUID\Talents.lua
 Data\Classes\DRUID\Trainer.lua
 Data\Classes\DRUID\Gear.lua

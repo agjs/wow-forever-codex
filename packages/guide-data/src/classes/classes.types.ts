@@ -11,6 +11,7 @@ import type {
   StatPriority,
 } from "../combat/combat.types.ts";
 import type { Source, WowheadLinks } from "../common/index.ts";
+import type { DungeonNotes } from "../dungeons/dungeons.types.ts";
 import type { DefensePlan, EndgamePlan, TierSet } from "../endgame/endgame.types.ts";
 import type { Consumable, EnchantPlan, GearItem, SlotEnchant } from "../gear/gear.types.ts";
 import type { Gold } from "../gold/gold.types.ts";
@@ -32,6 +33,9 @@ import type { ClassQuests, RemovedSpell, TrainerSpell, TrainerSpellInfo } from "
 
 /** The classes the codex has a guide for. Also the first part of each class page's address. */
 export type ClassKey = "druid" | "warlock";
+
+/** The job a class does in a group. Dungeon advice aimed at one role is shown only to that role. */
+export type ClassRole = "tank" | "damage" | "healer";
 
 /** Page copy that is only true for some classes. */
 export interface ClassPageCopy {
@@ -61,6 +65,7 @@ export interface ClassGuide {
   readonly classToken: string;
   /** What this guide plays the class as, for example "Bear tank". */
   readonly specName: string;
+  readonly role: ClassRole;
   /** Wowhead icon for the class picker. */
   readonly icon: string;
   /** The class's color in game, as a hex code without "#". */
@@ -113,8 +118,12 @@ export interface ClassGuide {
   readonly enchantsAt60: readonly SlotEnchant[];
   readonly consumables: readonly Consumable[];
 
+  // Dungeons
+  /** Dungeon text that only this class gets (see `dungeonNotes` in the dungeons domain). Missing when there is none. */
+  readonly dungeonNotes?: Readonly<Record<string, DungeonNotes>>;
+
   // Leveling
-  /** The shared leveling route, for classes whose route it fits. Empty or missing hides the route on the Road page. */
+  /** The leveling route for this class: the shared steps with the class's notes. Missing hides the route on the Road page. */
   readonly route?: readonly RouteStep[];
   readonly checkpoints: readonly Checkpoint[];
   readonly abilities: readonly Ability[];

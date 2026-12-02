@@ -27,12 +27,13 @@ describe("profession tabs", () => {
     ]);
   });
 
-  it("gives the Warlock Tailoring and Enchanting tabs with no gathering tab", () => {
+  it("gives the Warlock Tailoring and Enchanting tabs with no gathering tab, and the shared Gold tab", () => {
     expect(professionTabs(classGuides.warlock).map((tab) => [tab.id, tab.label])).toEqual([
       ["tailoring", "Tailoring"],
       ["enchanting", "Enchanting"],
       ["cook", "Cooking"],
       ["fish", "Fishing"],
+      ["gold", "Gold"],
     ]);
   });
 

@@ -6,10 +6,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "rfc",
     name: "Ragefire Chasm",
-    levels: {
-      min: 13,
-      max: 18,
-    },
+    levels: { min: 13, max: 18 },
     where: "In Orgrimmar, in the Cleft of Shadow, next to Neeru Fireblade's tent.",
     route: [
       "Enter from the Cleft of Shadow. The first enemies are Troggs (cave-dwelling enemies). Pull them in groups of one or two.",
@@ -25,22 +22,22 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Oggleflint",
         abilities: ["Cleave"],
-        tank: "The ability list has not been checked. Pull him from the Trogg side and keep the group close together. Use Swipe (an attack that hits every enemy around you) if several Troggs are on you. Use Growl (a taunt that makes an enemy attack you) on the casters first.",
+        tank: "The ability list has not been checked. Pull him from the Trogg side and keep the group close together. Use an area attack (an attack that hits every enemy around you) if several Troggs are on you. Use a taunt (an ability that makes an enemy attack you) on the casters first.",
       },
       {
         name: "Taragaman the Hungerer",
         abilities: ["Uppercut", "Fire Nova"],
-        tank: "Uppercut knocks you back, so tank him in the middle of the platform. That keeps the knockback away from the lava edge and other enemies. Kill the Searing Blade Cultists before the pull. He hits hard, so use Enrage (a bear form ability that gives you rage) and Frenzied Regeneration (a bear healing ability) to survive bursts of damage.",
+        tank: "Uppercut knocks you back, so tank him in the middle of the platform. That keeps the knockback away from the lava edge and other enemies. Kill the Searing Blade Cultists before the pull.",
       },
       {
         name: "Jergosh the Invoker",
         abilities: ["Curse of Weakness", "Immolate", "Shadow Bolt"],
-        tank: "The Classic ability list has not been checked, because the wiki page covers the Legion version. Pull him alone, with no other enemies. The wiki says the fight is straightforward if no extra enemies are pulled. Use Feral Charge (a leap that stuns) on any extra enemy that starts casting a spell.",
+        tank: "The Classic ability list has not been checked, because the wiki page covers the Legion version. Pull him alone, with no other enemies. The wiki says the fight is straightforward if no extra enemies are pulled. Interrupt any extra enemy that starts casting a spell.",
       },
       {
         name: "Bazzalan",
         abilities: ["Poison", "Sinister Strike"],
-        tank: "Poison is a nature damage over time effect. It ticks every 3 seconds for 15 seconds. Cure Poison, cast while you are not in bear form, removes it. He attacks fast, so keep using Growl and Maul in turn, and do not let him reach the second cultist group.",
+        tank: "Poison is a nature damage over time effect. It ticks every 3 seconds for 15 seconds.",
       },
     ],
     dangers: [
@@ -62,10 +59,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "thanes",
     name: "Hall of Thanes",
-    levels: {
-      min: 13,
-      max: 18,
-    },
+    levels: { min: 13, max: 18 },
     where:
       "Inside Ironforge in Dun Morogh, at the High Seat entrance. It is meant for Alliance players. The wiki says it is risky for Horde players because it is near the city leader. It is not confirmed that Horde players can enter.",
     route: ["Unknown. No internal route has been published. Enter from the Ironforge High Seat."],
@@ -73,22 +67,22 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Faldrim Anvilmar",
         abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank: "Unknown. There is no ability data. Check in the game before pulling as a tank.",
       },
       {
         name: "Magmatus",
         abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank: "Unknown. There is no ability data. Check in the game before pulling as a tank.",
       },
       {
         name: "Plunder",
         abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank: "Unknown. There is no ability data. Check in the game before pulling as a tank.",
       },
       {
         name: "Durgen Dirgehammer (end boss)",
         abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank: "Unknown. There is no ability data. Check in the game before pulling as a tank.",
       },
     ],
     dangers: [
@@ -122,39 +116,20 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "lordaeron",
     name: "Ruins of Lordaeron",
-    levels: {
-      min: 15,
-      max: 22,
-    },
+    levels: { min: 15, max: 22 },
     where:
       "Open ruins above the Undercity in Tirisfal Glades, near the city entrance from Brill. Horde players can reach it easily from Undercity. If needed, take the zeppelin from Orgrimmar to Brill. Alliance players have a long route: take the ship from Stormwind, go through Auberdine, Menethil Harbor or Southshore, and Silverpine Forest, swim across Lordamere Lake, and walk around the outside of the Undercity.",
     route: ["Unknown. No internal route has been published."],
     bosses: [
-      {
-        name: "Witherfang",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game.",
-      },
-      {
-        name: "The Baron",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game.",
-      },
+      { name: "Witherfang", abilities: ["unknown"], tank: "Unknown. There is no ability data. Check in the game." },
+      { name: "The Baron", abilities: ["unknown"], tank: "Unknown. There is no ability data. Check in the game." },
       {
         name: "Viktor the Vile",
         abilities: ["unknown"],
         tank: "Unknown. There is no ability data. Check in the game.",
       },
-      {
-        name: "The Abandoned",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game.",
-      },
-      {
-        name: "Bjork",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game.",
-      },
+      { name: "The Abandoned", abilities: ["unknown"], tank: "Unknown. There is no ability data. Check in the game." },
+      { name: "Bjork", abilities: ["unknown"], tank: "Unknown. There is no ability data. Check in the game." },
       {
         name: "Rath'mael (end boss, a necromancer)",
         abilities: ["unknown"],
@@ -199,10 +174,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "wc",
     name: "Wailing Caverns",
-    levels: {
-      min: 17,
-      max: 24,
-    },
+    levels: { min: 17, max: 24 },
     where: "In the Northern Barrens, south of Crossroads, on the north side of Lushwater Oasis.",
     route: [
       "Enter the Screaming Gully. Lady Anacondra is near the entrance. Kill her escorts (the enemies with her) first, then focus on her.",
@@ -217,12 +189,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Lady Anacondra",
         abilities: ["Lightning Bolt", "Sleep"],
-        tank: "The ability list has not been checked. Pull her escorts into a tight group near the entrance, and kill the extra enemies before her. Use Feral Charge (a leap that stuns) on any spell she starts casting.",
+        tank: "The ability list has not been checked. Pull her escorts into a tight group near the entrance, and kill the extra enemies before her. Interrupt any spell she starts casting.",
       },
       {
         name: "Lord Cobrahn",
         abilities: ["Druid's Slumber", "Lightning Bolt", "Healing Touch", "Poison", "Cobrahn Serpent Form"],
-        tank: "Druid's Slumber can be interrupted (stopped mid-cast), so use Feral Charge or Bash (a short stun) to stop the spell. Poison is a nature damage over time effect. Cure Poison, cast while you are not in bear form, removes it. At low health he turns into a larger snake, which raises his damage.",
+        tank: "Druid's Slumber can be interrupted (stopped mid-cast), so stop the spell with an interrupt or a stun. Poison is a nature damage over time effect. At low health he turns into a larger snake, which raises his damage.",
       },
       {
         name: "Lord Pythas",
@@ -259,10 +231,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "sfk",
     name: "Shadowfang Keep",
-    levels: {
-      min: 22,
-      max: 30,
-    },
+    levels: { min: 22, max: 30 },
     where: "In Silverpine Forest, at The Sepulcher.",
     route: [
       "Enter the Shadowfang Keep courtyard. The regular enemies here include Fel Steeds, Frantic Geists, Haunted Servitors, Mindless Horrors, and Shadow Chargers.",
@@ -289,12 +258,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Commander Springvale",
         abilities: ["Holy Light", "Hammer of Justice"],
-        tank: "The ability list has not been checked. Interrupt his casts when you can, and use Swipe on the extra enemies that join the fight.",
+        tank: "The ability list has not been checked. Interrupt his casts when you can, and use an area attack on the extra enemies that join the fight.",
       },
       {
         name: "Odo the Blindwatcher",
         abilities: ["Howling Rage"],
-        tank: "The ability list has not been checked. Pull him alone, and use Growl (a taunt) to hold him away from the group.",
+        tank: "The ability list has not been checked. Pull him alone, and use a taunt to hold him away from the group.",
       },
       {
         name: "Fenrus the Devourer",
@@ -304,16 +273,16 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Wolf Master Nandos",
         abilities: [],
-        tank: "The ability list has not been checked. Watch for the worgs he brings, and use Swipe on them.",
+        tank: "The ability list has not been checked. Watch for the worgs he brings, and use an area attack on them.",
       },
       {
         name: "Archmage Arugal",
         abilities: ["Arugal's Curse (turns a player into a worgen)", "Shadow Port", "Void Bolt", "Thundershock"],
-        tank: "The ability list has not been checked. The wiki gives only his level, 21, and his health, 4,640. Pull him after the caster group is cleared. Then keep Growl on him, and interrupt his casts.",
+        tank: "The ability list has not been checked. The wiki gives only his level, 21, and his health, 4,640. Pull him after the caster group is cleared. Then keep a taunt on him, and interrupt his casts.",
       },
     ],
     dangers: [
-      "Haunted Servitors put a ghostly curse on you that must be removed right away. Remove Curse can do this, but only while you are not in bear form.",
+      "Haunted Servitors put a ghostly curse on you that must be removed right away.",
       "Wailing Guardsmen cast a short area Silence, which stops spellcasting. Undead Silence can leave a tank unable to heal. Keep healers out of the area, and pull away from the Silence casters.",
       "Tormented Officers curse your skills, and Fel Steeds stun nearby enemies. Pull the stunners first.",
       "Shadowfang Worgen pulls: Moonwalkers cast an Anti-Magic Shield that blocks magic damage for 20 seconds. Darksouls cast Shadow Word: Pain. Whitescalps cast Frost Armor and are immune to Ice.",
@@ -331,10 +300,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "bfd",
     name: "Blackfathom Deeps",
-    levels: {
-      min: 24,
-      max: 32,
-    },
+    levels: { min: 24, max: 32 },
     where: "In Ashenvale, at Zoram Strand, next to Je'neu Sancrea.",
     route: [
       "Enter from Zoram Strand in Ashenvale. Je'neu Sancrea is at the entrance and gives the Classic quests.",
@@ -371,15 +337,11 @@ export const dungeons: readonly Dungeon[] = [
         abilities: ["Frostbolt", "Frost Nova"],
         tank: "This is the quest boss. The ability list has not been checked.",
       },
-      {
-        name: "Old Serra'kis",
-        abilities: ["Thrash"],
-        tank: "The ability list has not been checked. Pull him alone.",
-      },
+      { name: "Old Serra'kis", abilities: ["Thrash"], tank: "The ability list has not been checked. Pull him alone." },
       {
         name: "Twilight Lord Kelris",
         abilities: ["Mind Blast", "Sleep"],
-        tank: "Clear the cultists in the summoning chamber from the walled-off entrance, one group at a time. Then light the four candles on the middle altar one at a time, since each candle summons extra enemies. Interrupt the cultists' spells with Feral Charge or Bash.",
+        tank: "Clear the cultists in the summoning chamber from the walled-off entrance, one group at a time. Then light the four candles on the middle altar one at a time, since each candle summons extra enemies. Interrupt the cultists' spells.",
       },
       {
         name: "Aku'mai",
@@ -388,7 +350,7 @@ export const dungeons: readonly Dungeon[] = [
       },
     ],
     dangers: [
-      "Naga groups that cast magic (snake-like enemies) can deal heavy damage. Interrupt or stun the casters with Feral Charge or Bash, and pull them from range.",
+      "Naga groups that cast magic (snake-like enemies) can deal heavy damage. Interrupt or stun the casters, and pull them from range.",
       "Twilight Cultists come in groups of two or three, and they grow if wandering enemies join them. Pull the casters first, and break line of sight (move out of their view) so they follow you.",
       "Invisible satyrs cannot be seen until you are close enough for them to attack.",
       "Murlocs in Gelihast's group run away at low health and come back. Slow them down.",
@@ -406,10 +368,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "wetlands",
     name: "Excavation Site: Wetlands",
-    levels: {
-      min: 24,
-      max: 29,
-    },
+    levels: { min: 24, max: 29 },
     where:
       "In the Wetlands, at the top of Whelgar's Excavation Site. The summoning stone and the instance entrance are at 53.4, 65.3. Alliance players can reach it from Menethil Harbor or along the Loch Modan route. Horde players travel through Hillsbrad Foothills, Arathi Highlands, and Thandol Span.",
     route: [
@@ -417,16 +376,8 @@ export const dungeons: readonly Dungeon[] = [
       "According to the wiki, the final boss is level 31, so do not enter early.",
     ],
     bosses: [
-      {
-        name: "Saltspine",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game.",
-      },
-      {
-        name: "Shadetooth",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. Check in the game.",
-      },
+      { name: "Saltspine", abilities: ["unknown"], tank: "Unknown. There is no ability data. Check in the game." },
+      { name: "Shadetooth", abilities: ["unknown"], tank: "Unknown. There is no ability data. Check in the game." },
       {
         name: "Relic Guardian (end boss)",
         abilities: ["unknown"],
@@ -463,10 +414,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "dalaran",
     name: "City of Dalaran",
-    levels: {
-      min: 28,
-      max: 33,
-    },
+    levels: { min: 28, max: 33 },
     where:
       "On the western side of Dalaran in the Alterac Mountains. There is a sewer grate on the west wall at 8, 61. You need a Dalaran Sewer Key to get past the wards (magical barriers). The key comes from the Image of Archmage Modera in Silverpine Forest. You need an attunement (a quest chain that unlocks entry) and trust with the Kirin Tor. It is open to both factions.",
     route: [
@@ -541,10 +489,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "rfk",
     name: "Razorfen Kraul",
-    levels: {
-      min: 29,
-      max: 38,
-    },
+    levels: { min: 29, max: 38 },
     where: "In The Barrens, at the Razorfen Kraul entrance in the Southern Barrens, near Thunder Bluff.",
     route: [
       "Enter at the Razorfen Kraul entrance in The Barrens. Pick up the Horde quests from Thunder Bluff and Undercity before going in.",
@@ -568,7 +513,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Death Speaker Jargba",
         abilities: ["Dominate Mind", "Shadow Bolt"],
-        tank: "The ability list has not been checked. Interrupt the Death's Head casters with Feral Charge or Bash.",
+        tank: "The ability list has not been checked. Interrupt the Death's Head casters.",
       },
       {
         name: "Overlord Ramtusk",
@@ -597,8 +542,8 @@ export const dungeons: readonly Dungeon[] = [
       },
     ],
     dangers: [
-      "Death's Head Tribe casters (Priests, Adepts, and Seers): interrupt them with Feral Charge or Bash, and pull them out of the quilboar packs.",
-      "Razorfen Tribe quilboar packs (spiky, pig-like enemies: Servitors, Warriors, Quilguards, Geomancers, Dustweavers, and Beast Trainers): pull one pack at a time, and use Swipe on the group.",
+      "Death's Head Tribe casters (Priests, Adepts, and Seers): interrupt them, and pull them out of the quilboar packs.",
+      "Razorfen Tribe quilboar packs (spiky, pig-like enemies: Servitors, Warriors, Quilguards, Geomancers, Dustweavers, and Beast Trainers): pull one pack at a time, and use an area attack on the group.",
       "Kraul Bats and Greater Kraul Bats come in groups. Pull them away from the main packs.",
       "Agam'ar boars: keep them away from the healers. No special notes are available for them yet.",
     ],
@@ -613,10 +558,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "gnomer",
     name: "Gnomeregan",
-    levels: {
-      min: 29,
-      max: 38,
-    },
+    levels: { min: 29, max: 38 },
     where: "In Dun Morogh, at the Gnomeregan entrance.",
     route: [
       "Enter Gnomeregan in Dun Morogh. Grubbis is an optional first boss.",
@@ -665,14 +607,11 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "smgy",
     name: "Scarlet Monastery: Graveyard",
-    levels: {
-      min: 30,
-      max: 37,
-    },
+    levels: { min: 30, max: 37 },
     where: "In Tirisfal Glades.",
     route: [
       "Enter through the Graveyard wing, the leftmost portal in the Scarlet Monastery entrance hall.",
-      "Pull Interrogator Vishas's Scarlet Crusade enemies first, and keep them attacking you while you are in bear form. Then bring in Vishas.",
+      "Pull Interrogator Vishas's Scarlet Crusade enemies first, and keep them attacking you. Then bring in Vishas.",
       "Clear the graveyard's regular enemies. The rares Ironspine, Fallen Champion, and Azshir the Sleepless spawn in this wing. Their spawn points and order have not been verified.",
       "Pull Ironspine and Azshir away from the group, and away from poison clouds and healers, before you start the fight.",
       "Continue to the crypt stairs and clear the crypt's regular enemies.",
@@ -682,12 +621,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Interrogator Vishas",
         abilities: ["Immolate", "Shadow Word: Pain"],
-        tank: "Pull the Scarlet Crusade extra enemies out, and hold them with Swipe. Immolate and Shadow Word: Pain are damage over time effects. Keep using Lacerate (a bear attack that causes bleeding damage over time) and Swipe to keep Vishas focused on you.",
+        tank: "Immolate and Shadow Word: Pain are damage over time effects.",
       },
       {
         name: "Ironspine (rare)",
         abilities: ["Curse of Weakness (can be removed)", "Poison clouds"],
-        tank: "Pull him away from the group and out of the poison clouds. Ask healers or damage dealers to remove Curse of Weakness. A druid can only remove curses in caster form (not bear form), so switch forms if you need to.",
+        tank: "Pull him away from the group and out of the poison clouds. Ask healers or damage dealers to remove Curse of Weakness.",
       },
       {
         name: "Fallen Champion (rare)",
@@ -697,12 +636,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Azshir the Sleepless (rare)",
         abilities: ["Soul Siphon", "Call of the Grave", "Fear"],
-        tank: "Clear the extra enemies before you pull him. Keep him away from healers and ranged damage dealers. Use Bash on Soul Siphon when it is available. Watch for Fear, which can make you run away from the group.",
+        tank: "Clear the extra enemies before you pull him. Keep him away from healers and ranged damage dealers. Interrupt Soul Siphon when it is available. Watch for Fear, which can make you run away from the group.",
       },
       {
         name: "Bloodmage Thalnos",
         abilities: ["Flame Spike", "Shadow Bolt", "Flame Shock"],
-        tank: "Tank him in the crypt, and keep his attention on you as much as possible. Shadow Bolt cannot be interrupted, so do not use Bash on it. Melee players at low health should step back when he starts Flame Spike, and ranged damage dealers should stay clear of the fire columns.",
+        tank: "Tank him in the crypt, and keep his attention on you as much as possible. Shadow Bolt cannot be interrupted, so do not try to interrupt it. Melee players at low health should step back when he starts Flame Spike, and ranged damage dealers should stay clear of the fire columns.",
       },
     ],
     dangers: [
@@ -722,10 +661,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "sml",
     name: "Scarlet Monastery: Library",
-    levels: {
-      min: 33,
-      max: 40,
-    },
+    levels: { min: 33, max: 40 },
     where: "In Tirisfal Glades.",
     route: [
       "Enter the Library wing from the Scarlet Monastery entrance hall.",
@@ -738,12 +674,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Houndmaster Loksey",
         abilities: ["Scarlet Tracking Hound (three pets)"],
-        tank: "Tank Loksey in the Cloister, so his three hounds come into your Swipe range. The ability details have not been checked, so confirm them in the game.",
+        tank: "Tank Loksey in the Cloister, so his three hounds come into your area attack range. The ability details have not been checked, so confirm them in the game.",
       },
       {
         name: "Arcanist Doan",
         abilities: ["Detonation", "Polymorph", "Silence", "Arcane Bubble"],
-        tank: "Use Feral Charge or Bash to interrupt Detonation. It is a 5-second cast that deals heavy fire damage within 30 yards, and he casts it at half health right after Arcane Bubble. Polymorph and Silence target casters, so keep the group spread out. Doan is immune for the 8 seconds of Arcane Bubble, so hold your position and do not chase him.",
+        tank: "Interrupt Detonation. It is a 5-second cast that deals heavy fire damage within 30 yards, and he casts it at half health right after Arcane Bubble. Polymorph and Silence target casters, so keep the group spread out. Doan is immune for the 8 seconds of Arcane Bubble, so hold your position and do not chase him.",
       },
     ],
     dangers: [
@@ -763,10 +699,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "sma",
     name: "Scarlet Monastery: Armory",
-    levels: {
-      min: 35,
-      max: 42,
-    },
+    levels: { min: 35, max: 42 },
     where: "In Tirisfal Glades.",
     route: [
       "Enter the Armory wing from the Scarlet Monastery entrance hall.",
@@ -779,11 +712,11 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Herod",
         abilities: ["Whirlwind", "Cleave", "Frenzy", "Rushing Charge"],
-        tank: "Pull him into a corridor, away from the group. Rushing Charge opens with a large first hit after the charge, so get into position first. If he goes for a caster, use Bash or Feral Charge. Whirlwind spins for 10 seconds and makes him immune to magic. Keep the group out of melee range, and do not spend cooldowns on it.",
+        tank: "Pull him into a corridor, away from the group. Rushing Charge opens with a large first hit after the charge, so get into position first. If he goes for a caster, stun him. Whirlwind spins for 10 seconds and makes him immune to magic. Keep the group out of melee range, and do not spend cooldowns on it.",
       },
     ],
     dangers: [
-      "Scarlet Myrmidons hit hard and enrage at low health. Tank them away from the group, and use Growl on them.",
+      "Scarlet Myrmidons hit hard and enrage at low health. Tank them away from the group, and taunt them.",
       "Scarlet Conjurors cast Fireball and summon a Fire Elemental pet.",
       "Scarlet Evokers cast Flamestrike and Fire Shield. Kill them early.",
     ],
@@ -799,10 +732,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "drowned",
     name: "The Drowned City",
-    levels: {
-      min: 35,
-      max: 40,
-    },
+    levels: { min: 35, max: 40 },
     where:
       "Underwater, off the coast of Stranglethorn Vale, west of Grom'gol. The entrance is around 21.4, 27.9. Swim past The Vile Reef to the Sunken Hollow near the water elemental island. Look for a cavern with a large tablet. It is not stated which faction can enter.",
     route: [
@@ -850,10 +780,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "smc",
     name: "Scarlet Monastery: Cathedral",
-    levels: {
-      min: 36,
-      max: 45,
-    },
+    levels: { min: 36, max: 45 },
     where: "In Tirisfal Glades.",
     route: [
       "Enter the Cathedral from the Scarlet Monastery entrance hall.",
@@ -865,21 +792,21 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "High Inquisitor Fairbanks",
         abilities: ["Fear", "Sleep", "Power Word: Shield", "Curse of Blood"],
-        tank: "Fear makes the bear run away from the group, so keep Bash ready for his casts. Do not break Sleep on the group with damage. Power Word: Shield absorbs damage, so deal damage quickly in the first few seconds to break through it.",
+        tank: "Fear makes the tank run away from the group, so keep a stun ready for his casts. Do not break Sleep on the group with damage. Power Word: Shield absorbs damage, so deal damage quickly in the first few seconds to break through it.",
       },
       {
         name: "Scarlet Commander Mograine",
         abilities: ["Crusader Strike", "Divine Shield", "Hammer of Justice"],
-        tank: "Tank him in the chapel with Growl and Swipe. Divine Shield makes him immune for 12 seconds, so keep his attention, and do not use cooldowns until it fades. Hammer of Justice is a stun, so keep the group out of melee range.",
+        tank: "Tank him in the chapel with taunts and area attacks. Divine Shield makes him immune for 12 seconds, so keep his attention, and do not use cooldowns until it fades. Hammer of Justice is a stun, so keep the group out of melee range.",
       },
       {
         name: "High Inquisitor Whitemane",
         abilities: ["Heal", "Power Word: Shield", "Dominate Mind"],
-        tank: "Mograine dies first. Then Whitemane comes in and resurrects him. Bash her casts, and kill her quickly so Mograine cannot be healed back to full. Dominate Mind is mind control on a player. A priest or paladin in the group needs to remove it, since druids cannot remove magic effects.",
+        tank: "Mograine dies first. Then Whitemane comes in and resurrects him. Interrupt her casts, and kill her quickly so Mograine cannot be healed back to full. Dominate Mind is mind control on a player.",
       },
     ],
     dangers: [
-      "Fairbanks's Fear can make the bear or a healer run into the wrong group of enemies.",
+      "Fairbanks's Fear can make the tank or a healer run into the wrong group of enemies.",
       "Mograine's Hammer of Justice stuns the tank and anyone nearby.",
       "Whitemane's Dominate Mind takes a player out of the fight until it is removed or the player dies.",
     ],
@@ -895,10 +822,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "rfd",
     name: "Razorfen Downs",
-    levels: {
-      min: 37,
-      max: 46,
-    },
+    levels: { min: 37, max: 46 },
     where: "In Thousand Needles, Kalimdor.",
     route: [
       "Enter through the arched gap in the outer dome in Thousand Needles.",
@@ -931,7 +855,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Amnennar the Coldbringer",
         abilities: ["Frozen Bomb", "Soul Leech"],
-        tank: "Frozen Bomb creates a frost area under the group, so move out of it. Soul Leech drains health and heals Amnennar. Keep him attacking the bear, and kill him quickly.",
+        tank: "Frozen Bomb creates a frost area under the group, so move out of it. Soul Leech drains health and heals Amnennar. Keep him attacking the tank, and kill him quickly.",
       },
     ],
     dangers: [
@@ -947,10 +871,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "kroldok",
     name: "Krol'dok Stronghold",
-    levels: {
-      min: 40,
-      max: 45,
-    },
+    levels: { min: 40, max: 45 },
     where:
       "In Riverglades. The entrance is in a cave west of the fortress gates, at 37.5, 37.5 (preliminary). Follow the trail left by the ogre outrunners. It is not stated which faction can enter.",
     route: [
@@ -976,10 +897,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "uld",
     name: "Uldaman",
-    levels: {
-      min: 41,
-      max: 51,
-    },
+    levels: { min: 41, max: 51 },
     where: "In the Badlands.",
     route: [
       "Enter at Maker's Terrace in the Badlands, west of the old Loch Modan entrance.",
@@ -989,7 +907,7 @@ export const dungeons: readonly Dungeon[] = [
       "Clear Temple Hall for the Ancient Stone Keeper. Then go to Dig Three for Galgann Firehammer.",
       "Clear the Stone Vault for Grimlok and the Jadespine Basilisks.",
       "Kill Archaedas last, in Khaz'goroth's Seat. Earthen Custodians, Guardians, Hallshapers, and Vault Warders guard him.",
-      "To wake Archaedas, click the altar. Tank him in the center while damage dealers kill the Earthen Guardians as they wake. Near low health he wakes the Vault Warders, so save Barkskin and Challenging Roar for that phase.",
+      "To wake Archaedas, click the altar. Tank him in the center while damage dealers kill the Earthen Guardians as they wake.",
     ],
     bosses: [
       {
@@ -997,21 +915,13 @@ export const dungeons: readonly Dungeon[] = [
         abilities: ["Chain Lightning", "Lightning Bolt"],
         tank: "The ability names have not been checked. Check in the game.",
       },
-      {
-        name: "The Lost Dwarves",
-        abilities: [],
-        tank: "The ability names have not been checked. Check in the game.",
-      },
+      { name: "The Lost Dwarves", abilities: [], tank: "The ability names have not been checked. Check in the game." },
       {
         name: "Ironaya",
         abilities: ["Arcing Smash", "Knock Away", "War Stomp"],
         tank: "Knock Away pushes the target back, and War Stomp stuns for 4 seconds. Choose a spot where the knockback will not push you into the group or off the edges of the Map Chamber. Expect the stun to last a few seconds.",
       },
-      {
-        name: "Obsidian Sentinel",
-        abilities: [],
-        tank: "The ability names have not been checked. Check in the game.",
-      },
+      { name: "Obsidian Sentinel", abilities: [], tank: "The ability names have not been checked. Check in the game." },
       {
         name: "Ancient Stone Keeper",
         abilities: ["Sand Storms"],
@@ -1025,7 +935,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Grimlok",
         abilities: ["Lightning Bolt", "Shrink", "Bloodlust"],
-        tank: "Pull Grimlok with the Jadespine Basilisks in view, and gather them into your Swipe range. The ability names have not been checked.",
+        tank: "Pull Grimlok with the Jadespine Basilisks in view, and gather them into your area attack range. The ability names have not been checked.",
       },
       {
         name: "Archaedas",
@@ -1051,10 +961,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "zf",
     name: "Zul'Farrak",
-    levels: {
-      min: 44,
-      max: 54,
-    },
+    levels: { min: 44, max: 54 },
     where: "In Tanaris.",
     route: [
       "Enter at Sandsorrow Watch in northwestern Tanaris, through the outer dome.",
@@ -1063,13 +970,13 @@ export const dungeons: readonly Dungeon[] = [
       "Clear the regular enemies, and kill Antu'sul and Theka the Martyr along the way.",
       "Pyramid Battle: kill Nekrum Gutchewer. Open the graves one at a time, or the zombies will overwhelm the group.",
       "Kill Chief Ukorz Sandscalp last. He can only be reached after Nekrum, at the end of the Pyramid Battle.",
-      "Pyramid stairs event: free Sergeant Bly's group from the cages, then hold the top of the stairs as troll waves climb. Use Swipe and Demoralizing Roar (which lowers the attack power of nearby enemies). Use Challenging Roar if the healer gets swarmed. Nekrum and Sezz'ziz come down at the end.",
+      "Pyramid stairs event: free Sergeant Bly's group from the cages, then hold the top of the stairs as troll waves climb. Nekrum and Sezz'ziz come down at the end.",
     ],
     bosses: [
       {
         name: "Witch Doctor Zum'rah",
         abilities: ["Healing Wave", "Shadow Bolt Volley", "Ward of Zum'rah", "Awaken Zul'farrak Zombie"],
-        tank: "Interrupt Healing Wave and Shadow Bolt Volley with Bash or Feral Charge. Kill the Ward of Zum'rah as soon as it spawns, since it creates a Skeleton of Zum'rah every 5 seconds for 20 seconds.",
+        tank: "Interrupt Healing Wave and Shadow Bolt Volley. Kill the Ward of Zum'rah as soon as it spawns, since it creates a Skeleton of Zum'rah every 5 seconds for 20 seconds.",
       },
       {
         name: "Gahz'rilla",
@@ -1081,11 +988,7 @@ export const dungeons: readonly Dungeon[] = [
         abilities: ["Healing Ward", "Earthgrab Totem", "Summons Sul'lithuz basilisks"],
         tank: "The ability names have not been checked. Check in the game.",
       },
-      {
-        name: "Theka the Martyr",
-        abilities: [],
-        tank: "The ability names have not been checked. Check in the game.",
-      },
+      { name: "Theka the Martyr", abilities: [], tank: "The ability names have not been checked. Check in the game." },
       {
         name: "Nekrum Gutchewer",
         abilities: [],
@@ -1113,10 +1016,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "mara",
     name: "Maraudon (Orange, Purple, Inner)",
-    levels: {
-      min: 46,
-      max: 55,
-    },
+    levels: { min: 46, max: 55 },
     where: "In Desolace, in the Valley of Spears.",
     route: [
       "Enter from the portals in the Valley of Spears, then go through the tunnel to the Zaetar's Choice crossroads.",
@@ -1174,10 +1074,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "alcaz",
     name: "Alcaz Island Prison",
-    levels: {
-      min: 48,
-      max: 53,
-    },
+    levels: { min: 48, max: 53 },
     where:
       "In the basement of a large building on Alcaz Island, off Dustwallow Marsh. The portal is at about 75, 15. Take the hill path to the left from the dock. It is not stated which faction can enter.",
     route: ["Unknown. The guide says the interior has not been seen."],
@@ -1204,10 +1101,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "st",
     name: "Sunken Temple",
-    levels: {
-      min: 50,
-      max: 56,
-    },
+    levels: { min: 50, max: 56 },
     where: "In the Swamp of Sorrows.",
     route: [
       "Enter through the center of the lake. Swim across the Broken Hall, through the Hall of Masks, out the south exit, left at the fork, and past the Den of the Caller. Take the mask doorway, not the tablet doorway. Then go down the Hall of Ritual to the Hall of Bones.",
@@ -1227,17 +1121,17 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Jammal'an the Prophet",
         abilities: ["Flamestrike", "Hex of Jammal'an", "Shadow Word: Pain", "Curse of Weakness"],
-        tank: "Separate Jammal'an from Ogom and the group. Then use Growl, and hold him in a spot where the group can spread out. Use Feral Charge or Bash on his casts. Hex of Jammal'an turns a player into a Berserker, so the group needs to spread out.",
+        tank: "Separate Jammal'an from Ogom and the group. Interrupt his casts. Hex of Jammal'an turns a player into a Berserker, so the group needs to spread out.",
       },
       {
         name: "Weaver and Dreamscythe",
         abilities: ["Frontal cone (not named in the source)", "Knockback (not named in the source)"],
-        tank: "Use a ranged pull so you get one drake at a time. Tank against a wall, facing away from the group. Use Swipe on the extra enemies.",
+        tank: "Use a ranged pull so you get one drake at a time. Tank against a wall, facing away from the group. Use an area attack on the extra enemies.",
       },
       {
         name: "Hazzas and Morphaz",
         abilities: ["Frontal cone (not named in the source)", "Knockback (not named in the source)"],
-        tank: "These two cannot be pulled separately. Pull them into the hallway, and tank them against a wall, facing away from the group. Use Frenzied Regeneration if both hit the bear at the same time.",
+        tank: "These two cannot be pulled separately. Pull them into the hallway, and tank them against a wall, facing away from the group.",
       },
       {
         name: "Shade of Eranikus",
@@ -1247,7 +1141,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Avatar of Hakkar",
         abilities: ["Cause Insanity (mind control)", "Shadow Word: Pain", "Curse of Tongues"],
-        tank: "Hold threat in the middle of the room. Stun the player under Cause Insanity with Bash. Remove Curse can remove Curse of Tongues.",
+        tank: "Hold threat in the middle of the room. Stun the player under Cause Insanity. Remove Curse can remove Curse of Tongues.",
       },
     ],
     dangers: [
@@ -1269,10 +1163,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "brd",
     name: "Blackrock Depths",
-    levels: {
-      min: 52,
-      max: 60,
-    },
+    levels: { min: 52, max: 60 },
     where: "In the Burning Steppes, inside Blackrock Mountain.",
     route: [
       "Enter through the Blackrock Mountain chain to Forgewright's Tomb. Go down through the Grinding Quarry and the Masonry. The portal is in the far corner.",
@@ -1289,27 +1180,27 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Bael'Gar",
         abilities: ["Magma Splash", "Summons extra enemies"],
-        tank: "Tank him while facing the wall, and taunt the extra enemies away from the damage dealers. Growl the extra enemies as they spawn.",
+        tank: "Tank him while facing the wall, and taunt the extra enemies away from the damage dealers. Taunt the extra enemies as they spawn.",
       },
       {
         name: "Lord Incendius",
         abilities: ["Mighty Blow", "Curse of the Elemental Lord"],
-        tank: "Tank him in the middle of the platform, away from the edges, so Mighty Blow's knockback does not send you off. Use Bash on his heavy casts.",
+        tank: "Tank him in the middle of the platform, away from the edges, so Mighty Blow's knockback does not send you off. Interrupt his heavy casts.",
       },
       {
         name: "Warder Stilgiss",
         abilities: ["Frostbolt", "Frost Nova", "Frost Ward"],
-        tank: "Hold threat on Stilgiss first, then on Verek. Interrupt Frostbolt with Feral Charge or Bash.",
+        tank: "Hold threat on Stilgiss first, then on Verek. Interrupt Frostbolt.",
       },
       {
         name: "Theldren",
         abilities: ["Mortal Strike", "Four extra gladiator enemies"],
-        tank: "Decide the kill order and mark it. Hold threat on the extra enemies. Use Frenzied Regeneration through Mortal Strike. If the tank dies, the group can wipe, so keep Barkskin ready for emergencies.",
+        tank: "Decide the kill order and mark it. Hold threat on the extra enemies.",
       },
       {
         name: "General Angerforge",
         abilities: ["Sunder Armor", "Summons extra enemies at low health"],
-        tank: "Pull him from range, up the ramp. Use Challenging Roar during the phase with extra enemies. Keep Sunder Armor (a spell that lowers the target's armor) stacked with Faerie Fire.",
+        tank: "Pull him from range, up the ramp.",
       },
       {
         name: "Golem Lord Argelmach",
@@ -1324,17 +1215,17 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "The Seven",
         abilities: ["Doom'rel summons demon enemies"],
-        tank: "Pull each dwarf to the middle. Use interrupts and stuns. Hold threat on the demons with Growl and Swipe.",
+        tank: "Pull each dwarf to the middle. Use interrupts and stuns. Hold threat on the demons with taunts and area attacks.",
       },
       {
         name: "Magmus",
         abilities: ["War Stomp", "Fire sweeps"],
-        tank: "Pull him to the right, and tuck into a corner to avoid the flames. War Stomp hits everyone in melee range, so keep Demoralizing Roar up for the room.",
+        tank: "Pull him to the right, and tuck into a corner to avoid the flames.",
       },
       {
         name: "Emperor Dagran Thaurissan",
         abilities: ["Avatar of Flame (a buff, from a search result)", "Stun on the tank (from a search result)"],
-        tank: "Pull the Emperor away from the group. He stuns the tank and hits hard, so use Frenzied Regeneration and Barkskin in turns. If you are saving Princess Moira, the second tank handles her casts with interrupts.",
+        tank: "Pull the Emperor away from the group. If you are saving Princess Moira, the second tank handles her casts with interrupts.",
       },
     ],
     dangers: [
@@ -1354,10 +1245,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "blackmaw",
     name: "Blackmaw Hold",
-    levels: {
-      min: 55,
-      max: 60,
-    },
+    levels: { min: 55, max: 60 },
     where:
       "In Azshara: a furbolg (bear-like enemy) tunnel entered at 38.7, 33.4, behind a long-sealed gate in northern Azshara. The portal is deep in the tunnel (Winterspring map, 66.6, 84.4). It is not stated whether Horde or Alliance players can enter.",
     route: ["Unknown. The layout has not been seen. The Blizzard preview mentions multiple routes."],
@@ -1383,10 +1271,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "lbrs",
     name: "Lower Blackrock Spire",
-    levels: {
-      min: 55,
-      max: 60,
-    },
+    levels: { min: 55, max: 60 },
     where: "In Searing Gorge, inside Blackrock Spire.",
     route: [
       "Enter through the door beside the Blackrock Spire meeting stone, which has an elite pack. Or climb the large chain and jump down from Bodley's balcony, which avoids enemies.",
@@ -1402,7 +1287,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Highlord Omokk",
         abilities: ["Knock Away", "Enrage"],
-        tank: "Tank him against a wall, away from the group, to avoid Knock Away. Stun or sleep one or both of the extra enemies. Use Frenzied Regeneration while he is enraged, since the group will need heavy healing.",
+        tank: "Tank him against a wall, away from the group, to avoid Knock Away. Stun or sleep one or both of the extra enemies.",
       },
       {
         name: "Shadow Hunter Vosh'gajin",
@@ -1412,12 +1297,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "War Master Voone",
         abilities: ["Cleave"],
-        tank: "Tank him with your back to a wall, so melee damage dealers avoid Cleave. He hits hard, so your defensive rotation is Barkskin and Frenzied Regeneration.",
+        tank: "Tank him with your back to a wall, so melee damage dealers avoid Cleave.",
       },
       {
         name: "Mor Grayhoof",
         abilities: ["Hurricane", "Healing Touch (interrupt it)", "Rejuvenation (can be removed with Purge)"],
-        tank: "Tank him in the middle of the room. Avoid Hurricane, and interrupt Healing Touch with Bash or Feral Charge. Keep his attention through his form change.",
+        tank: "Tank him in the middle of the room. Avoid Hurricane, and interrupt Healing Touch. Keep his attention through his form change.",
       },
       {
         name: "Mother Smolderweb",
@@ -1470,10 +1355,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "dme",
     name: "Dire Maul East",
-    levels: {
-      min: 56,
-      max: 60,
-    },
+    levels: { min: 56, max: 60 },
     where: "In Feralas.",
     route: [
       "Enter from the east wall of the courtyard, or from Eldreth Row. Jump down to the bottom level to skip the top-level regular enemies.",
@@ -1493,7 +1375,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Lethtendris",
         abilities: ["Void Bolt", "Shadow Bolt Volley", "Immolate"],
-        tank: "Build threat on Lethtendris, and taunt Plimgib (the imp) away from the healers and damage dealers. Interrupt Void Bolt with Bash.",
+        tank: "Build threat on Lethtendris, and taunt Plimgib (the imp) away from the healers and damage dealers. Interrupt Void Bolt.",
       },
       {
         name: "Hydrospawn",
@@ -1508,7 +1390,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Alzzin the Wildshaper",
         abilities: ["Shapeshift forms (Satyr, Dire Wolf, Treant)", "Sunder Armor", "Expose Armor"],
-        tank: "Alzzin loses threat on every form change, so use Growl and Maul to take back the top spot. The bear takes the most damage in Dire Wolf form, so use Frenzied Regeneration.",
+        tank: "Alzzin loses threat on every form change, so use taunts to take back the top spot.",
       },
       {
         name: "Isalien (quest)",
@@ -1531,10 +1413,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "dmw",
     name: "Dire Maul West",
-    levels: {
-      min: 57,
-      max: 60,
-    },
+    levels: { min: 57, max: 60 },
     where: "In Feralas.",
     route: [
       "Enter from the west wall of the central courtyard. You need the Crescent Key, which drops from Pusillin in Dire Maul East.",
@@ -1552,12 +1431,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Magister Kalendris",
         abilities: ["Mind Blast", "Mind Flay", "Dominate Mind"],
-        tank: "Pull him away from the group, and interrupt Mind Blast and Mind Flay with Bash. If Dominate Mind takes control of you, taunt him again as soon as you regain control.",
+        tank: "Pull him away from the group, and interrupt Mind Blast and Mind Flay. If Dominate Mind takes control of you, taunt him again as soon as you regain control.",
       },
       {
         name: "Illyanna Ravenoak",
         abilities: ["Immolation Trap", "Volley", "Hibernate (used on her pet Ferra)"],
-        tank: "Pull Ferra onto Illyanna, and hold them stacked together. Keep threat on Illyanna, then switch to Ferra when Illyanna dies. Hibernate is a druid spell you can use on Ferra if needed.",
+        tank: "Pull Ferra onto Illyanna, and hold them stacked together. Keep threat on Illyanna, then switch to Ferra when Illyanna dies.",
       },
       {
         name: "Immol'thar",
@@ -1567,7 +1446,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Prince Tortheldrin",
         abilities: ["Arcane Blast", "Whirlwind", "Counterspell"],
-        tank: "Position him in a corner to limit knockback. After Arcane Blast resets threat, get his attention back before the damage dealers resume. Use Bash on his heavy casts.",
+        tank: "Position him in a corner to limit knockback. After Arcane Blast resets threat, get his attention back before the damage dealers resume. Interrupt his heavy casts.",
       },
       {
         name: "Lord Hel'nurath (quest)",
@@ -1594,10 +1473,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "ubrs",
     name: "Upper Blackrock Spire",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     where: "In Searing Gorge, inside Blackrock Spire.",
     route: [
       "Enter through the Blackrock Spire meeting stone door, which has an elite pack. Or use the chain and balcony jump, which has no enemies.",
@@ -1612,12 +1488,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Pyroguard Emberseer",
         abilities: ["Fire Nova", "Incarcerator waves"],
-        tank: "Keep threat away from the ranged group. Fire Nova hits melee players, so keep the bear's health high with Frenzied Regeneration.",
+        tank: "Keep threat away from the ranged group.",
       },
       {
         name: "Warchief Rend Blackhand and Gyth",
         abilities: ["Whirlwind", "Thunderclap", "Corrosive Acid Breath", "Flame Breath"],
-        tank: "The main tank holds Gyth, and the second tank holds Rend. Kill Gyth first. Use Swipe on the extra enemies. Equipping and using the Seal of Ascension summons Vaelstrasz to heal the group.",
+        tank: "The main tank holds Gyth, and the second tank holds Rend. Kill Gyth first. Use an area attack on the extra enemies. Equipping and using the Seal of Ascension summons Vaelstrasz to heal the group.",
       },
       {
         name: "The Beast",
@@ -1627,7 +1503,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "General Drakkisath",
         abilities: ["Conflagration", "Flame Breath", "Cleave", "Thunderclap"],
-        tank: "The second tank taunts Drakkisath when he casts Conflagration. Face him toward a wall. Use Bash on casts. Use Barkskin through Conflagration.",
+        tank: "The second tank taunts Drakkisath when he casts Conflagration. Face him toward a wall. Interrupt casts.",
       },
       {
         name: "Lord Valthalak (quest boss)",
@@ -1655,10 +1531,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "dmn",
     name: "Dire Maul North",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     where: "In Feralas.",
     route: [
       "Enter with the Crescent Key on the north wall of the courtyard (guards Mol'dar and Stomper Kreeg). Or go through Dire Maul West's Athenaeum, which usually has no fight.",
@@ -1682,12 +1555,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Captain Kromcrush",
         abilities: ["Mortal Cleave", "Intimidating Shout", "Gordok Reaver extra enemies (around 50%)"],
-        tank: "Gain threat on the Reaver extra enemies before the damage dealers or healers take heavy damage. Mortal Cleave reduces healing on the target, so use Frenzied Regeneration. Damage dealers should stay behind the boss.",
+        tank: "Gain threat on the Reaver extra enemies before the damage dealers or healers take heavy damage. Damage dealers should stay behind the boss.",
       },
       {
         name: "King Gordok (with Cho'Rush the Observer)",
         abilities: ["Healing Wave (Cho'Rush)", "Mind Blast (Cho'Rush)", "Psychic Scream", "War Stomp"],
-        tank: "Build and hold threat on King Gordok. Interrupt Cho'Rush's Healing Wave first, then Mind Blast, with Bash or Feral Charge. Psychic Scream causes fear, which the group handles with Fear Ward or Tremor Totem.",
+        tank: "Build and hold threat on King Gordok. Interrupt Cho'Rush's Healing Wave first, then Mind Blast. Psychic Scream causes fear, which the group handles with Fear Ward or Tremor Totem.",
       },
     ],
     dangers: [
@@ -1708,10 +1581,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "shapers",
     name: "Shaper's Terrace",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     where:
       "In the northern hills of Un'Goro Crater, on a hill overlooking Marshal's Refuge (at 48.1, 6.1, according to one source; other sources say this is not confirmed). It is not stated which faction can enter.",
     route: [
@@ -1720,16 +1590,8 @@ export const dungeons: readonly Dungeon[] = [
       "The north path leads to a titan building, then to a waterfall area with a portal to a raid behind a closed gate.",
     ],
     bosses: [
-      {
-        name: "Bolt",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. The kill order is unknown.",
-      },
-      {
-        name: "Cinder",
-        abilities: ["unknown"],
-        tank: "Unknown. There is no ability data. The kill order is unknown.",
-      },
+      { name: "Bolt", abilities: ["unknown"], tank: "Unknown. There is no ability data. The kill order is unknown." },
+      { name: "Cinder", abilities: ["unknown"], tank: "Unknown. There is no ability data. The kill order is unknown." },
       {
         name: "Snowtalon",
         abilities: ["unknown"],
@@ -1754,10 +1616,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "strat_live",
     name: "Stratholme Living",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     where: "In the Eastern Plaguelands.",
     route: [
       "Enter through the main dungeon entrance in the northwest corner of the Eastern Plaguelands. You can also use Eastwall Gate with the Key to the City.",
@@ -1773,17 +1632,17 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Hearthsinger Forresten",
         abilities: ["Enchanting Lullaby (sleep, about 8 seconds)", "Multi-Shot"],
-        tank: "Tank him where he stands, away from other enemies. Enchanting Lullaby puts the bear to sleep, so take his attention back when you wake up.",
+        tank: "Tank him where he stands, away from other enemies. Enchanting Lullaby puts the tank to sleep, so take his attention back when you wake up.",
       },
       {
         name: "Postmaster Malown",
         abilities: ["Wailing Dead (from three Undead Postmen)", "Fear"],
-        tank: "Pull him away from the extra enemies you have stunned or put to sleep. Fear must be removed quickly by a priest or shaman, especially on the tank. A bear cannot remove fear.",
+        tank: "Pull him away from the extra enemies you have stunned or put to sleep. Fear must be removed quickly by a priest or shaman, especially on the tank.",
       },
       {
         name: "Timmy the Cruel",
         abilities: ["Enrage"],
-        tank: "This is a simple fight: tank him while everyone damages him. Keep the tank healthy through his Enrage with Frenzied Regeneration and Barkskin.",
+        tank: "This is a simple fight: tank him while everyone damages him.",
       },
       {
         name: "Cannon Master Willey",
@@ -1798,7 +1657,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Balnazzar",
         abilities: ["Psychic Scream", "Deep Sleep"],
-        tank: "Tank him in the middle of the room, so the group can spread out. Healers can remove Deep Sleep, but a bear cannot. Psychic Scream can be avoided by staying at maximum range.",
+        tank: "Tank him in the middle of the room, so the group can spread out. Healers can remove Deep Sleep. Psychic Scream can be avoided by staying at maximum range.",
       },
     ],
     dangers: [
@@ -1818,10 +1677,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "strat_undead",
     name: "Stratholme Undead",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     where: "In the Eastern Plaguelands.",
     route: [
       "Enter through Eastwall Gate, which needs the Key to the City. Or use the main entrance and go through the Living wing to get the key. If you open the Service Gate Entrance early, Magistrate Barthilas runs to the back, so do not open it early.",
@@ -1847,7 +1703,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Maleki the Pallid",
         abilities: ["Drain Life", "Frostbolt", "Ice Tomb"],
-        tank: "Interrupt his casts with Bash when possible. Ice Tomb moves the boss to another target for about 6 seconds. Keep that player alive, and taunt him again when the player is freed.",
+        tank: "Interrupt his casts when possible. Ice Tomb moves the boss to another target for about 6 seconds. Keep that player alive, and taunt him again when the player is freed.",
       },
       {
         name: "Magistrate Barthilas",
@@ -1857,12 +1713,12 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Ramstein the Gorger",
         abilities: ["Knockout (switches his target to the player with the second-highest threat)"],
-        tank: "Keep a taunt ready. Growl him back after Knockout switches his target, and heal the damage dealer he switched to.",
+        tank: "Keep a taunt ready. Taunt him back after Knockout switches his target, and heal the damage dealer he switched to.",
       },
       {
         name: "Baron Rivendare",
         abilities: ["Mortal Strike (reduces tank healing)", "Cleave", "Unholy Aura", "Skeleton summons"],
-        tank: "Tank him at the back right of the room, with melee players behind him. Use Frenzied Regeneration through Mortal Strike. Melee players should attack the skeletons first when they spawn. Swipe handles the skeletons.",
+        tank: "Tank him at the back right of the room, with melee players behind him. Melee players should attack the skeletons first when they spawn. Area attacks handle the skeletons.",
       },
     ],
     dangers: [
@@ -1883,10 +1739,7 @@ export const dungeons: readonly Dungeon[] = [
   {
     key: "scholo",
     name: "Scholomance",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     where: "In the Western Plaguelands, on Caer Darrow island.",
     route: [
       "Enter via Caer Darrow island, in the southeast of the Western Plaguelands. Opening the door needs the Skeleton Key, which comes from a long quest chain in the Western Plaguelands.",
@@ -1921,7 +1774,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Ras Frostwhisper",
         abilities: ["Fear", "Chill Nova"],
-        tank: "Clear the extra enemies first. Tank him near the back, but stay in view of the healer. Coordinate interrupts with Bash.",
+        tank: "Clear the extra enemies first. Tank him near the back, but stay in view of the healer. Coordinate interrupts.",
       },
       {
         name: "Lady Illucia Barov",
@@ -1936,7 +1789,7 @@ export const dungeons: readonly Dungeon[] = [
       {
         name: "Doctor Theolen Krastinov",
         abilities: ["Enrage at 50% (faster attacks)"],
-        tank: "Use defensive cooldowns after he enrages at 50% health, and use Frenzied Regeneration. Keep ranged damage dealers and healers far away.",
+        tank: "Keep ranged damage dealers and healers far away.",
       },
       {
         name: "Darkmaster Gandling (final boss)",
@@ -1965,10 +1818,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "alcaz",
     name: "Alcaz Island Prison",
-    levels: {
-      min: 48,
-      max: 53,
-    },
+    levels: { min: 48, max: 53 },
     guideId: 35355,
     newInForever: true,
     quests: [
@@ -2025,10 +1875,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "zf",
     name: "Zul'Farrak",
-    levels: {
-      min: 44,
-      max: 54,
-    },
+    levels: { min: 44, max: 54 },
     guideId: 35196,
     quests: [
       {
@@ -2112,10 +1959,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "mara",
     name: "Maraudon",
-    levels: {
-      min: 46,
-      max: 55,
-    },
+    levels: { min: 46, max: 55 },
     guideId: 35197,
     quests: [
       {
@@ -2216,10 +2060,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "st",
     name: "Sunken Temple",
-    levels: {
-      min: 50,
-      max: 56,
-    },
+    levels: { min: 50, max: 56 },
     guideId: 35200,
     quests: [
       {
@@ -2304,10 +2145,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "brd",
     name: "Blackrock Depths",
-    levels: {
-      min: 52,
-      max: 60,
-    },
+    levels: { min: 52, max: 60 },
     guideId: 35206,
     quests: [
       {
@@ -2450,10 +2288,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "blackmaw",
     name: "Blackmaw Hold",
-    levels: {
-      min: 55,
-      max: 60,
-    },
+    levels: { min: 55, max: 60 },
     guideId: 35373,
     newInForever: true,
     quests: [
@@ -2527,10 +2362,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "lbrs",
     name: "Lower Blackrock Spire",
-    levels: {
-      min: 55,
-      max: 60,
-    },
+    levels: { min: 55, max: 60 },
     guideId: 35271,
     quests: [
       {
@@ -2622,10 +2454,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "dme",
     name: "Dire Maul East",
-    levels: {
-      min: 56,
-      max: 60,
-    },
+    levels: { min: 56, max: 60 },
     guideId: 35224,
     quests: [
       {
@@ -2661,10 +2490,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "dmw",
     name: "Dire Maul West",
-    levels: {
-      min: 57,
-      max: 60,
-    },
+    levels: { min: 57, max: 60 },
     guideId: 35227,
     quests: [
       {
@@ -2681,10 +2507,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "dmn",
     name: "Dire Maul North",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     guideId: 35230,
     quests: [
       {
@@ -2738,10 +2561,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "strat_live",
     name: "Stratholme Living",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     guideId: 35323,
     quests: [
       {
@@ -2787,10 +2607,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "strat_undead",
     name: "Stratholme Undead",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     guideId: 35324,
     quests: [
       {
@@ -2866,10 +2683,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "scholo",
     name: "Scholomance",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     guideId: 35270,
     quests: [
       {
@@ -2946,10 +2760,7 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
   {
     key: "ubrs",
     name: "Upper Blackrock Spire",
-    levels: {
-      min: 58,
-      max: 60,
-    },
+    levels: { min: 58, max: 60 },
     guideId: 35281,
     quests: [
       {
@@ -3035,341 +2846,101 @@ export const dungeonQuests: readonly DungeonQuestList[] = [
 
 export const questChains: Readonly<Record<string, readonly QuestRef[]>> = {
   "1445": [
-    {
-      id: 1424,
-      name: "Pool of Tears",
-    },
-    {
-      id: 1429,
-      name: "The Atal'ai Exile",
-    },
-    {
-      id: 1444,
-      name: "Return to Fel'Zerul",
-    },
+    { id: 1424, name: "Pool of Tears" },
+    { id: 1429, name: "The Atal'ai Exile" },
+    { id: 1444, name: "Return to Fel'Zerul" },
   ],
-  "2846": [
-    {
-      id: 2861,
-      name: "Tabetha's Task",
-    },
-  ],
-  "2865": [
-    {
-      id: 2864,
-      name: "Tran'rek",
-    },
-  ],
+  "2846": [{ id: 2861, name: "Tabetha's Task" }],
+  "2865": [{ id: 2864, name: "Tran'rek" }],
   "2936": [
-    {
-      id: 2933,
-      name: "Venom Bottles",
-    },
-    {
-      id: 2934,
-      name: "Undamaged Venom Sac",
-    },
-    {
-      id: 2935,
-      name: "Consult Master Gadrin",
-    },
+    { id: 2933, name: "Venom Bottles" },
+    { id: 2934, name: "Undamaged Venom Sac" },
+    { id: 2935, name: "Consult Master Gadrin" },
   ],
-  "3527": [
-    {
-      id: 3520,
-      name: "Screecher Spirits",
-    },
-  ],
+  "3527": [{ id: 3520, name: "Screecher Spirits" }],
   "3528": [
-    {
-      id: 3520,
-      name: "Screecher Spirits",
-    },
-    {
-      id: 3527,
-      name: "The Prophecy of Mosh'aru",
-    },
-    {
-      id: 4787,
-      name: "The Ancient Egg",
-    },
+    { id: 3520, name: "Screecher Spirits" },
+    { id: 3527, name: "The Prophecy of Mosh'aru" },
+    { id: 4787, name: "The Ancient Egg" },
   ],
-  "3802": [
-    {
-      id: 3801,
-      name: "Dark Iron Legacy",
-    },
-  ],
-  "4024": [
-    {
-      id: 4022,
-      name: "A Taste of Flame",
-    },
-  ],
+  "3802": [{ id: 3801, name: "Dark Iron Legacy" }],
+  "4024": [{ id: 4022, name: "A Taste of Flame" }],
   "4063": [
-    {
-      id: 4061,
-      name: "The Rise of the Machines",
-    },
-    {
-      id: 4062,
-      name: "The Rise of the Machines",
-    },
+    { id: 4061, name: "The Rise of the Machines" },
+    { id: 4062, name: "The Rise of the Machines" },
   ],
-  "4134": [
-    {
-      id: 4133,
-      name: "Vivian Lagrave",
-    },
-  ],
-  "4136": [
-    {
-      id: 4324,
-      name: "Yuka Screwspigot",
-    },
-  ],
+  "4134": [{ id: 4133, name: "Vivian Lagrave" }],
+  "4136": [{ id: 4324, name: "Yuka Screwspigot" }],
   "4146": [
-    {
-      id: 4145,
-      name: "Larion and Muigin",
-    },
-    {
-      id: 4147,
-      name: "Marvon's Workshop",
-    },
+    { id: 4145, name: "Larion and Muigin" },
+    { id: 4147, name: "Marvon's Workshop" },
   ],
   "4735": [
-    {
-      id: 4734,
-      name: "Egg Freezing",
-    },
-    {
-      id: 4726,
-      name: "Broodling Essence",
-    },
+    { id: 4734, name: "Egg Freezing" },
+    { id: 4726, name: "Broodling Essence" },
   ],
-  "4768": [
-    {
-      id: 4769,
-      name: "Vivian Lagrave and the Darkstone Tablet",
-    },
-  ],
+  "4768": [{ id: 4769, name: "Vivian Lagrave and the Darkstone Tablet" }],
   "4771": [
-    {
-      id: 5522,
-      name: "Leonid Barthalomew",
-    },
-    {
-      id: 5531,
-      name: "Betina Bigglezink",
-    },
-    {
-      id: 4726,
-      name: "Broodling Essence",
-    },
+    { id: 5522, name: "Leonid Barthalomew" },
+    { id: 5531, name: "Betina Bigglezink" },
+    { id: 4726, name: "Broodling Essence" },
   ],
-  "4788": [
-    {
-      id: 5065,
-      name: "The Lost Tablets of Mosh'aru",
-    },
-  ],
-  "4974": [
-    {
-      id: 4941,
-      name: "Eitrigg's Wisdom",
-    },
-  ],
+  "4788": [{ id: 5065, name: "The Lost Tablets of Mosh'aru" }],
+  "4974": [{ id: 4941, name: "Eitrigg's Wisdom" }],
   "5160": [
-    {
-      id: 5161,
-      name: "Wrath of the Blue Flight",
-    },
-    {
-      id: 5162,
-      name: "Wrath of the Blue Flight",
-    },
-    {
-      id: 5164,
-      name: "Catalogue of the Wayward",
-    },
+    { id: 5161, name: "Wrath of the Blue Flight" },
+    { id: 5162, name: "Wrath of the Blue Flight" },
+    { id: 5164, name: "Catalogue of the Wayward" },
   ],
-  "5263": [
-    {
-      id: 5262,
-      name: "The Truth Comes Crashing Down",
-    },
-  ],
-  "5282": [
-    {
-      id: 5281,
-      name: "The Restless Souls",
-    },
-  ],
-  "5341": [
-    {
-      id: 5342,
-      name: "The Last Barov",
-    },
-  ],
-  "5382": [
-    {
-      id: 5383,
-      name: "Krastinov's Bag of Horrors",
-    },
-  ],
+  "5263": [{ id: 5262, name: "The Truth Comes Crashing Down" }],
+  "5282": [{ id: 5281, name: "The Restless Souls" }],
+  "5341": [{ id: 5342, name: "The Last Barov" }],
+  "5382": [{ id: 5383, name: "Krastinov's Bag of Horrors" }],
   "5463": [
-    {
-      id: 5461,
-      name: "The Human, Ras Frostwhisper",
-    },
-    {
-      id: 5462,
-      name: "The Dying, Ras Frostwhisper",
-    },
-    {
-      id: 5464,
-      name: "Menethil's Gift",
-    },
-    {
-      id: 5465,
-      name: "Soulbound Keepsake",
-    },
+    { id: 5461, name: "The Human, Ras Frostwhisper" },
+    { id: 5462, name: "The Dying, Ras Frostwhisper" },
+    { id: 5464, name: "Menethil's Gift" },
+    { id: 5465, name: "Soulbound Keepsake" },
   ],
-  "5526": [
-    {
-      id: 5527,
-      name: "A Reliquary of Purity",
-    },
-  ],
+  "5526": [{ id: 5527, name: "A Reliquary of Purity" }],
   "5848": [
-    {
-      id: 5542,
-      name: "Demon Dogs",
-    },
-    {
-      id: 5543,
-      name: "Blood Tinged Skies",
-    },
-    {
-      id: 5544,
-      name: "Carrion Grubbage",
-    },
-    {
-      id: 5742,
-      name: "Redemption",
-    },
-    {
-      id: 5781,
-      name: "Of Forgotten Memories",
-    },
-    {
-      id: 5845,
-      name: "Of Lost Honor",
-    },
-    {
-      id: 5861,
-      name: "Find Myranda",
-    },
-    {
-      id: 5862,
-      name: "Scarlet Subterfuge",
-    },
+    { id: 5542, name: "Demon Dogs" },
+    { id: 5543, name: "Blood Tinged Skies" },
+    { id: 5544, name: "Carrion Grubbage" },
+    { id: 5742, name: "Redemption" },
+    { id: 5781, name: "Of Forgotten Memories" },
+    { id: 5845, name: "Of Lost Honor" },
+    { id: 5861, name: "Find Myranda" },
+    { id: 5862, name: "Scarlet Subterfuge" },
   ],
   "6163": [
-    {
-      id: 6133,
-      name: "The Ranger Lord's Behest",
-    },
-    {
-      id: 6022,
-      name: "To Kill With Purpose",
-    },
+    { id: 6133, name: "The Ranger Lord's Behest" },
+    { id: 6022, name: "To Kill With Purpose" },
   ],
   "6602": [
-    {
-      id: 6585,
-      name: "The Test of Skulls, Axtroz",
-    },
-    {
-      id: 6601,
-      name: "Ascension...",
-    },
+    { id: 6585, name: "The Test of Skulls, Axtroz" },
+    { id: 6601, name: "Ascension..." },
   ],
   "6821": [
-    {
-      id: 6804,
-      name: "Poisoned Water",
-    },
-    {
-      id: 6805,
-      name: "Stormers and Rumblers",
-    },
-    {
-      id: 6822,
-      name: "The Molten Core",
-    },
-    {
-      id: 6823,
-      name: "Agent of Hydraxis",
-    },
-    {
-      id: 6824,
-      name: "Hands of the Enemy",
-    },
+    { id: 6804, name: "Poisoned Water" },
+    { id: 6805, name: "Stormers and Rumblers" },
+    { id: 6822, name: "The Molten Core" },
+    { id: 6823, name: "Agent of Hydraxis" },
+    { id: 6824, name: "Hands of the Enemy" },
   ],
-  "7489": [
-    {
-      id: 7492,
-      name: "Camp Mojache",
-    },
-  ],
+  "7489": [{ id: 7492, name: "Camp Mojache" }],
   "92065": [
-    {
-      id: 86777,
-      name: "Master Feardred",
-    },
-    {
-      id: 86797,
-      name: "Return to Rageroar",
-    },
-    {
-      id: 86798,
-      name: "Timbermaw Reinforcements",
-    },
-    {
-      id: 87346,
-      name: "Chieftain Bloodmaw",
-    },
-    {
-      id: 86814,
-      name: "Blackmaw Counter-Offensive",
-    },
+    { id: 86777, name: "Master Feardred" },
+    { id: 86797, name: "Return to Rageroar" },
+    { id: 86798, name: "Timbermaw Reinforcements" },
+    { id: 87346, name: "Chieftain Bloodmaw" },
+    { id: 86814, name: "Blackmaw Counter-Offensive" },
   ],
-  "92343": [
-    {
-      id: 92346,
-      name: "Beneath Nordrassil",
-    },
-  ],
-  "93404": [
-    {
-      id: 93594,
-      name: "Word of the Woods",
-    },
-  ],
+  "92343": [{ id: 92346, name: "Beneath Nordrassil" }],
+  "93404": [{ id: 93594, name: "Word of the Woods" }],
   "95309": [
-    {
-      id: 95283,
-      name: "The Missing Kor'kron",
-    },
-    {
-      id: 95284,
-      name: "The Elite of the Elite",
-    },
-    {
-      id: 95285,
-      name: "Right Place, Wrong Time",
-    },
+    { id: 95283, name: "The Missing Kor'kron" },
+    { id: 95284, name: "The Elite of the Elite" },
+    { id: 95285, name: "Right Place, Wrong Time" },
   ],
 };

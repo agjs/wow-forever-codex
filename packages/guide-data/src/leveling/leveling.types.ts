@@ -1,13 +1,22 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
 import type { ItemConfidence, LevelRange } from "../common/index.ts";
 
+/** One stop on the leveling route. The shared steps hold only what is true for any Horde character. */
 export interface RouteStep {
   readonly levels: LevelRange;
   readonly zones: string;
   readonly hub: string;
-  readonly how: string;
+  /** How to get to the hub. Missing when the shared step does not say it. */
+  readonly how?: string;
   readonly notes: string;
   readonly changedInForever: boolean;
+  readonly foreverNote?: string;
+}
+
+/** Class-only text for one route step, added after the shared text. Keyed by the step's levels, e.g. "13-16". */
+export interface RouteStepNotes {
+  readonly how?: string;
+  readonly notes?: string;
   readonly foreverNote?: string;
 }
 

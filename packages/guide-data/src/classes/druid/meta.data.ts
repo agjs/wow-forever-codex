@@ -37,6 +37,10 @@ export const sources: readonly Source[] = [
     url: "https://www.wowhead.com/forever/guide/classes/druid/feral/bis-gear-tank",
   },
   {
+    title: "Warcraft Tavern: Feral Druid guide (Forever)",
+    url: "https://www.warcrafttavern.com/forever/guides/feral-druid/",
+  },
+  {
     title: "Wowhead Forever Talent Calculator",
     url: "https://www.wowhead.com/forever/talent-calc/druid",
   },

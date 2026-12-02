@@ -4,6 +4,7 @@ import type {
   ClassKey,
   CraftingProfession,
   Dungeon,
+  DungeonNotes,
   DungeonQuestList,
   ProfessionRank,
   Professions,
@@ -22,6 +23,7 @@ import type {
   AddonDataFile,
   AddonDataTarget,
   AddonDungeon,
+  AddonDungeonNotes,
   AddonDungeonQuests,
   AddonPlace,
   AddonProfession,
@@ -118,7 +120,13 @@ export function toQuestTags(
 const UNKNOWN_ICON = "inv_misc_questionmark";
 
 export const toRoute = (route: readonly RouteStep[]): AddonRouteStep[] =>
-  route.map((r) => ({ lo: r.levels.min, hi: r.levels.max, zones: r.zones, hub: r.hub, how: r.how }));
+  route.map((r) => ({
+    lo: r.levels.min,
+    hi: r.levels.max,
+    zones: r.zones,
+    hub: r.hub,
+    ...(r.how ? { how: r.how } : {}),
+  }));
 
 /** "Replaces Bear Form: much more armor..." in a spell's text means the spell replaces Bear Form. */
 const REPLACES = /^Replaces (.+?):/;
@@ -226,11 +234,12 @@ export function toSharedProfessions(p: Professions): { cooking: AddonProfession;
 
 // ---------- files ----------
 
-/** Everything every character shares: dungeons, the leveling route, Cooking and Fishing. */
+/** Everything every character shares: dungeons, the shared leveling route, Cooking and Fishing. */
 export interface SharedInput {
   readonly dungeons: readonly Dungeon[];
   readonly dungeonQuests: readonly DungeonQuestList[];
   readonly questChains: Readonly<Record<string, readonly QuestRef[]>>;
+  /** The route steps every Horde character can use. A class with its own route overrides it. */
   readonly route: readonly RouteStep[];
   readonly professions: Professions;
 }
@@ -256,7 +265,7 @@ export function sharedDataFiles(input: SharedInput): AddonDataFile[] {
       },
     },
     { path: "Shared/DungeonGuides.lua", target: SHARED, entries: { dungeonGuides: toDungeonGuides(input.dungeons) } },
-    { path: "Shared/Route.lua", target: SHARED, entries: { route: toRoute(input.route) } },
+    { path: "Shared/Route.lua", target: SHARED, entries: { sharedRoute: toRoute(input.route) } },
     { path: "Shared/Professions.lua", target: SHARED, entries: { cooking, fishing } },
   ];
 }
@@ -275,11 +284,17 @@ export function classDataFiles(guide: ClassGuide): AddonDataFile[] {
     className: guide.className,
     classToken: guide.classToken,
     specName: guide.specName,
+    role: guide.role,
     icon: guide.icon,
     color: guide.color,
   };
   const files: AddonDataFile[] = [
     { path: `${dir}/Info.lua`, target, entries: { info } },
+    {
+      path: `${dir}/Dungeons.lua`,
+      target,
+      entries: { dungeonNotes: toDungeonNotes(guide.dungeonNotes) },
+    },
     {
       path: `${dir}/Talents.lua`,
       target,
@@ -316,7 +331,11 @@ export function classDataFiles(guide: ClassGuide): AddonDataFile[] {
     {
       path: `${dir}/Leveling.lua`,
       target,
-      entries: { milestones: toMilestones(guide.milestones), checkpoints: toCheckpoints(guide.checkpoints) },
+      entries: {
+        route: guide.route ? toRoute(guide.route) : undefined,
+        milestones: toMilestones(guide.milestones),
+        checkpoints: toCheckpoints(guide.checkpoints),
+      },
     },
     { path: `${dir}/Professions.lua`, target, entries: { crafting: guide.crafting.map(toCraftingProfession) } },
     {
@@ -333,6 +352,11 @@ export function classDataFiles(guide: ClassGuide): AddonDataFile[] {
   // a file whose entries are all missing (a class without a level 60 plan) is not generated at all
   return files.filter((f) => Object.values(f.entries).some((v) => v !== undefined));
 }
+
+/** The class's dungeon notes in the addon's shape (route notes keyed by step number). */
+export const toDungeonNotes = (
+  notes: Readonly<Record<string, DungeonNotes>> | undefined,
+): Record<string, AddonDungeonNotes> | undefined => (notes && Object.keys(notes).length > 0 ? { ...notes } : undefined);
 
 export interface AddonInput extends SharedInput {
   readonly classKeys: readonly ClassKey[];

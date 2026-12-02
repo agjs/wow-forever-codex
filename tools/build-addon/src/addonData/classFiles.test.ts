@@ -10,6 +10,7 @@ describe("classDataFiles", () => {
   it("writes one folder per class with the parts the addon reads", () => {
     expect(paths(classDataFiles(druid))).toEqual([
       "Classes/DRUID/Info.lua",
+      "Classes/DRUID/Dungeons.lua",
       "Classes/DRUID/Talents.lua",
       "Classes/DRUID/Trainer.lua",
       "Classes/DRUID/Gear.lua",
@@ -20,9 +21,34 @@ describe("classDataFiles", () => {
     ]);
   });
 
+  it("writes the leveling route per class: the druid's with its notes, the warlock's shared steps", () => {
+    const leveling = (guide_: ClassGuide) =>
+      classDataFiles(guide_).find((f) => f.path.endsWith("Leveling.lua"))?.entries.route as
+        | { lo: number; hi: number; how?: string }[]
+        | undefined;
+    const druidRoute = leveling(druid);
+    expect(druidRoute?.[0]?.how).toContain("Zephras Isle");
+    expect(druidRoute?.some((step) => step.lo === 21 && step.hi === 22)).toBe(true);
+    const warlockRoute = leveling(guide.classGuides.warlock);
+    expect(warlockRoute?.[0]?.lo).toBe(13);
+    expect(warlockRoute?.[0]?.how).toBeUndefined();
+  });
+
+  it("writes the dungeon notes only for a class that has them", () => {
+    const dungeonNotes = (guide_: ClassGuide) =>
+      classDataFiles(guide_).find((f) => f.path.endsWith("Dungeons.lua"))?.entries.dungeonNotes;
+    expect(dungeonNotes(druid)).toHaveProperty("smgy");
+    expect(dungeonNotes(guide.classGuides.warlock)).toBeUndefined();
+  });
+
   it("writes the class's name and icon in Info.lua", () => {
     const [info] = classDataFiles(druid);
-    expect(info?.entries.info).toMatchObject({ className: "Druid", classToken: "DRUID", specName: "Bear tank" });
+    expect(info?.entries.info).toMatchObject({
+      className: "Druid",
+      classToken: "DRUID",
+      specName: "Bear tank",
+      role: "tank",
+    });
   });
 
   it("keeps the talent trees in the guide's display order", () => {

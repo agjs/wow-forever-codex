@@ -73,7 +73,7 @@ export interface AddonRouteStep {
   readonly hi: number;
   readonly zones: string;
   readonly hub: string;
-  readonly how: string;
+  readonly how?: string;
 }
 
 export interface AddonTrainerSpell {
@@ -104,6 +104,7 @@ export interface AddonClassInfo {
   readonly className: string;
   readonly classToken: string;
   readonly specName: string;
+  readonly role: string;
   readonly icon: string;
   readonly color: string;
 }
@@ -252,6 +253,13 @@ export interface AddonCheckpoint {
   readonly doneWhen: string;
   readonly tips: readonly string[];
   readonly items: readonly { readonly name: string; readonly itemId: number; readonly source: string }[];
+}
+
+/** A class's extra dungeon text, keyed by dungeon key. Route notes are keyed by the step number as a string. */
+export interface AddonDungeonNotes {
+  readonly route?: Readonly<Record<string, string>>;
+  readonly dangers?: readonly string[];
+  readonly tank?: Readonly<Record<string, string>>;
 }
 
 export interface AddonDungeonGuide {

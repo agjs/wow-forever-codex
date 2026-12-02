@@ -19,7 +19,18 @@ export interface Dungeon {
 export interface Boss {
   readonly name: string;
   readonly abilities: readonly string[];
+  /** Advice for the tank. Shown only when the class's role is "tank". Empty when the shared guide has none. */
   readonly tank: string;
+}
+
+/** Text for one dungeon that only some classes get. Added to the shared guide by `classDungeonGuide`. */
+export interface DungeonNotes {
+  /** Extra text for a route step, keyed by the step's number ("1" for the first step), added after the shared text. */
+  readonly route?: Readonly<Record<string, string>>;
+  /** Extra dangers, listed after the shared ones. */
+  readonly dangers?: readonly string[];
+  /** Extra tank advice per boss name, added after the shared tank advice. Shown only to tanks. */
+  readonly tank?: Readonly<Record<string, string>>;
 }
 
 export interface DungeonQuestList {

@@ -13,22 +13,22 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Oggleflint",
-        tank = "The ability list has not been checked. Pull him from the Trogg side and keep the group close together. Use Swipe (an attack that hits every enemy around you) if several Troggs are on you. Use Growl (a taunt that makes an enemy attack you) on the casters first.",
+        tank = "The ability list has not been checked. Pull him from the Trogg side and keep the group close together. Use an area attack (an attack that hits every enemy around you) if several Troggs are on you. Use a taunt (an ability that makes an enemy attack you) on the casters first.",
         abilities = { "Cleave" },
       },
       {
         name = "Taragaman the Hungerer",
-        tank = "Uppercut knocks you back, so tank him in the middle of the platform. That keeps the knockback away from the lava edge and other enemies. Kill the Searing Blade Cultists before the pull. He hits hard, so use Enrage (a bear form ability that gives you rage) and Frenzied Regeneration (a bear healing ability) to survive bursts of damage.",
+        tank = "Uppercut knocks you back, so tank him in the middle of the platform. That keeps the knockback away from the lava edge and other enemies. Kill the Searing Blade Cultists before the pull.",
         abilities = { "Uppercut", "Fire Nova" },
       },
       {
         name = "Jergosh the Invoker",
-        tank = "The Classic ability list has not been checked, because the wiki page covers the Legion version. Pull him alone, with no other enemies. The wiki says the fight is straightforward if no extra enemies are pulled. Use Feral Charge (a leap that stuns) on any extra enemy that starts casting a spell.",
+        tank = "The Classic ability list has not been checked, because the wiki page covers the Legion version. Pull him alone, with no other enemies. The wiki says the fight is straightforward if no extra enemies are pulled. Interrupt any extra enemy that starts casting a spell.",
         abilities = { "Curse of Weakness", "Immolate", "Shadow Bolt" },
       },
       {
         name = "Bazzalan",
-        tank = "Poison is a nature damage over time effect. It ticks every 3 seconds for 15 seconds. Cure Poison, cast while you are not in bear form, removes it. He attacks fast, so keep using Growl and Maul in turn, and do not let him reach the second cultist group.",
+        tank = "Poison is a nature damage over time effect. It ticks every 3 seconds for 15 seconds.",
         abilities = { "Poison", "Sinister Strike" },
       },
     },
@@ -45,22 +45,22 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Faldrim Anvilmar",
-        tank = "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank = "Unknown. There is no ability data. Check in the game before pulling as a tank.",
         abilities = { "unknown" },
       },
       {
         name = "Magmatus",
-        tank = "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank = "Unknown. There is no ability data. Check in the game before pulling as a tank.",
         abilities = { "unknown" },
       },
       {
         name = "Plunder",
-        tank = "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank = "Unknown. There is no ability data. Check in the game before pulling as a tank.",
         abilities = { "unknown" },
       },
       {
         name = "Durgen Dirgehammer (end boss)",
-        tank = "Unknown. There is no ability data. Check in the game before pulling as a bear.",
+        tank = "Unknown. There is no ability data. Check in the game before pulling as a tank.",
         abilities = { "unknown" },
       },
     },
@@ -119,12 +119,12 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Lady Anacondra",
-        tank = "The ability list has not been checked. Pull her escorts into a tight group near the entrance, and kill the extra enemies before her. Use Feral Charge (a leap that stuns) on any spell she starts casting.",
+        tank = "The ability list has not been checked. Pull her escorts into a tight group near the entrance, and kill the extra enemies before her. Interrupt any spell she starts casting.",
         abilities = { "Lightning Bolt", "Sleep" },
       },
       {
         name = "Lord Cobrahn",
-        tank = "Druid's Slumber can be interrupted (stopped mid-cast), so use Feral Charge or Bash (a short stun) to stop the spell. Poison is a nature damage over time effect. Cure Poison, cast while you are not in bear form, removes it. At low health he turns into a larger snake, which raises his damage.",
+        tank = "Druid's Slumber can be interrupted (stopped mid-cast), so stop the spell with an interrupt or a stun. Poison is a nature damage over time effect. At low health he turns into a larger snake, which raises his damage.",
         abilities = { "Druid's Slumber", "Lightning Bolt", "Healing Touch", "Poison", "Cobrahn Serpent Form" },
       },
       {
@@ -176,12 +176,12 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Commander Springvale",
-        tank = "The ability list has not been checked. Interrupt his casts when you can, and use Swipe on the extra enemies that join the fight.",
+        tank = "The ability list has not been checked. Interrupt his casts when you can, and use an area attack on the extra enemies that join the fight.",
         abilities = { "Holy Light", "Hammer of Justice" },
       },
       {
         name = "Odo the Blindwatcher",
-        tank = "The ability list has not been checked. Pull him alone, and use Growl (a taunt) to hold him away from the group.",
+        tank = "The ability list has not been checked. Pull him alone, and use a taunt to hold him away from the group.",
         abilities = { "Howling Rage" },
       },
       {
@@ -191,16 +191,16 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Wolf Master Nandos",
-        tank = "The ability list has not been checked. Watch for the worgs he brings, and use Swipe on them.",
+        tank = "The ability list has not been checked. Watch for the worgs he brings, and use an area attack on them.",
         abilities = {},
       },
       {
         name = "Archmage Arugal",
-        tank = "The ability list has not been checked. The wiki gives only his level, 21, and his health, 4,640. Pull him after the caster group is cleared. Then keep Growl on him, and interrupt his casts.",
+        tank = "The ability list has not been checked. The wiki gives only his level, 21, and his health, 4,640. Pull him after the caster group is cleared. Then keep a taunt on him, and interrupt his casts.",
         abilities = { "Arugal's Curse (turns a player into a worgen)", "Shadow Port", "Void Bolt", "Thundershock" },
       },
     },
-    dangers = { "Haunted Servitors put a ghostly curse on you that must be removed right away. Remove Curse can do this, but only while you are not in bear form.", "Wailing Guardsmen cast a short area Silence, which stops spellcasting. Undead Silence can leave a tank unable to heal. Keep healers out of the area, and pull away from the Silence casters.", "Tormented Officers curse your skills, and Fel Steeds stun nearby enemies. Pull the stunners first.", "Shadowfang Worgen pulls: Moonwalkers cast an Anti-Magic Shield that blocks magic damage for 20 seconds. Darksouls cast Shadow Word: Pain. Whitescalps cast Frost Armor and are immune to Ice." },
+    dangers = { "Haunted Servitors put a ghostly curse on you that must be removed right away.", "Wailing Guardsmen cast a short area Silence, which stops spellcasting. Undead Silence can leave a tank unable to heal. Keep healers out of the area, and pull away from the Silence casters.", "Tormented Officers curse your skills, and Fel Steeds stun nearby enemies. Pull the stunners first.", "Shadowfang Worgen pulls: Moonwalkers cast an Anti-Magic Shield that blocks magic damage for 20 seconds. Darksouls cast Shadow Word: Pain. Whitescalps cast Frost Armor and are immune to Ice." },
   },
   {
     key = "bfd",
@@ -243,7 +243,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Twilight Lord Kelris",
-        tank = "Clear the cultists in the summoning chamber from the walled-off entrance, one group at a time. Then light the four candles on the middle altar one at a time, since each candle summons extra enemies. Interrupt the cultists' spells with Feral Charge or Bash.",
+        tank = "Clear the cultists in the summoning chamber from the walled-off entrance, one group at a time. Then light the four candles on the middle altar one at a time, since each candle summons extra enemies. Interrupt the cultists' spells.",
         abilities = { "Mind Blast", "Sleep" },
       },
       {
@@ -252,7 +252,7 @@ ns.data.dungeonGuides = {
         abilities = { "Frenzied Rage", "Poison Cloud" },
       },
     },
-    dangers = { "Naga groups that cast magic (snake-like enemies) can deal heavy damage. Interrupt or stun the casters with Feral Charge or Bash, and pull them from range.", "Twilight Cultists come in groups of two or three, and they grow if wandering enemies join them. Pull the casters first, and break line of sight (move out of their view) so they follow you.", "Invisible satyrs cannot be seen until you are close enough for them to attack.", "Murlocs in Gelihast's group run away at low health and come back. Slow them down." },
+    dangers = { "Naga groups that cast magic (snake-like enemies) can deal heavy damage. Interrupt or stun the casters, and pull them from range.", "Twilight Cultists come in groups of two or three, and they grow if wandering enemies join them. Pull the casters first, and break line of sight (move out of their view) so they follow you.", "Invisible satyrs cannot be seen until you are close enough for them to attack.", "Murlocs in Gelihast's group run away at low health and come back. Slow them down." },
   },
   {
     key = "wetlands",
@@ -354,7 +354,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Death Speaker Jargba",
-        tank = "The ability list has not been checked. Interrupt the Death's Head casters with Feral Charge or Bash.",
+        tank = "The ability list has not been checked. Interrupt the Death's Head casters.",
         abilities = { "Dominate Mind", "Shadow Bolt" },
       },
       {
@@ -383,7 +383,7 @@ ns.data.dungeonGuides = {
         abilities = { "Chain Bolt", "Purity", "Renew" },
       },
     },
-    dangers = { "Death's Head Tribe casters (Priests, Adepts, and Seers): interrupt them with Feral Charge or Bash, and pull them out of the quilboar packs.", "Razorfen Tribe quilboar packs (spiky, pig-like enemies: Servitors, Warriors, Quilguards, Geomancers, Dustweavers, and Beast Trainers): pull one pack at a time, and use Swipe on the group.", "Kraul Bats and Greater Kraul Bats come in groups. Pull them away from the main packs.", "Agam'ar boars: keep them away from the healers. No special notes are available for them yet." },
+    dangers = { "Death's Head Tribe casters (Priests, Adepts, and Seers): interrupt them, and pull them out of the quilboar packs.", "Razorfen Tribe quilboar packs (spiky, pig-like enemies: Servitors, Warriors, Quilguards, Geomancers, Dustweavers, and Beast Trainers): pull one pack at a time, and use an area attack on the group.", "Kraul Bats and Greater Kraul Bats come in groups. Pull them away from the main packs.", "Agam'ar boars: keep them away from the healers. No special notes are available for them yet." },
   },
   {
     key = "gnomer",
@@ -429,16 +429,16 @@ ns.data.dungeonGuides = {
     hi = 37,
     where = "In Tirisfal Glades.",
     note = "",
-    route = { "Enter through the Graveyard wing, the leftmost portal in the Scarlet Monastery entrance hall.", "Pull Interrogator Vishas's Scarlet Crusade enemies first, and keep them attacking you while you are in bear form. Then bring in Vishas.", "Clear the graveyard's regular enemies. The rares Ironspine, Fallen Champion, and Azshir the Sleepless spawn in this wing. Their spawn points and order have not been verified.", "Pull Ironspine and Azshir away from the group, and away from poison clouds and healers, before you start the fight.", "Continue to the crypt stairs and clear the crypt's regular enemies.", "Kill Bloodmage Thalnos at the bottom of the crypt. Scorn only appears during the Scourge Invasion event, which starts after Thalnos dies." },
+    route = { "Enter through the Graveyard wing, the leftmost portal in the Scarlet Monastery entrance hall.", "Pull Interrogator Vishas's Scarlet Crusade enemies first, and keep them attacking you. Then bring in Vishas.", "Clear the graveyard's regular enemies. The rares Ironspine, Fallen Champion, and Azshir the Sleepless spawn in this wing. Their spawn points and order have not been verified.", "Pull Ironspine and Azshir away from the group, and away from poison clouds and healers, before you start the fight.", "Continue to the crypt stairs and clear the crypt's regular enemies.", "Kill Bloodmage Thalnos at the bottom of the crypt. Scorn only appears during the Scourge Invasion event, which starts after Thalnos dies." },
     bosses = {
       {
         name = "Interrogator Vishas",
-        tank = "Pull the Scarlet Crusade extra enemies out, and hold them with Swipe. Immolate and Shadow Word: Pain are damage over time effects. Keep using Lacerate (a bear attack that causes bleeding damage over time) and Swipe to keep Vishas focused on you.",
+        tank = "Immolate and Shadow Word: Pain are damage over time effects.",
         abilities = { "Immolate", "Shadow Word: Pain" },
       },
       {
         name = "Ironspine (rare)",
-        tank = "Pull him away from the group and out of the poison clouds. Ask healers or damage dealers to remove Curse of Weakness. A druid can only remove curses in caster form (not bear form), so switch forms if you need to.",
+        tank = "Pull him away from the group and out of the poison clouds. Ask healers or damage dealers to remove Curse of Weakness.",
         abilities = { "Curse of Weakness (can be removed)", "Poison clouds" },
       },
       {
@@ -448,12 +448,12 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Azshir the Sleepless (rare)",
-        tank = "Clear the extra enemies before you pull him. Keep him away from healers and ranged damage dealers. Use Bash on Soul Siphon when it is available. Watch for Fear, which can make you run away from the group.",
+        tank = "Clear the extra enemies before you pull him. Keep him away from healers and ranged damage dealers. Interrupt Soul Siphon when it is available. Watch for Fear, which can make you run away from the group.",
         abilities = { "Soul Siphon", "Call of the Grave", "Fear" },
       },
       {
         name = "Bloodmage Thalnos",
-        tank = "Tank him in the crypt, and keep his attention on you as much as possible. Shadow Bolt cannot be interrupted, so do not use Bash on it. Melee players at low health should step back when he starts Flame Spike, and ranged damage dealers should stay clear of the fire columns.",
+        tank = "Tank him in the crypt, and keep his attention on you as much as possible. Shadow Bolt cannot be interrupted, so do not try to interrupt it. Melee players at low health should step back when he starts Flame Spike, and ranged damage dealers should stay clear of the fire columns.",
         abilities = { "Flame Spike", "Shadow Bolt", "Flame Shock" },
       },
     },
@@ -470,12 +470,12 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Houndmaster Loksey",
-        tank = "Tank Loksey in the Cloister, so his three hounds come into your Swipe range. The ability details have not been checked, so confirm them in the game.",
+        tank = "Tank Loksey in the Cloister, so his three hounds come into your area attack range. The ability details have not been checked, so confirm them in the game.",
         abilities = { "Scarlet Tracking Hound (three pets)" },
       },
       {
         name = "Arcanist Doan",
-        tank = "Use Feral Charge or Bash to interrupt Detonation. It is a 5-second cast that deals heavy fire damage within 30 yards, and he casts it at half health right after Arcane Bubble. Polymorph and Silence target casters, so keep the group spread out. Doan is immune for the 8 seconds of Arcane Bubble, so hold your position and do not chase him.",
+        tank = "Interrupt Detonation. It is a 5-second cast that deals heavy fire damage within 30 yards, and he casts it at half health right after Arcane Bubble. Polymorph and Silence target casters, so keep the group spread out. Doan is immune for the 8 seconds of Arcane Bubble, so hold your position and do not chase him.",
         abilities = { "Detonation", "Polymorph", "Silence", "Arcane Bubble" },
       },
     },
@@ -492,11 +492,11 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Herod",
-        tank = "Pull him into a corridor, away from the group. Rushing Charge opens with a large first hit after the charge, so get into position first. If he goes for a caster, use Bash or Feral Charge. Whirlwind spins for 10 seconds and makes him immune to magic. Keep the group out of melee range, and do not spend cooldowns on it.",
+        tank = "Pull him into a corridor, away from the group. Rushing Charge opens with a large first hit after the charge, so get into position first. If he goes for a caster, stun him. Whirlwind spins for 10 seconds and makes him immune to magic. Keep the group out of melee range, and do not spend cooldowns on it.",
         abilities = { "Whirlwind", "Cleave", "Frenzy", "Rushing Charge" },
       },
     },
-    dangers = { "Scarlet Myrmidons hit hard and enrage at low health. Tank them away from the group, and use Growl on them.", "Scarlet Conjurors cast Fireball and summon a Fire Elemental pet.", "Scarlet Evokers cast Flamestrike and Fire Shield. Kill them early." },
+    dangers = { "Scarlet Myrmidons hit hard and enrage at low health. Tank them away from the group, and taunt them.", "Scarlet Conjurors cast Fireball and summon a Fire Elemental pet.", "Scarlet Evokers cast Flamestrike and Fire Shield. Kill them early." },
   },
   {
     key = "drowned",
@@ -541,21 +541,21 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "High Inquisitor Fairbanks",
-        tank = "Fear makes the bear run away from the group, so keep Bash ready for his casts. Do not break Sleep on the group with damage. Power Word: Shield absorbs damage, so deal damage quickly in the first few seconds to break through it.",
+        tank = "Fear makes the tank run away from the group, so keep a stun ready for his casts. Do not break Sleep on the group with damage. Power Word: Shield absorbs damage, so deal damage quickly in the first few seconds to break through it.",
         abilities = { "Fear", "Sleep", "Power Word: Shield", "Curse of Blood" },
       },
       {
         name = "Scarlet Commander Mograine",
-        tank = "Tank him in the chapel with Growl and Swipe. Divine Shield makes him immune for 12 seconds, so keep his attention, and do not use cooldowns until it fades. Hammer of Justice is a stun, so keep the group out of melee range.",
+        tank = "Tank him in the chapel with taunts and area attacks. Divine Shield makes him immune for 12 seconds, so keep his attention, and do not use cooldowns until it fades. Hammer of Justice is a stun, so keep the group out of melee range.",
         abilities = { "Crusader Strike", "Divine Shield", "Hammer of Justice" },
       },
       {
         name = "High Inquisitor Whitemane",
-        tank = "Mograine dies first. Then Whitemane comes in and resurrects him. Bash her casts, and kill her quickly so Mograine cannot be healed back to full. Dominate Mind is mind control on a player. A priest or paladin in the group needs to remove it, since druids cannot remove magic effects.",
+        tank = "Mograine dies first. Then Whitemane comes in and resurrects him. Interrupt her casts, and kill her quickly so Mograine cannot be healed back to full. Dominate Mind is mind control on a player.",
         abilities = { "Heal", "Power Word: Shield", "Dominate Mind" },
       },
     },
-    dangers = { "Fairbanks's Fear can make the bear or a healer run into the wrong group of enemies.", "Mograine's Hammer of Justice stuns the tank and anyone nearby.", "Whitemane's Dominate Mind takes a player out of the fight until it is removed or the player dies." },
+    dangers = { "Fairbanks's Fear can make the tank or a healer run into the wrong group of enemies.", "Mograine's Hammer of Justice stuns the tank and anyone nearby.", "Whitemane's Dominate Mind takes a player out of the fight until it is removed or the player dies." },
   },
   {
     key = "rfd",
@@ -588,7 +588,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Amnennar the Coldbringer",
-        tank = "Frozen Bomb creates a frost area under the group, so move out of it. Soul Leech drains health and heals Amnennar. Keep him attacking the bear, and kill him quickly.",
+        tank = "Frozen Bomb creates a frost area under the group, so move out of it. Soul Leech drains health and heals Amnennar. Keep him attacking the tank, and kill him quickly.",
         abilities = { "Frozen Bomb", "Soul Leech" },
       },
     },
@@ -618,7 +618,7 @@ ns.data.dungeonGuides = {
     hi = 51,
     where = "In the Badlands.",
     note = "The source games.gg lists Uldaman as changed in Forever. The details were not found.",
-    route = { "Enter at Maker's Terrace in the Badlands, west of the old Loch Modan entrance.", "Kill Revelosh in the Hall of the Keepers.", "Clear Dig Two and kill The Lost Dwarves. Then go to the Map Chamber for Ironaya.", "Use the side entrance from the cave between Fuselight and the Tomb of the Watchers to reach Echomok Cavern. Kill Obsidian Sentinel there.", "Clear Temple Hall for the Ancient Stone Keeper. Then go to Dig Three for Galgann Firehammer.", "Clear the Stone Vault for Grimlok and the Jadespine Basilisks.", "Kill Archaedas last, in Khaz'goroth's Seat. Earthen Custodians, Guardians, Hallshapers, and Vault Warders guard him.", "To wake Archaedas, click the altar. Tank him in the center while damage dealers kill the Earthen Guardians as they wake. Near low health he wakes the Vault Warders, so save Barkskin and Challenging Roar for that phase." },
+    route = { "Enter at Maker's Terrace in the Badlands, west of the old Loch Modan entrance.", "Kill Revelosh in the Hall of the Keepers.", "Clear Dig Two and kill The Lost Dwarves. Then go to the Map Chamber for Ironaya.", "Use the side entrance from the cave between Fuselight and the Tomb of the Watchers to reach Echomok Cavern. Kill Obsidian Sentinel there.", "Clear Temple Hall for the Ancient Stone Keeper. Then go to Dig Three for Galgann Firehammer.", "Clear the Stone Vault for Grimlok and the Jadespine Basilisks.", "Kill Archaedas last, in Khaz'goroth's Seat. Earthen Custodians, Guardians, Hallshapers, and Vault Warders guard him.", "To wake Archaedas, click the altar. Tank him in the center while damage dealers kill the Earthen Guardians as they wake." },
     bosses = {
       {
         name = "Revelosh",
@@ -652,7 +652,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Grimlok",
-        tank = "Pull Grimlok with the Jadespine Basilisks in view, and gather them into your Swipe range. The ability names have not been checked.",
+        tank = "Pull Grimlok with the Jadespine Basilisks in view, and gather them into your area attack range. The ability names have not been checked.",
         abilities = { "Lightning Bolt", "Shrink", "Bloodlust" },
       },
       {
@@ -670,11 +670,11 @@ ns.data.dungeonGuides = {
     hi = 54,
     where = "In Tanaris.",
     note = "The source games.gg lists Zul'Farrak as changed in Forever. The details were not found.",
-    route = { "Enter at Sandsorrow Watch in northwestern Tanaris, through the outer dome.", "Kill Witch Doctor Zum'rah. Destroy the Ward of Zum'rah quickly, since it keeps summoning skeletons.", "Kill Gahz'rilla in the pool. He has been there permanently since patch 3.0.8, so there is no summoning gong.", "Clear the regular enemies, and kill Antu'sul and Theka the Martyr along the way.", "Pyramid Battle: kill Nekrum Gutchewer. Open the graves one at a time, or the zombies will overwhelm the group.", "Kill Chief Ukorz Sandscalp last. He can only be reached after Nekrum, at the end of the Pyramid Battle.", "Pyramid stairs event: free Sergeant Bly's group from the cages, then hold the top of the stairs as troll waves climb. Use Swipe and Demoralizing Roar (which lowers the attack power of nearby enemies). Use Challenging Roar if the healer gets swarmed. Nekrum and Sezz'ziz come down at the end." },
+    route = { "Enter at Sandsorrow Watch in northwestern Tanaris, through the outer dome.", "Kill Witch Doctor Zum'rah. Destroy the Ward of Zum'rah quickly, since it keeps summoning skeletons.", "Kill Gahz'rilla in the pool. He has been there permanently since patch 3.0.8, so there is no summoning gong.", "Clear the regular enemies, and kill Antu'sul and Theka the Martyr along the way.", "Pyramid Battle: kill Nekrum Gutchewer. Open the graves one at a time, or the zombies will overwhelm the group.", "Kill Chief Ukorz Sandscalp last. He can only be reached after Nekrum, at the end of the Pyramid Battle.", "Pyramid stairs event: free Sergeant Bly's group from the cages, then hold the top of the stairs as troll waves climb. Nekrum and Sezz'ziz come down at the end." },
     bosses = {
       {
         name = "Witch Doctor Zum'rah",
-        tank = "Interrupt Healing Wave and Shadow Bolt Volley with Bash or Feral Charge. Kill the Ward of Zum'rah as soon as it spawns, since it creates a Skeleton of Zum'rah every 5 seconds for 20 seconds.",
+        tank = "Interrupt Healing Wave and Shadow Bolt Volley. Kill the Ward of Zum'rah as soon as it spawns, since it creates a Skeleton of Zum'rah every 5 seconds for 20 seconds.",
         abilities = { "Healing Wave", "Shadow Bolt Volley", "Ward of Zum'rah", "Awaken Zul'farrak Zombie" },
       },
       {
@@ -780,17 +780,17 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Jammal'an the Prophet",
-        tank = "Separate Jammal'an from Ogom and the group. Then use Growl, and hold him in a spot where the group can spread out. Use Feral Charge or Bash on his casts. Hex of Jammal'an turns a player into a Berserker, so the group needs to spread out.",
+        tank = "Separate Jammal'an from Ogom and the group. Interrupt his casts. Hex of Jammal'an turns a player into a Berserker, so the group needs to spread out.",
         abilities = { "Flamestrike", "Hex of Jammal'an", "Shadow Word: Pain", "Curse of Weakness" },
       },
       {
         name = "Weaver and Dreamscythe",
-        tank = "Use a ranged pull so you get one drake at a time. Tank against a wall, facing away from the group. Use Swipe on the extra enemies.",
+        tank = "Use a ranged pull so you get one drake at a time. Tank against a wall, facing away from the group. Use an area attack on the extra enemies.",
         abilities = { "Frontal cone (not named in the source)", "Knockback (not named in the source)" },
       },
       {
         name = "Hazzas and Morphaz",
-        tank = "These two cannot be pulled separately. Pull them into the hallway, and tank them against a wall, facing away from the group. Use Frenzied Regeneration if both hit the bear at the same time.",
+        tank = "These two cannot be pulled separately. Pull them into the hallway, and tank them against a wall, facing away from the group.",
         abilities = { "Frontal cone (not named in the source)", "Knockback (not named in the source)" },
       },
       {
@@ -800,7 +800,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Avatar of Hakkar",
-        tank = "Hold threat in the middle of the room. Stun the player under Cause Insanity with Bash. Remove Curse can remove Curse of Tongues.",
+        tank = "Hold threat in the middle of the room. Stun the player under Cause Insanity. Remove Curse can remove Curse of Tongues.",
         abilities = { "Cause Insanity (mind control)", "Shadow Word: Pain", "Curse of Tongues" },
       },
     },
@@ -817,27 +817,27 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Bael'Gar",
-        tank = "Tank him while facing the wall, and taunt the extra enemies away from the damage dealers. Growl the extra enemies as they spawn.",
+        tank = "Tank him while facing the wall, and taunt the extra enemies away from the damage dealers. Taunt the extra enemies as they spawn.",
         abilities = { "Magma Splash", "Summons extra enemies" },
       },
       {
         name = "Lord Incendius",
-        tank = "Tank him in the middle of the platform, away from the edges, so Mighty Blow's knockback does not send you off. Use Bash on his heavy casts.",
+        tank = "Tank him in the middle of the platform, away from the edges, so Mighty Blow's knockback does not send you off. Interrupt his heavy casts.",
         abilities = { "Mighty Blow", "Curse of the Elemental Lord" },
       },
       {
         name = "Warder Stilgiss",
-        tank = "Hold threat on Stilgiss first, then on Verek. Interrupt Frostbolt with Feral Charge or Bash.",
+        tank = "Hold threat on Stilgiss first, then on Verek. Interrupt Frostbolt.",
         abilities = { "Frostbolt", "Frost Nova", "Frost Ward" },
       },
       {
         name = "Theldren",
-        tank = "Decide the kill order and mark it. Hold threat on the extra enemies. Use Frenzied Regeneration through Mortal Strike. If the tank dies, the group can wipe, so keep Barkskin ready for emergencies.",
+        tank = "Decide the kill order and mark it. Hold threat on the extra enemies.",
         abilities = { "Mortal Strike", "Four extra gladiator enemies" },
       },
       {
         name = "General Angerforge",
-        tank = "Pull him from range, up the ramp. Use Challenging Roar during the phase with extra enemies. Keep Sunder Armor (a spell that lowers the target's armor) stacked with Faerie Fire.",
+        tank = "Pull him from range, up the ramp.",
         abilities = { "Sunder Armor", "Summons extra enemies at low health" },
       },
       {
@@ -852,17 +852,17 @@ ns.data.dungeonGuides = {
       },
       {
         name = "The Seven",
-        tank = "Pull each dwarf to the middle. Use interrupts and stuns. Hold threat on the demons with Growl and Swipe.",
+        tank = "Pull each dwarf to the middle. Use interrupts and stuns. Hold threat on the demons with taunts and area attacks.",
         abilities = { "Doom'rel summons demon enemies" },
       },
       {
         name = "Magmus",
-        tank = "Pull him to the right, and tuck into a corner to avoid the flames. War Stomp hits everyone in melee range, so keep Demoralizing Roar up for the room.",
+        tank = "Pull him to the right, and tuck into a corner to avoid the flames.",
         abilities = { "War Stomp", "Fire sweeps" },
       },
       {
         name = "Emperor Dagran Thaurissan",
-        tank = "Pull the Emperor away from the group. He stuns the tank and hits hard, so use Frenzied Regeneration and Barkskin in turns. If you are saving Princess Moira, the second tank handles her casts with interrupts.",
+        tank = "Pull the Emperor away from the group. If you are saving Princess Moira, the second tank handles her casts with interrupts.",
         abilities = { "Avatar of Flame (a buff, from a search result)", "Stun on the tank (from a search result)" },
       },
     },
@@ -896,7 +896,7 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Highlord Omokk",
-        tank = "Tank him against a wall, away from the group, to avoid Knock Away. Stun or sleep one or both of the extra enemies. Use Frenzied Regeneration while he is enraged, since the group will need heavy healing.",
+        tank = "Tank him against a wall, away from the group, to avoid Knock Away. Stun or sleep one or both of the extra enemies.",
         abilities = { "Knock Away", "Enrage" },
       },
       {
@@ -906,12 +906,12 @@ ns.data.dungeonGuides = {
       },
       {
         name = "War Master Voone",
-        tank = "Tank him with your back to a wall, so melee damage dealers avoid Cleave. He hits hard, so your defensive rotation is Barkskin and Frenzied Regeneration.",
+        tank = "Tank him with your back to a wall, so melee damage dealers avoid Cleave.",
         abilities = { "Cleave" },
       },
       {
         name = "Mor Grayhoof",
-        tank = "Tank him in the middle of the room. Avoid Hurricane, and interrupt Healing Touch with Bash or Feral Charge. Keep his attention through his form change.",
+        tank = "Tank him in the middle of the room. Avoid Hurricane, and interrupt Healing Touch. Keep his attention through his form change.",
         abilities = { "Hurricane", "Healing Touch (interrupt it)", "Rejuvenation (can be removed with Purge)" },
       },
       {
@@ -963,7 +963,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Lethtendris",
-        tank = "Build threat on Lethtendris, and taunt Plimgib (the imp) away from the healers and damage dealers. Interrupt Void Bolt with Bash.",
+        tank = "Build threat on Lethtendris, and taunt Plimgib (the imp) away from the healers and damage dealers. Interrupt Void Bolt.",
         abilities = { "Void Bolt", "Shadow Bolt Volley", "Immolate" },
       },
       {
@@ -978,7 +978,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Alzzin the Wildshaper",
-        tank = "Alzzin loses threat on every form change, so use Growl and Maul to take back the top spot. The bear takes the most damage in Dire Wolf form, so use Frenzied Regeneration.",
+        tank = "Alzzin loses threat on every form change, so use taunts to take back the top spot.",
         abilities = { "Shapeshift forms (Satyr, Dire Wolf, Treant)", "Sunder Armor", "Expose Armor" },
       },
       {
@@ -1005,12 +1005,12 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Magister Kalendris",
-        tank = "Pull him away from the group, and interrupt Mind Blast and Mind Flay with Bash. If Dominate Mind takes control of you, taunt him again as soon as you regain control.",
+        tank = "Pull him away from the group, and interrupt Mind Blast and Mind Flay. If Dominate Mind takes control of you, taunt him again as soon as you regain control.",
         abilities = { "Mind Blast", "Mind Flay", "Dominate Mind" },
       },
       {
         name = "Illyanna Ravenoak",
-        tank = "Pull Ferra onto Illyanna, and hold them stacked together. Keep threat on Illyanna, then switch to Ferra when Illyanna dies. Hibernate is a druid spell you can use on Ferra if needed.",
+        tank = "Pull Ferra onto Illyanna, and hold them stacked together. Keep threat on Illyanna, then switch to Ferra when Illyanna dies.",
         abilities = { "Immolation Trap", "Volley", "Hibernate (used on her pet Ferra)" },
       },
       {
@@ -1020,7 +1020,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Prince Tortheldrin",
-        tank = "Position him in a corner to limit knockback. After Arcane Blast resets threat, get his attention back before the damage dealers resume. Use Bash on his heavy casts.",
+        tank = "Position him in a corner to limit knockback. After Arcane Blast resets threat, get his attention back before the damage dealers resume. Interrupt his heavy casts.",
         abilities = { "Arcane Blast", "Whirlwind", "Counterspell" },
       },
       {
@@ -1042,12 +1042,12 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Pyroguard Emberseer",
-        tank = "Keep threat away from the ranged group. Fire Nova hits melee players, so keep the bear's health high with Frenzied Regeneration.",
+        tank = "Keep threat away from the ranged group.",
         abilities = { "Fire Nova", "Incarcerator waves" },
       },
       {
         name = "Warchief Rend Blackhand and Gyth",
-        tank = "The main tank holds Gyth, and the second tank holds Rend. Kill Gyth first. Use Swipe on the extra enemies. Equipping and using the Seal of Ascension summons Vaelstrasz to heal the group.",
+        tank = "The main tank holds Gyth, and the second tank holds Rend. Kill Gyth first. Use an area attack on the extra enemies. Equipping and using the Seal of Ascension summons Vaelstrasz to heal the group.",
         abilities = { "Whirlwind", "Thunderclap", "Corrosive Acid Breath", "Flame Breath" },
       },
       {
@@ -1057,7 +1057,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "General Drakkisath",
-        tank = "The second tank taunts Drakkisath when he casts Conflagration. Face him toward a wall. Use Bash on casts. Use Barkskin through Conflagration.",
+        tank = "The second tank taunts Drakkisath when he casts Conflagration. Face him toward a wall. Interrupt casts.",
         abilities = { "Conflagration", "Flame Breath", "Cleave", "Thunderclap" },
       },
       {
@@ -1089,12 +1089,12 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Captain Kromcrush",
-        tank = "Gain threat on the Reaver extra enemies before the damage dealers or healers take heavy damage. Mortal Cleave reduces healing on the target, so use Frenzied Regeneration. Damage dealers should stay behind the boss.",
+        tank = "Gain threat on the Reaver extra enemies before the damage dealers or healers take heavy damage. Damage dealers should stay behind the boss.",
         abilities = { "Mortal Cleave", "Intimidating Shout", "Gordok Reaver extra enemies (around 50%)" },
       },
       {
         name = "King Gordok (with Cho'Rush the Observer)",
-        tank = "Build and hold threat on King Gordok. Interrupt Cho'Rush's Healing Wave first, then Mind Blast, with Bash or Feral Charge. Psychic Scream causes fear, which the group handles with Fear Ward or Tremor Totem.",
+        tank = "Build and hold threat on King Gordok. Interrupt Cho'Rush's Healing Wave first, then Mind Blast. Psychic Scream causes fear, which the group handles with Fear Ward or Tremor Totem.",
         abilities = { "Healing Wave (Cho'Rush)", "Mind Blast (Cho'Rush)", "Psychic Scream", "War Stomp" },
       },
     },
@@ -1143,17 +1143,17 @@ ns.data.dungeonGuides = {
     bosses = {
       {
         name = "Hearthsinger Forresten",
-        tank = "Tank him where he stands, away from other enemies. Enchanting Lullaby puts the bear to sleep, so take his attention back when you wake up.",
+        tank = "Tank him where he stands, away from other enemies. Enchanting Lullaby puts the tank to sleep, so take his attention back when you wake up.",
         abilities = { "Enchanting Lullaby (sleep, about 8 seconds)", "Multi-Shot" },
       },
       {
         name = "Postmaster Malown",
-        tank = "Pull him away from the extra enemies you have stunned or put to sleep. Fear must be removed quickly by a priest or shaman, especially on the tank. A bear cannot remove fear.",
+        tank = "Pull him away from the extra enemies you have stunned or put to sleep. Fear must be removed quickly by a priest or shaman, especially on the tank.",
         abilities = { "Wailing Dead (from three Undead Postmen)", "Fear" },
       },
       {
         name = "Timmy the Cruel",
-        tank = "This is a simple fight: tank him while everyone damages him. Keep the tank healthy through his Enrage with Frenzied Regeneration and Barkskin.",
+        tank = "This is a simple fight: tank him while everyone damages him.",
         abilities = { "Enrage" },
       },
       {
@@ -1168,7 +1168,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Balnazzar",
-        tank = "Tank him in the middle of the room, so the group can spread out. Healers can remove Deep Sleep, but a bear cannot. Psychic Scream can be avoided by staying at maximum range.",
+        tank = "Tank him in the middle of the room, so the group can spread out. Healers can remove Deep Sleep. Psychic Scream can be avoided by staying at maximum range.",
         abilities = { "Psychic Scream", "Deep Sleep" },
       },
     },
@@ -1195,7 +1195,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Maleki the Pallid",
-        tank = "Interrupt his casts with Bash when possible. Ice Tomb moves the boss to another target for about 6 seconds. Keep that player alive, and taunt him again when the player is freed.",
+        tank = "Interrupt his casts when possible. Ice Tomb moves the boss to another target for about 6 seconds. Keep that player alive, and taunt him again when the player is freed.",
         abilities = { "Drain Life", "Frostbolt", "Ice Tomb" },
       },
       {
@@ -1205,12 +1205,12 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Ramstein the Gorger",
-        tank = "Keep a taunt ready. Growl him back after Knockout switches his target, and heal the damage dealer he switched to.",
+        tank = "Keep a taunt ready. Taunt him back after Knockout switches his target, and heal the damage dealer he switched to.",
         abilities = { "Knockout (switches his target to the player with the second-highest threat)" },
       },
       {
         name = "Baron Rivendare",
-        tank = "Tank him at the back right of the room, with melee players behind him. Use Frenzied Regeneration through Mortal Strike. Melee players should attack the skeletons first when they spawn. Swipe handles the skeletons.",
+        tank = "Tank him at the back right of the room, with melee players behind him. Melee players should attack the skeletons first when they spawn. Area attacks handle the skeletons.",
         abilities = { "Mortal Strike (reduces tank healing)", "Cleave", "Unholy Aura", "Skeleton summons" },
       },
     },
@@ -1247,7 +1247,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Ras Frostwhisper",
-        tank = "Clear the extra enemies first. Tank him near the back, but stay in view of the healer. Coordinate interrupts with Bash.",
+        tank = "Clear the extra enemies first. Tank him near the back, but stay in view of the healer. Coordinate interrupts.",
         abilities = { "Fear", "Chill Nova" },
       },
       {
@@ -1262,7 +1262,7 @@ ns.data.dungeonGuides = {
       },
       {
         name = "Doctor Theolen Krastinov",
-        tank = "Use defensive cooldowns after he enrages at 50% health, and use Frenzied Regeneration. Keep ranged damage dealers and healers far away.",
+        tank = "Keep ranged damage dealers and healers far away.",
         abilities = { "Enrage at 50% (faster attacks)" },
       },
       {

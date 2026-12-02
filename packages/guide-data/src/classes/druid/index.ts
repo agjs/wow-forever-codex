@@ -1,6 +1,5 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
 
-import { route } from "../../leveling/leveling.data.ts";
 import type { ClassGuide } from "../classes.types.ts";
 import {
   emergencyButtons,
@@ -14,11 +13,12 @@ import {
   statPriority,
 } from "./combat.data.ts";
 import { defensePlan } from "./defense.data.ts";
+import { dungeonNotes } from "./dungeons.data.ts";
 import { endgamePlan } from "./endgame.data.ts";
 import { feralheartGuide } from "./feralheart.data.ts";
 import { consumables, enchantPlan, enchantsAt60, gear } from "./gear.data.ts";
 import { gold } from "./gold.data.ts";
-import { abilities, checkpoints, milestones } from "./leveling.data.ts";
+import { abilities, checkpoints, druidRoute, milestones } from "./leveling.data.ts";
 import { extraLinks, meta, sources } from "./meta.data.ts";
 import { leatherworking } from "./professions.data.ts";
 import { pvp, pvpLinks } from "./pvp.data.ts";
@@ -41,6 +41,7 @@ export const druid: ClassGuide = {
   className: "Druid",
   classToken: "DRUID",
   specName: "Bear tank",
+  role: "tank",
   icon: "ability_racial_bearform",
   color: "ff7d0a",
 
@@ -101,7 +102,9 @@ export const druid: ClassGuide = {
   enchantsAt60,
   consumables,
 
-  route,
+  dungeonNotes,
+
+  route: druidRoute,
   checkpoints,
   abilities,
   milestones,

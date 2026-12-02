@@ -1,4 +1,5 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
+import type { ClassRole } from "../classes/classes.types.ts";
 import type { Origin, Reagent, Source } from "../common/index.ts";
 
 /** The secondary professions every character can have next to its two main ones. */
@@ -93,10 +94,18 @@ export interface Cooking {
   readonly changes: readonly string[];
   readonly ranks: readonly ProfessionRank[];
   readonly steps: readonly CookingStep[];
-  readonly tankFood: readonly TankFood[];
+  /** Foods worth cooking. Each one names the roles it suits, so a class sees only its own. */
+  readonly food: readonly Food[];
   readonly gold: readonly string[];
   readonly sources: readonly Source[];
-  readonly foodNote: string;
+  /** Notes about food, each for the roles it suits. */
+  readonly foodNotes: readonly RoleNote[];
+}
+
+/** A note shown only to the listed roles. */
+export interface RoleNote {
+  readonly roles: readonly ClassRole[];
+  readonly text: string;
 }
 
 export interface CookingStep {
@@ -111,12 +120,14 @@ export interface CookingStep {
   readonly origin: Origin;
 }
 
-export interface TankFood {
+export interface Food {
   readonly levels: string;
   readonly name: string;
   readonly effect: string;
   readonly recipeFrom: string;
   readonly itemId?: number;
+  /** The roles this food suits. A class with another role does not see it. */
+  readonly roles: readonly ClassRole[];
   readonly origin: Origin;
 }
 

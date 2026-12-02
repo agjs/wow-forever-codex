@@ -9,7 +9,6 @@ export const route: readonly RouteStep[] = [
     },
     zones: "Durotar, then The Barrens",
     hub: "Razor Hill, then the Crossroads",
-    how: "After Zephras Isle, a skycutter (a flying transport) drops you off in Thunder Bluff.",
     notes: "Do the Ragefire Chasm dungeon in Orgrimmar, and pick up the Wailing Caverns quests at the Crossroads.",
     changedInForever: false,
   },
@@ -35,19 +34,6 @@ export const route: readonly RouteStep[] = [
     notes:
       "Finish only the quests close to the Crossroads, then leave. The rest of the Barrens gives less experience per quest than the next zones, so finishing the whole zone isn't worth it.",
     changedInForever: false,
-  },
-  {
-    levels: {
-      min: 21,
-      max: 22,
-    },
-    zones: "Your Cat Form quest",
-    hub: "Thunder Bluff / Moonglade",
-    how: "Fly from the Crossroads to Thunder Bluff.",
-    notes: "Do the Cat Form quest line your trainer gives you at level 20. It's a short chain, not a leveling zone.",
-    foreverNote:
-      "Forever changed the druid form quests. Guides disagree on which towns the steps are in, so follow your quest log.",
-    changedInForever: true,
   },
   {
     levels: {
@@ -131,7 +117,7 @@ export const route: readonly RouteStep[] = [
     hub: "Shadowprey Village",
     how: "Fly to Shadowprey Village on the west coast.",
     notes:
-      "Come here late, not at 30. The centaur and demon areas are full of mobs around level 35 to 40, and the new quest chain that starts with Valley of Bones needs level 35. Your trainer teaches Travel Form at 30, which makes getting around much faster.",
+      "Come here late, not at 30. The centaur and demon areas are full of mobs around level 35 to 40, and the new quest chain that starts with Valley of Bones needs level 35.",
     foreverNote:
       "Changed in Forever: the new Gelkis and Magram quests (starting with Valley of Bones) need level 35, up from 30 in the beta. Most guides list Desolace as 30 to 40 using Classic numbers, which is too early in practice.",
     changedInForever: true,

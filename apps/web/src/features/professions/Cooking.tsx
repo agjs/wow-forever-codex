@@ -1,4 +1,4 @@
-import { professions } from "@codex/guide-data";
+import { professions, ROLE_NAMES } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
@@ -10,10 +10,12 @@ import { skillStore } from "./professions.store.ts";
 
 const cooking = professions.cooking;
 
-/** Cooking, shared by every class: what to cook next, the best food for your class and the Well Fed buff. */
+/** Cooking, shared by every class: what to cook next, the best food for your role and the Well Fed buff. */
 export function Cooking({ level }: { readonly level: number }) {
   const guide = useGuide();
   const [skill, setSkill] = useCharacterStored(skillStore("Cooking"));
+  const foods = cooking.food.filter((food) => food.roles.includes(guide.role));
+  const foodNotes = cooking.foodNotes.filter((note) => note.roles.includes(guide.role));
   return (
     <>
       <div className="ptop">
@@ -52,9 +54,9 @@ export function Cooking({ level }: { readonly level: number }) {
           </>
         )}
       />
-      {cooking.tankFood.length > 0 && (
+      {foods.length > 0 && (
         <>
-          <h3>Best food for your {guide.specName.toLowerCase()}</h3>
+          <h3>Best food for a {ROLE_NAMES[guide.role]}</h3>
           <div className="tablewrap">
             <table className="mx farm">
               <thead>
@@ -66,7 +68,7 @@ export function Cooking({ level }: { readonly level: number }) {
                 </tr>
               </thead>
               <tbody>
-                {cooking.tankFood.map((food) => (
+                {foods.map((food) => (
                   <tr key={food.name} className={levelTextIncludes(food.levels, level) ? "now" : ""}>
                     <td className="c">{food.levels}</td>
                     <td>
@@ -85,11 +87,11 @@ export function Cooking({ level }: { readonly level: number }) {
               </tbody>
             </table>
           </div>
-          {cooking.foodNote && (
-            <p className="small muted">
-              <Rich text={cooking.foodNote} />
+          {foodNotes.map((note) => (
+            <p key={note.text} className="small muted">
+              <Rich text={note.text} />
             </p>
-          )}
+          ))}
         </>
       )}
       <Fold title="What's different in WoW: Forever">

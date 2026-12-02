@@ -152,7 +152,7 @@ local function questCard(step, nextStep, level)
   local rows = {}
   if step then
     rows[#rows + 1] = { kind = "heading", text = step.zones, icon = Text.icon("inv_misc_map_01") }
-    rows[#rows + 1] = { kind = "line", text = "Quest town: " .. step.hub .. ". " .. step.how }
+    rows[#rows + 1] = { kind = "line", text = "Quest town: " .. step.hub .. (step.how and (". " .. step.how) or ".") }
     if nextStep then
       rows[#rows + 1] =
         { kind = "note", text = Text.color("muted", "Next, at level " .. nextStep.lo .. ": " .. nextStep.zones .. ".") }
@@ -281,7 +281,8 @@ local function comingUpCard(ctx, data)
 end
 
 function Selectors.rows(ctx, data, counts)
-  local step, nextStep = Selectors.routeFor(data.route, ctx.level)
+  -- the class's own route, else the shared one (a class with no guide)
+  local step, nextStep = Selectors.routeFor(data.route or data.sharedRoute or {}, ctx.level)
   local rows = { { kind = "title", text = "Level " .. ctx.level .. ": what to do now" } }
   if data.info then
     local tr = Selectors.trainer(ctx, data.trainer)

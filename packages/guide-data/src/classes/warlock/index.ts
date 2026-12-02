@@ -1,4 +1,6 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
+import { sharedGold } from "../../gold/gold.data.ts";
+import { route } from "../../leveling/leveling.data.ts";
 import type { ClassGuide } from "../classes.types.ts";
 import {
   emergencyButtons,
@@ -34,6 +36,7 @@ export const warlock: ClassGuide = {
   className: "Warlock",
   classToken: "WARLOCK",
   specName: "Affliction",
+  role: "damage",
   icon: "spell_shadow_curseofsargeras",
   color: "8788ee",
 
@@ -94,11 +97,13 @@ export const warlock: ClassGuide = {
   enchantsAt60: [],
   consumables: [],
 
+  route,
   checkpoints,
   abilities,
   milestones,
 
   crafting: [tailoring, enchanting],
+  gold: { ...sharedGold, bands: [] },
 
   addons,
   qualityOfLife,

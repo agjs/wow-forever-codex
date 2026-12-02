@@ -8,6 +8,7 @@ data.info = {
   className = "Warlock",
   classToken = "WARLOCK",
   specName = "Affliction",
+  role = "damage",
   icon = "spell_shadow_curseofsargeras",
   color = "8788ee",
 }

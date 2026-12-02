@@ -47,6 +47,10 @@ function firstViolation(order: readonly string[], nodes: ReadonlyMap<string, Nod
 const sum = (values: readonly number[]): number => values.reduce((total, value) => total + value, 0);
 
 describe("class guides", () => {
+  it.each(classKeys)("%s has a role for the dungeon advice", (key) => {
+    expect(["tank", "damage", "healer"]).toContain(classGuides[key].role);
+  });
+
   it("are listed once each, with their own game class", () => {
     expect(Object.keys(classGuides).sort()).toEqual([...classKeys].sort());
     for (const key of classKeys) expect(classGuides[key].key).toBe(key);
@@ -246,6 +250,18 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
       expect(standard).toBe(plan.standardTotal);
       expect(standard + sum(plan.extras.map((source) => source.defense))).toBe(plan.maxTotal);
       expect(plan.maxTotal).toBeLessThan(plan.cap);
+    });
+  });
+
+  describe("leveling route", () => {
+    it("covers every level from 13 to 60 without gaps, when the class has a route", () => {
+      const route = guide.route;
+      if (!route) return;
+      for (let level = 13; level <= 60; level++)
+        expect(
+          route.some((step) => level >= step.levels.min && level <= step.levels.max),
+          `level ${level}`,
+        ).toBe(true);
     });
   });
 });

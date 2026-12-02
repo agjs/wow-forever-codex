@@ -2,9 +2,10 @@
 local addonName, ns = ...
 
 ns.name = addonName
-ns.version = "4.2.0"
+ns.version = "4.2.1"
 
--- Shared data (dungeons, route, Cooking, Fishing), filled by Data/Shared/*.lua. Every character sees it.
+-- Shared data (dungeons, the shared route as sharedRoute, Cooking, Fishing), filled by Data/Shared/*.lua. Every
+-- character sees it. A class's own route and dungeon notes come from its Data/Classes folder.
 ns.data = ns.data or {}
 
 -- Class data, filled by Data/Classes/<TOKEN>/*.lua: ns.classes.DRUID = { talents = ..., ... }. Only the entries of

@@ -1,5 +1,7 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
-import type { Ability, Checkpoint, Milestone } from "../../leveling/leveling.types.ts";
+import { route } from "../../leveling/leveling.data.ts";
+import type { Ability, Checkpoint, Milestone, RouteStep, RouteStepNotes } from "../../leveling/leveling.types.ts";
+import { classRoute } from "../../leveling/leveling.utils.ts";
 
 export const checkpoints: readonly Checkpoint[] = [
   {
@@ -906,3 +908,24 @@ export const milestones: readonly Milestone[] = [
   { level: 51, title: "Naturalist done", icon: "spell_nature_healingtouch", text: "10% more damage on everything" },
   { level: 60, title: "Build complete", icon: "ability_racial_bearform", text: "Start gearing for raids" },
 ];
+
+/** Druid-only text added to shared route steps, keyed by the step's levels. */
+export const routeNotes: Readonly<Record<string, RouteStepNotes>> = {
+  "13-16": { how: "After Zephras Isle, a skycutter (a flying transport) drops you off in Thunder Bluff." },
+  "37-39": { notes: "Your trainer teaches Travel Form at 30, which makes getting around much faster." },
+};
+
+/** The druid's own step: the Cat Form quest line at level 20. */
+const catFormStep: RouteStep = {
+  levels: { min: 21, max: 22 },
+  zones: "Your Cat Form quest",
+  hub: "Thunder Bluff / Moonglade",
+  how: "Fly from the Crossroads to Thunder Bluff.",
+  notes: "Do the Cat Form quest line your trainer gives you at level 20. It's a short chain, not a leveling zone.",
+  foreverNote:
+    "Forever changed the druid form quests. Guides disagree on which towns the steps are in, so follow your quest log.",
+  changedInForever: true,
+};
+
+/** The leveling route for the druid: the shared steps with the druid's notes, and the Cat Form step. */
+export const druidRoute: readonly RouteStep[] = classRoute(route, routeNotes, [catFormStep]);

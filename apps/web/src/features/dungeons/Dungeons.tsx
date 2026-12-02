@@ -1,7 +1,7 @@
-import type { Dungeon } from "@codex/guide-data";
+import { type ClassDungeonGuide, classDungeonGuide, type Dungeon } from "@codex/guide-data";
 import { useEffect, useState } from "react";
 import { Rich } from "../../components/Rich/index.ts";
-import { withCharacter } from "../../lib/character/index.ts";
+import { useGuide, withCharacter } from "../../lib/character/index.ts";
 import { formatRange, useLevel } from "../../lib/level/index.ts";
 import { useWowheadRefresh } from "../../lib/wowhead/index.ts";
 import { byStartLevel, dungeonsForLevel, isNewInForever } from "./dungeons.utils.ts";
@@ -20,7 +20,16 @@ function RichList({ items, className }: { readonly items: readonly string[]; rea
   );
 }
 
-function DungeonView({ dungeon, fits }: { readonly dungeon: Dungeon; readonly fits: boolean }) {
+function DungeonView({
+  dungeon,
+  view,
+  fits,
+}: {
+  readonly dungeon: Dungeon;
+  readonly view: ClassDungeonGuide;
+  readonly fits: boolean;
+}) {
+  const tankBosses = view.bosses.flatMap((boss) => (boss.tank ? [{ name: boss.name, tank: boss.tank }] : []));
   return (
     <article className="dview">
       <header>
@@ -43,11 +52,11 @@ function DungeonView({ dungeon, fits }: { readonly dungeon: Dungeon; readonly fi
           <RichList items={dungeon.questNotes} className="dq" />
         </>
       )}
-      {dungeon.route.length > 0 && (
+      {view.route.length > 0 && (
         <>
-          <h4>Tank route</h4>
+          <h4>Route</h4>
           <ol className="droute">
-            {dungeon.route.map((step) => (
+            {view.route.map((step) => (
               <li key={step}>
                 <Rich text={step} />
               </li>
@@ -55,11 +64,11 @@ function DungeonView({ dungeon, fits }: { readonly dungeon: Dungeon; readonly fi
           </ol>
         </>
       )}
-      {dungeon.bosses.length > 0 && (
+      {view.bosses.length > 0 && (
         <>
           <h4>Bosses</h4>
           <div className="dbosses">
-            {dungeon.bosses.map((boss, index) => (
+            {view.bosses.map((boss, index) => (
               <div key={boss.name} className="boss">
                 <div className="bn">
                   <i>{index + 1}</i>
@@ -74,20 +83,32 @@ function DungeonView({ dungeon, fits }: { readonly dungeon: Dungeon; readonly fi
                     ))}
                   </div>
                 )}
-                {boss.tank && (
-                  <p>
-                    <Rich text={boss.tank} />
-                  </p>
-                )}
               </div>
             ))}
           </div>
         </>
       )}
-      {dungeon.dangers.length > 0 && (
+      {tankBosses.length > 0 && (
+        <>
+          <h4>If you are the tank</h4>
+          <div className="dbosses">
+            {tankBosses.map((boss) => (
+              <div key={boss.name} className="boss">
+                <div className="bn">
+                  <b>{boss.name}</b>
+                </div>
+                <p>
+                  <Rich text={boss.tank} />
+                </p>
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {view.dangers.length > 0 && (
         <>
           <h4>Watch out</h4>
-          <RichList items={dungeon.dangers} className="dtips" />
+          <RichList items={view.dangers} className="dtips" />
         </>
       )}
       {dungeon.loot && dungeon.loot.length > 0 && (
@@ -107,6 +128,7 @@ function DungeonView({ dungeon, fits }: { readonly dungeon: Dungeon; readonly fi
 
 /** Dungeon list (outleveled ones hidden) and the selected dungeon's cheat sheet. Open one with #key. */
 function DungeonsPage() {
+  const guide = useGuide();
   const [level] = useLevel();
   const [selected, setSelected] = useState<string | undefined>();
   useEffect(() => {
@@ -145,7 +167,11 @@ function DungeonsPage() {
           </button>
         ))}
       </nav>
-      <DungeonView dungeon={dungeon} fits={fits.has(dungeon.key)} />
+      <DungeonView
+        dungeon={dungeon}
+        view={classDungeonGuide(dungeon, guide.dungeonNotes?.[dungeon.key], guide.role)}
+        fits={fits.has(dungeon.key)}
+      />
     </div>
   );
 }

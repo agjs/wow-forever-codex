@@ -49,7 +49,10 @@ src/common/              # shared types: LevelRange, Source, TitledText, QuestRe
 ```
 
 **General or class-specific?** Content that reads the same for every character is exported on its own (dungeons,
-dungeon quests, the leveling route, camps, Cooking, Fishing). Everything else belongs to a class guide. To add a
+dungeon quests, the shared leveling route, camps, Cooking, Fishing, the shared part of Gold). Everything else belongs
+to a class guide. Shared text names no class, race, role or ability: where a shared item has a class part (tank advice,
+the druid's dungeon notes, a route step's class notes, a food for one role), the class part lives in its class guide.
+Every class has a `role` ("tank", "damage" or "healer"), and advice for one role is shown only to that role. To add a
 class: add its key to `ClassKey`, create `src/classes/<class>/`, and list it in `classes.data.ts`. Parts a new class
 does not have yet (level 60 plan, dungeon set, PvP, second spec) are optional; the site and the addon hide them.
 
@@ -59,6 +62,8 @@ does not have yet (level 60 plan, dungeon set, PvP, second spec) are optional; t
   filler: leave a fact out rather than hedge it.
 - Add an integrity test when a rule can be checked mechanically.
 - Field names are descriptive camelCase (`requiredLevel`, not `req`). Level ranges are `LevelRange`, never strings.
+- Shared text is checked for class words (druid ability names, "bear", class-only races and zones) by the dungeon,
+  leveling and profession tests. A new shared sentence that names one of them fails the build.
 
 ## Website (`apps/web`)
 
@@ -67,6 +72,8 @@ does not have yet (level 60 plan, dungeon set, PvP, second spec) are optional; t
   classes have them). The class picker in the header links to the same section for another class.
 - Components never import class data directly: they read the current class's guide from the character context
   (`lib/character`), so the same component serves every class.
+- Advice for one role (tank notes on dungeon bosses, foods for a role) is filtered by `guide.role`: use
+  `classDungeonGuide` (guide-data) for dungeon text, and filter by role in the component for the rest.
 - Anything that depends on the player's level is a React island (`client:load`). Islands render on the server at
   level 10 so every page's full content is in the HTML for search engines, then switch to the saved level.
 - Browser state goes through `lib/storage` and is saved per character. The druid keeps the original site's `btc:`

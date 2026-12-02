@@ -7,7 +7,7 @@ export const professions: Professions = {
     changes: [
       "Almost every cooked food in Forever gives Well Fed, which also adds 5 percent experience from kills for 15 minutes.",
       "Cooking ranks: Apprentice (up to 75) and Journeyman (up to 150) come from any Cooking trainer. Expert (up to 225) is a book, the Expert Cookbook, bought from Wulan in Shadowprey Village, Desolace for about 1 gold. Artisan (up to 300) comes from the quest Clamlette Surprise from Dirge Quikcleave in Gadgetzan, Tanaris (Cooking 225 and character level 35).",
-      "Plated Armorfish gives 150 Armor, which is great for a bear. It needs Cooking 225 and is made from Raw Plated Armorfish and Soothing Spices.",
+      "Plated Armorfish gives 150 Armor. It needs Cooking 225 and is made from Raw Plated Armorfish and Soothing Spices.",
     ],
     ranks: [
       {
@@ -158,12 +158,13 @@ export const professions: Professions = {
         origin: "forever",
       },
     ],
-    tankFood: [
+    food: [
       {
         levels: "45-60",
         name: "Dirge's Kickin' Chimaerok Chops",
+        roles: ["tank"],
         effect:
-          "Well Fed gives +25 Stamina for 15 minutes, and restores 2452 health over 30 seconds. Stamina is the best stat for a bear tank here.",
+          "Well Fed gives +25 Stamina for 15 minutes, and restores 2452 health over 30 seconds. Stamina is the best stat for a tank here.",
         recipeFrom:
           "Cooking 300. Recipe comes from the Scepter of the Shifting Sands quest chain in Silithus. Made from Chimaerok Tenderloin, Goblin Rocket Fuel, Deeprock Salt and Hot Spices.",
         itemId: 21023,
@@ -172,8 +173,9 @@ export const professions: Professions = {
       {
         levels: "45-60",
         name: "Smoked Desert Dumplings",
+        roles: ["tank"],
         effect:
-          "Well Fed gives +20 Strength for 15 minutes, and restores 2065 health over 30 seconds. Strength adds attack power, which helps bear threat, but it is not a defense stat.",
+          "Well Fed gives +20 Strength for 15 minutes, and restores 2065 health over 30 seconds. Strength adds attack power, which helps threat, but it is not a defense stat.",
         recipeFrom:
           "Cooking 285. Two Silithus quests, 'Desert Recipe' and 'Sharing the Knowledge', teach it (WoW-Professions). Ingredients are 15 Sandworm Meat and 15 Soothing Spices.",
         itemId: 20452,
@@ -182,8 +184,9 @@ export const professions: Professions = {
       {
         levels: "35-60",
         name: "Tender Wolf Steak",
+        roles: ["tank"],
         effect:
-          "Well Fed gives +15 Agility for 15 minutes, and restores 1338 health over 30 seconds. Agility raises dodge, which is a main defense for bears.",
+          "Well Fed gives +15 Agility for 15 minutes, and restores 1338 health over 30 seconds. Agility raises dodge, which is a main defense for tanks.",
         recipeFrom:
           "Recipe from Dirge Quikcleave in Gadgetzan, Tanaris. Cooking 225 to 275 range in the WoW-Professions route. Ingredients are 65 Tender Wolf Meat and 65 Soothing Spices, which the route calls for at skill 225 to 275.",
         itemId: 18045,
@@ -192,7 +195,8 @@ export const professions: Professions = {
       {
         levels: "?",
         name: "Plated Armorfish",
-        effect: "Gives 150 Armor. Armor reduces physical damage and is a strong stat for a bear tank.",
+        roles: ["tank"],
+        effect: "Gives 150 Armor. Armor reduces physical damage and is a strong stat for a tank.",
         recipeFrom: "Cooking 225 required. Recipe source is unknown in the sources found.",
         origin: "forever",
       },
@@ -226,10 +230,6 @@ export const professions: Professions = {
         url: "https://www.warcrafttavern.com/forever/news/cooked-food-provides-an-xp-buff-in-world-of-warcraft-forever",
       },
       {
-        title: "Feral Druid Guide (Warcraft Tavern, Forever)",
-        url: "https://www.warcrafttavern.com/forever/guides/feral-druid/",
-      },
-      {
         title: "Smoked Desert Dumplings item page (Wowhead Forever tooltip)",
         url: "https://nether.wowhead.com/forever/tooltip/item/20452",
       },
@@ -250,8 +250,12 @@ export const professions: Professions = {
         url: "https://nether.wowhead.com/forever/tooltip/item/2679",
       },
     ],
-    foodNote:
-      "No guide lists a verified stamina or armor food you can eat between levels 22 and 34. Until then, any cooked food is still worth eating: in Forever almost every cooked food gives the Well Fed buff, which adds 5% experience from kills.",
+    foodNotes: [
+      {
+        roles: ["tank"],
+        text: "No guide lists a verified stamina or armor food you can eat between levels 22 and 34. Until then, any cooked food is still worth eating: in Forever almost every cooked food gives the Well Fed buff, which adds 5% experience from kills.",
+      },
+    ],
   },
   fishing: {
     changes: [

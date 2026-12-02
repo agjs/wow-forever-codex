@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { DungeonQuestList } from "./dungeons.types.ts";
-import { parseWhere, questStops, wayCommand } from "./dungeons.utils.ts";
+import type { Dungeon, DungeonQuestList } from "./dungeons.types.ts";
+import { classDungeonGuide, parseWhere, questStops, wayCommand } from "./dungeons.utils.ts";
 
 const quest = (id: number, where: string) => ({
   id,
@@ -90,5 +90,49 @@ describe("questStops", () => {
   it("builds a TomTom /way command only for stops with coordinates", () => {
     expect(stops[0] && wayCommand(stops[0].pickup)).toBe("/way Swamp of Sorrows 47 54 Stonard, Swamp of Sorrows");
     expect(stops[2] && wayCommand(stops[2].pickup)).toBeUndefined();
+  });
+});
+
+const DUNGEON: Dungeon = {
+  key: "test",
+  name: "Test Dungeon",
+  levels: { min: 10, max: 12 },
+  where: "Somewhere.",
+  route: ["Enter the hall.", "Clear the room."],
+  bosses: [
+    { name: "Ogre", abilities: ["Cleave"], tank: "Pull him alone." },
+    { name: "Imp", abilities: [], tank: "" },
+  ],
+  dangers: ["Traps."],
+  questNotes: [],
+  foreverNote: "",
+  confidence: "medium",
+};
+
+describe("classDungeonGuide", () => {
+  it("shows tank advice only to the tank role", () => {
+    const tank = classDungeonGuide(DUNGEON, undefined, "tank");
+    expect(tank.bosses[0]?.tank).toBe("Pull him alone.");
+    const damage = classDungeonGuide(DUNGEON, undefined, "damage");
+    expect(damage.bosses[0]?.tank).toBeUndefined();
+    expect(damage.bosses[0]?.abilities).toEqual(["Cleave"]);
+  });
+
+  it("adds the class's route, danger and tank notes after the shared text", () => {
+    const view = classDungeonGuide(
+      DUNGEON,
+      { route: { "2": "Stay back." }, dangers: ["Acid."], tank: { Ogre: "Use a taunt." } },
+      "tank",
+    );
+    expect(view.route).toEqual(["Enter the hall.", "Clear the room. Stay back."]);
+    expect(view.dangers).toEqual(["Traps.", "Acid."]);
+    expect(view.bosses[0]?.tank).toBe("Pull him alone. Use a taunt.");
+  });
+
+  it("does not add a note to a boss without tank text, or to a damage role", () => {
+    const view = classDungeonGuide(DUNGEON, { tank: { Imp: "Watch the imp." } }, "tank");
+    expect(view.bosses[1]?.tank).toBe("Watch the imp.");
+    const damage = classDungeonGuide(DUNGEON, { tank: { Ogre: "Use a taunt." } }, "damage");
+    expect(damage.bosses[0]?.tank).toBeUndefined();
   });
 });

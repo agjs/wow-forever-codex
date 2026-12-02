@@ -94,9 +94,11 @@ function TodayPage() {
             <p className="small muted" style={{ margin: "2px 0 8px" }}>
               Quest town: {step.hub}
             </p>
-            <p style={{ margin: 0 }}>
-              <Rich text={step.how} />
-            </p>
+            {step.how && (
+              <p style={{ margin: 0 }}>
+                <Rich text={step.how} />
+              </p>
+            )}
             {nextStep && (
               <p className="small muted" style={{ margin: "12px 0 0" }}>
                 Next, at {nextStep.levels.min}: <b>{nextStep.zones}</b>

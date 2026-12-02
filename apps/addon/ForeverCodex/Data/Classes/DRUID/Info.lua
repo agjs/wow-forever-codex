@@ -8,6 +8,7 @@ data.info = {
   className = "Druid",
   classToken = "DRUID",
   specName = "Bear tank",
+  role = "tank",
   icon = "ability_racial_bearform",
   color = "ff7d0a",
 }

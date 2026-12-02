@@ -152,7 +152,7 @@ describe("Now selectors", function()
   end)
 
   it("shows the route and dungeons, and says there is no guide, for a class without one", function()
-    local noGuide = { route = DATA.route, dungeons = DATA.dungeons, dungeonQuests = DATA.dungeonQuests }
+    local noGuide = { sharedRoute = DATA.route, dungeons = DATA.dungeons, dungeonQuests = DATA.dungeonQuests }
     local mage = ctx(50, {})
     mage.className = "Mage"
     local text = Text.plain(rowsText(Selectors.rows(mage, noGuide, Dungeons.counts)))
@@ -160,5 +160,27 @@ describe("Now selectors", function()
     expect(text).toContain("Searing Gorge")
     expect(text).toContain("Sunken Temple")
     expect(text:find("trainer", 1, true)).toBe(nil)
+  end)
+
+  it("uses the class's own route over the shared one", function()
+    local own = {
+      route = { { lo = 50, hi = 60, zones = "Own zone", hub = "Own hub" } },
+      sharedRoute = DATA.route,
+      dungeons = DATA.dungeons,
+      dungeonQuests = DATA.dungeonQuests,
+    }
+    local text = Text.plain(rowsText(Selectors.rows(ctx(50, {}), own, Dungeons.counts)))
+    expect(text).toContain("Own zone")
+    expect(text:find("Searing Gorge", 1, true)).toBe(nil)
+  end)
+
+  it("leaves out the quest town's how-to line when the step has none", function()
+    local noHow = {
+      route = { { lo = 13, hi = 16, zones = "Durotar", hub = "Razor Hill" } },
+      dungeons = DATA.dungeons,
+      dungeonQuests = DATA.dungeonQuests,
+    }
+    local text = Text.plain(rowsText(Selectors.rows(ctx(13, {}), noHow, Dungeons.counts)))
+    expect(text).toContain("Quest town: Razor Hill.")
   end)
 end)

@@ -1,4 +1,5 @@
-import type { DungeonQuest, DungeonQuestList } from "./dungeons.types.ts";
+import type { ClassRole } from "../classes/classes.types.ts";
+import type { Dungeon, DungeonNotes, DungeonQuest, DungeonQuestList } from "./dungeons.types.ts";
 
 /** Where a quest is picked up: a place in the world (maybe with map coordinates), or inside the dungeon. */
 export type QuestPickup =
@@ -55,4 +56,39 @@ export function questStops(list: DungeonQuestList): QuestStop[] {
 export function wayCommand(pickup: QuestPickup): string | undefined {
   if (pickup.inside || pickup.x === undefined || pickup.y === undefined) return undefined;
   return `/way ${pickup.zone} ${pickup.x} ${pickup.y} ${pickup.place}`;
+}
+
+/** One boss as a class sees it. `tank` is set only for a tank, and only when there is tank advice to show. */
+export interface ClassBossGuide {
+  readonly name: string;
+  readonly abilities: readonly string[];
+  readonly tank?: string;
+}
+
+/** A dungeon's guide as one class sees it: the shared text plus that class's notes. */
+export interface ClassDungeonGuide {
+  readonly route: readonly string[];
+  readonly dangers: readonly string[];
+  readonly bosses: readonly ClassBossGuide[];
+}
+
+/** The shared dungeon guide with a class's notes added. Tank advice is kept only for the "tank" role. */
+export function classDungeonGuide(
+  dungeon: Dungeon,
+  notes: DungeonNotes | undefined,
+  role: ClassRole | undefined,
+): ClassDungeonGuide {
+  const route = dungeon.route.map((step, i) => {
+    const extra = notes?.route?.[String(i + 1)];
+    return extra ? `${step} ${extra}` : step;
+  });
+  const bosses = dungeon.bosses.map((boss): ClassBossGuide => {
+    const tank = [boss.tank, notes?.tank?.[boss.name]].filter((text) => text).join(" ");
+    return {
+      name: boss.name,
+      abilities: boss.abilities,
+      ...(role === "tank" && tank ? { tank } : {}),
+    };
+  });
+  return { route, dangers: [...dungeon.dangers, ...(notes?.dangers ?? [])], bosses };
 }
