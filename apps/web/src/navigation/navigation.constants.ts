@@ -123,12 +123,16 @@ export const SECTION_DEFS: readonly SectionDef[] = [
   {
     slug: "gear",
     group: "Character",
-    text: (guide) => ({
-      title: "Gear",
-      icon: "inv_chest_leather_04",
-      heading: "What to wear",
-      description: `Gear and enchants for every slot and level in WoW: Forever for ${who(guide)}.`,
-    }),
+    // Hidden until the class has gear data.
+    text: (guide) =>
+      guide.gear.length > 0
+        ? {
+            title: "Gear",
+            icon: "inv_chest_leather_04",
+            heading: "What to wear",
+            description: `Gear and enchants for every slot and level in WoW: Forever for ${who(guide)}.`,
+          }
+        : undefined,
   },
   {
     slug: "professions",
@@ -139,7 +143,7 @@ export const SECTION_DEFS: readonly SectionDef[] = [
         title: "Professions",
         icon: guide.crafting[0]?.icon ?? "trade_engineering",
         heading: "Professions",
-        description: `${crafts}, Cooking and Fishing 1–300 in WoW: Forever for ${who(guide)}, plus making gold.`,
+        description: `${crafts ? `${crafts}, ` : ""}Cooking and Fishing 1–300 in WoW: Forever for ${who(guide)}${guide.gold ? ", plus making gold" : ""}.`,
       };
     },
   },

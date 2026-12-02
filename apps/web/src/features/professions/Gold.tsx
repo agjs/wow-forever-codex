@@ -33,6 +33,7 @@ function Band({ band }: { readonly band: GoldBand }) {
 /** Making gold: what to sell and farm at your level, and what to save for. */
 export function Gold({ level }: { readonly level: number }) {
   const { gold } = useGuide();
+  if (!gold) return null;
   const [current, ...later] = gold.bands.filter((band) => band.levels.max >= level);
   return (
     <>

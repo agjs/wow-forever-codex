@@ -12,7 +12,15 @@ describe("Tabs", function()
 
   it("shows a tab only when the data has everything it requires", function()
     local ids = {}
-    for _, t in ipairs(Tabs.visible({ info = {} })) do
+    for _, t in ipairs(Tabs.visible({ info = { className = "Druid" } })) do
+      ids[#ids + 1] = t.id
+    end
+    expect(ids).toEqual({ "now", "talents" })
+  end)
+
+  it("hides a tab whose required list is empty", function()
+    local ids = {}
+    for _, t in ipairs(Tabs.visible({ info = { className = "Druid" }, plan = {} })) do
       ids[#ids + 1] = t.id
     end
     expect(ids).toEqual({ "now", "talents" })

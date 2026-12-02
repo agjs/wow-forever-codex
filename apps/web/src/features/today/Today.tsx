@@ -25,8 +25,9 @@ function TodayPage() {
   const sectionHref = useSectionHref();
   useWowheadRefresh();
 
-  const step = routeStepAt(level);
-  const nextStep = step ? nextRouteStep(step) : undefined;
+  const route = guide.route ?? [];
+  const step = routeStepAt(level, route);
+  const nextStep = step ? nextRouteStep(step, route) : undefined;
   const talentKey = talentTakenAt(guide.talentOrder, level);
   const talent = talentKey ? guide.talents[talentKey] : undefined;
   const summary = talentKey ? guide.talentSummaries[talentKey] : undefined;
@@ -46,6 +47,13 @@ function TodayPage() {
               <span>Quest</span>
               <b>{step.zones}</b>
               <em>{step.hub}</em>
+            </div>
+          )}
+          {!guide.route && checkpoint && (
+            <div>
+              <span>Quest</span>
+              <b>{checkpoint.title}</b>
+              <em>{checkpoint.where}</em>
             </div>
           )}
           <div>

@@ -1,5 +1,25 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
 import type { Addon, QualityOfLife, Racial } from "../../setup/setup.types.ts";
+import {
+  autoLootSetting,
+  bagsHabit,
+  bestAddonsSource,
+  builtInToolsSetting,
+  dbmAddon,
+  eatCookedHabit,
+  enemyHealthBarsSetting,
+  flightPathsHabit,
+  hearthstoneHabit,
+  leatrixAddon,
+  newSpellsHabit,
+  qualityOfLifeAddonBase,
+  qualityOfLifeSource,
+  questieAddon,
+  questieTraceAddon,
+  restedHabit,
+  sellGreyHabit,
+  weakAurasAddon,
+} from "../shared/setup.data.ts";
 
 export const addons: readonly Addon[] = [
   {
@@ -8,20 +28,11 @@ export const addons: readonly Addon[] = [
     worksInForever: true,
   },
   {
-    name: "Quality of Life Forever or Enhance QoL",
-    why: "Many small comfort features, all off until you turn them on. Turn on the missing-buff reminder for Mark of the Wild and Thorns.",
-    worksInForever: true,
+    ...qualityOfLifeAddonBase,
+    why: `${qualityOfLifeAddonBase.why} Turn on the missing-buff reminder for Mark of the Wild and Thorns.`,
   },
-  {
-    name: "Questie",
-    why: "Shows quest objectives on your map. A version that works with Forever is listed.",
-    worksInForever: true,
-  },
-  {
-    name: "QuestieTrace",
-    why: "A companion addon that records Forever's new quests, which the Questie database for Classic does not have yet.",
-    worksInForever: true,
-  },
+  questieAddon,
+  questieTraceAddon,
   {
     name: "A threat meter (ThreatClassic2 or Details)",
     why: "Shows how far ahead you are on threat for each enemy. Threat is how much an enemy wants to attack you. Check that a version for Forever exists before you install it.",
@@ -32,21 +43,9 @@ export const addons: readonly Addon[] = [
     why: "Name tags above enemies that change color when you lose aggro (when an enemy stops attacking you). Method calls it essential for tanks.",
     worksInForever: false,
   },
-  {
-    name: "DBM or BigWigs",
-    why: "Warning addons for boss fights, used in raids at level 60. Raids are large group dungeons.",
-    worksInForever: false,
-  },
-  {
-    name: "Leatrix Plus",
-    why: "Small tweaks that make the game more convenient.",
-    worksInForever: false,
-  },
-  {
-    name: "WeakAuras",
-    why: "Sources disagree on whether a version for Forever exists. Wait before installing it.",
-    worksInForever: false,
-  },
+  dbmAddon,
+  leatrixAddon,
+  weakAurasAddon,
 ];
 
 export const qualityOfLife: QualityOfLife = {
@@ -64,64 +63,34 @@ export const qualityOfLife: QualityOfLife = {
     alt: "Dominos does the same thing through each bar's paging settings. ActionBarPaging is a lighter option that adds paging to the game's own bars (its author tested it on the Forever beta). No source has confirmed that druid form paging is perfect in Forever yet, so test it once.",
   },
   settings: [
-    {
-      title: "Auto loot",
-      text: "Press Esc, open Options, then Controls, and turn on Auto Loot. Saves a click on every kill, and you'll loot and skin a lot.",
-    },
+    autoLootSetting,
     {
       title: "Target of target",
       text: "Turn on the target-of-target frame in the interface options. It shows who your enemy is hitting. If it isn't you, use Growl.",
     },
-    {
-      title: "Enemy health bars",
-      text: "Press V to show health bars above enemies. You see every enemy in a pull and which ones are hurt.",
-    },
+    enemyHealthBarsSetting,
     {
       title: "Form bar visible",
       text: "Keep the small form bar (stance bar) on screen. It shows which form you're in, and its order is the stance number your macros use.",
     },
-    {
-      title: "Built-in tools first",
-      text: "Forever has a built-in damage meter and a screen layout editor (Edit Mode). Try them before installing addons that do the same thing.",
-    },
+    builtInToolsSetting,
   ],
   habits: [
-    {
-      title: "Eat cooked food",
-      text: "In Forever almost every cooked food gives the Well Fed buff, which adds 5% experience from kills for 15 minutes. Cook what you skin and fish.",
-    },
+    eatCookedHabit,
     {
       title: "Keep your buffs up",
       text: "Mark of the Wild and Thorns fall off all the time. Quality of Life Forever and Enhance QoL can remind you when a buff is missing.",
     },
-    {
-      title: "Set your hearthstone ahead",
-      text: "Before you leave a town, set your hearthstone at the next quest town on your route, not the one you're leaving.",
-    },
-    {
-      title: "Grab every flight path",
-      text: "Talk to the flight master in every new town, even if you don't fly yet. It saves long runs later.",
-    },
-    {
-      title: "Use rested experience",
-      text: "Log out in an inn or next to your Camp Tent. Rested experience doubles the experience from kills until it runs out.",
-    },
-    {
-      title: "Put new spells on your bars",
-      text: "Forever doesn't add newly trained spells to your action bars. After every trainer visit, open your spellbook (P) and drag the new spells onto your bars.",
-    },
-    {
-      title: "Equip new bags yourself",
-      text: "New bags don't go into an empty bag slot on their own. Drag each one onto a free bag slot next to your backpack.",
-    },
+    hearthstoneHabit,
+    flightPathsHabit,
+    restedHabit,
+    newSpellsHabit,
+    bagsHabit,
     {
       title: "Only buy ranks you use",
       text: "Skip the optional caster spells at the trainer. The Trainer tab marks them.",
     },
-    {
-      title: "Sell grey items",
-      text: "Grey items are only worth vendor gold. Sell them every time you're in town to keep bag space free.",
-    },
+    sellGreyHabit,
   ],
   checklist: [
     "Skinning Knife in your bags",
@@ -144,14 +113,8 @@ export const qualityOfLife: QualityOfLife = {
       title: "ActionBarPaging Forever (Warperia)",
       url: "https://warperia.com/addon-forever/actionbarpaging/",
     },
-    {
-      title: "Quality of Life Forever (CurseForge)",
-      url: "https://www.curseforge.com/wow/addons/quality-of-life-forever",
-    },
-    {
-      title: "Best Forever addons (Leprestore)",
-      url: "https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-best-addons/",
-    },
+    qualityOfLifeSource,
+    bestAddonsSource,
     {
       title: "Method: Feral tank interface and addons",
       url: "https://www.method.gg/wow-forever/class-guides/feral-tank-druid/interface-addons-and-macros",

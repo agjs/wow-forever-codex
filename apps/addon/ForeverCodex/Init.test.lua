@@ -147,6 +147,20 @@ describe("Addon integration", function()
     expect(tabIds()).toBe("now,dungeons,guides,plan,tierSet,talents,rotation,gear,professions")
   end)
 
+  it("shows a Warlock guide without gear, a level 60 plan or crafting, and no errors", function()
+    login("Felly", "WARLOCK")
+    expect(ns.data.info.classToken).toBe("WARLOCK")
+    expect(tabIds()).toBe("now,dungeons,guides,talents,rotation,professions")
+    SlashCmdList.FOREVERCODEX("talents")
+    expect(plain()).toContain("Talents")
+    SlashCmdList.FOREVERCODEX("prof")
+    expect(plain()).toContain("Cooking")
+    expect(plain():find("Leatherworking", 1, true)).toBe(nil)
+    expect(#Mock.registry.errors).toBe(0)
+    login("Tankner", "DRUID")
+    expect(ns.data.info.classToken).toBe("DRUID")
+  end)
+
   it("hides the tabs a guide has no content for", function()
     local druid = ns.classes.DRUID
     local minimal = {}

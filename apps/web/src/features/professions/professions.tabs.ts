@@ -53,6 +53,6 @@ export function professionTabs(guide: ClassGuide): ProfessionTab[] {
     ...crafts,
     { id: "cook", label: "Cooking", view: { kind: "cook" } },
     { id: "fish", label: "Fishing", view: { kind: "fish" } },
-    { id: "gold", label: "Gold", view: { kind: "gold" } },
+    ...(guide.gold ? [{ id: "gold", label: "Gold", view: { kind: "gold" } } as const] : []),
   ];
 }

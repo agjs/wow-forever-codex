@@ -1,7 +1,8 @@
 -- Tabs: registry of the window's sections. Each feature registers one in its <Feature>.tab.lua.
 -- tab = { id, label, icon, group, order, topics = { "quests", ... }, requires = { "info" }, build = function(ctx) }
 -- label and icon are strings, or functions of the class data when the class names its own (the tier set's title).
--- requires lists the ns.data keys a tab needs. A class whose guide lacks one of them does not get the tab.
+-- requires lists the ns.data keys a tab needs. A class whose guide lacks one of them, or has an empty list for it
+-- (a class with no gear yet), does not get the tab.
 -- Sections show in the sidebar by `order`, under their `group` heading (Play, Your class, Professions).
 local _, ns = ...
 local Tabs = ns.module("UI.Tabs")
@@ -19,10 +20,18 @@ function Tabs.all()
   return list
 end
 
+-- A key counts as present when it is set and, for a list or table, not empty.
+local function present(value)
+  if value == nil then
+    return false
+  end
+  return type(value) ~= "table" or next(value) ~= nil
+end
+
 -- Whether the data has everything the tab requires.
 function Tabs.available(tab, data)
   for _, key in ipairs(tab.requires or {}) do
-    if data[key] == nil then
+    if not present(data[key]) then
       return false
     end
   end

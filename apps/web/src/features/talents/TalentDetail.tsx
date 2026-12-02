@@ -20,6 +20,8 @@ export function TalentDetail({ talentKey, rank }: TalentDetailProps) {
   const talent = guide.talents[talentKey];
   const levels = levelsTaking(guide.talentOrder, talentKey);
   const shownRank = Math.max(1, rank);
+  /** Only talents with text for every rank can show the text of the rank being planned. */
+  const hasEveryRank = node.descriptions.length >= node.maxRank;
   const affects = improves(guide, talentKey);
   const prerequisite = node.requires ? nodeByKey(guide, node.requires) : undefined;
   const planned = finalRanks(guide)[talentKey];
@@ -40,14 +42,23 @@ export function TalentDetail({ talentKey, rank }: TalentDetailProps) {
       </div>
       {summary && <p className="big">{summary.summary}</p>}
       <div className="gametip">
-        <small>In-game text, rank {shownRank}</small>
-        {node.descriptions[shownRank - 1]}
-        {node.maxRank > 1 && rank < node.maxRank && (
+        {hasEveryRank ? (
           <>
-            <small>
-              At {node.maxRank}/{node.maxRank}
-            </small>
-            {node.descriptions[node.maxRank - 1]}
+            <small>In-game text, rank {shownRank}</small>
+            {node.descriptions[shownRank - 1]}
+            {node.maxRank > 1 && rank < node.maxRank && (
+              <>
+                <small>
+                  At {node.maxRank}/{node.maxRank}
+                </small>
+                {node.descriptions[node.maxRank - 1]}
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            <small>In-game text, rank 1 (higher ranks are not written here)</small>
+            {node.descriptions[0]}
           </>
         )}
       </div>

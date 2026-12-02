@@ -112,6 +112,31 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
       for (const [name, info] of Object.entries(guide.trainerSpellInfo))
         expect(guide.trainerCategories[info.category], name).toBeDefined();
     });
+
+    it("explains every spell the trainer teaches", () => {
+      for (const spell of guide.trainerSpells) expect(guide.trainerSpellInfo[spell.name], spell.name).toBeDefined();
+    });
+  });
+
+  describe("road to 60", () => {
+    it("has checkpoints that leave no level uncovered, and end at level 60", () => {
+      const [first, ...rest] = guide.checkpoints;
+      if (!first) return;
+      let covered = first.levels.min - 1;
+      for (const checkpoint of [first, ...rest]) {
+        expect(checkpoint.levels.min, checkpoint.title).toBeLessThanOrEqual(covered + 1);
+        expect(checkpoint.levels.max, checkpoint.title).toBeGreaterThanOrEqual(checkpoint.levels.min);
+        covered = Math.max(covered, checkpoint.levels.max);
+      }
+      expect(covered).toBe(60);
+    });
+
+    it("only notes talent order levels from 10 to 60", () => {
+      for (const level of Object.keys(guide.talentOrderNotes)) {
+        expect(Number(level), level).toBeGreaterThanOrEqual(10);
+        expect(Number(level), level).toBeLessThanOrEqual(60);
+      }
+    });
   });
 
   describe("spells removed from WoW: Forever", () => {
@@ -143,7 +168,7 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
     });
   });
 
-  describe("main professions", () => {
+  describe.skipIf(guide.crafting.length === 0)("main professions", () => {
     it.each(guide.crafting.map((p) => [p.name, p] as const))("%s ranks raise the cap in order up to 300", (_, p) => {
       for (const ranks of [p.ranks, ...(p.gathering ? [p.gathering.ranks] : [])]) {
         const caps = ranks.map((r) => r.cap);

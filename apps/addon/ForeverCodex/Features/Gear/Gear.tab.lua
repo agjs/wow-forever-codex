@@ -8,7 +8,7 @@ ns.module("UI.Tabs").register({
   group = "Your class",
   order = 12,
   topics = { "player", "gear", "bags" },
-  requires = { "info" },
+  requires = { "info", "gear" },
   build = function(ctx)
     return Selectors.rows(ctx, ns.data)
   end,

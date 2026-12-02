@@ -14,7 +14,7 @@ import type { Source, WowheadLinks } from "../common/index.ts";
 import type { DefensePlan, EndgamePlan, TierSet } from "../endgame/endgame.types.ts";
 import type { Consumable, EnchantPlan, GearItem, SlotEnchant } from "../gear/gear.types.ts";
 import type { Gold } from "../gold/gold.types.ts";
-import type { Ability, Checkpoint, Milestone } from "../leveling/leveling.types.ts";
+import type { Ability, Checkpoint, Milestone, RouteStep } from "../leveling/leveling.types.ts";
 import type { Meta } from "../meta/meta.types.ts";
 import type { CraftingProfession } from "../professions/professions.types.ts";
 import type { Pvp } from "../pvp/pvp.types.ts";
@@ -31,7 +31,7 @@ import type {
 import type { ClassQuests, RemovedSpell, TrainerSpell, TrainerSpellInfo } from "../trainer/trainer.types.ts";
 
 /** The classes the codex has a guide for. Also the first part of each class page's address. */
-export type ClassKey = "druid";
+export type ClassKey = "druid" | "warlock";
 
 /** Page copy that is only true for some classes. */
 export interface ClassPageCopy {
@@ -114,6 +114,8 @@ export interface ClassGuide {
   readonly consumables: readonly Consumable[];
 
   // Leveling
+  /** The shared leveling route, for classes whose route it fits. Empty or missing hides the route on the Road page. */
+  readonly route?: readonly RouteStep[];
   readonly checkpoints: readonly Checkpoint[];
   readonly abilities: readonly Ability[];
   readonly milestones: readonly Milestone[];
@@ -121,7 +123,8 @@ export interface ClassGuide {
   // Professions and gold
   /** The character's two main professions. */
   readonly crafting: readonly CraftingProfession[];
-  readonly gold: Gold;
+  /** Making gold. Missing when the guide has no gold plan for the class yet: the Gold section is then hidden. */
+  readonly gold?: Gold;
 
   // Setup
   readonly addons: readonly Addon[];

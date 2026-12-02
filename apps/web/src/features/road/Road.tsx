@@ -31,7 +31,9 @@ function RoadPage() {
           const isDone = done[id] === true;
           const isCurrent = index === current;
           const { min, max } = checkpoint.levels;
-          const zones = routeDuring(checkpoint).filter((step) => step.levels.max > level || !isCurrent);
+          const zones = routeDuring(checkpoint, guide.route ?? []).filter(
+            (step) => step.levels.max > level || !isCurrent,
+          );
           const taken = talentsDuring(checkpoint, guide.talentOrder);
           return (
             <li key={id} className={`stop${isCurrent ? " current" : ""}${isDone ? " done" : ""}`}>

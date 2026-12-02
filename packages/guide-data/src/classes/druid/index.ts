@@ -1,4 +1,6 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
+
+import { route } from "../../leveling/leveling.data.ts";
 import type { ClassGuide } from "../classes.types.ts";
 import {
   emergencyButtons,
@@ -99,6 +101,7 @@ export const druid: ClassGuide = {
   enchantsAt60,
   consumables,
 
+  route,
   checkpoints,
   abilities,
   milestones,

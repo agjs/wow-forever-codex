@@ -2047,6 +2047,18 @@ kbd {
   background: rgba(160, 160, 160, 0.15);
   color: #b0b0b0;
 }
+.tag.tc-damage {
+  background: rgba(220, 80, 80, 0.15);
+  color: #f08a8a;
+}
+.tag.tc-curse {
+  background: rgba(160, 90, 220, 0.18);
+  color: #c59af0;
+}
+.tag.tc-demon {
+  background: rgba(230, 90, 160, 0.15);
+  color: #f08fc0;
+}
 .trainer-list {
   display: grid;
   gap: 14px;
