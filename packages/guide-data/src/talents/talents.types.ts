@@ -64,7 +64,23 @@ export interface SecondSpecBuild {
   readonly notes: readonly string[];
   readonly rotation: readonly string[];
   readonly stats: string;
+  /** Items to swap in for this build, for the slots where the main spec's gear is not the best choice. */
+  readonly gear?: readonly SecondSpecGear[];
+  /** One paragraph above the gear list: who it is for and what to do with the slots it leaves out. */
+  readonly gearLead?: string;
   readonly sources: readonly Source[];
+}
+
+/** One item of a second-spec gear list. */
+export interface SecondSpecGear {
+  /** One of the class's `gearSlots`. */
+  readonly slot: string;
+  readonly name: string;
+  readonly itemId: number;
+  readonly icon: string;
+  readonly stats: string;
+  /** Where the item comes from, as a full sentence. */
+  readonly source: string;
 }
 
 /** A chip on the talent page: show the talents whose effects name one of these spells or stats. */

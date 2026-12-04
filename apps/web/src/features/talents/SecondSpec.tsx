@@ -1,9 +1,11 @@
 import type { ClassGuide, SecondSpec as SecondSpecData } from "@codex/guide-data";
 import { Fold } from "../../components/Fold/index.ts";
+import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { Segmented } from "../../components/Segmented/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
 import { PlainList, Steps } from "../../components/TextLists/index.ts";
+import { WowLink } from "../../components/WowLink/index.ts";
 import { perCharacter, useCharacterStored, useGuide } from "../../lib/character/index.ts";
 import { ranksAfter, TALENT_POINTS_AT_60, talentPointsAt } from "../../lib/level/index.ts";
 import { isString } from "../../lib/storage/index.ts";
@@ -69,6 +71,35 @@ export function SecondSpec({ level, secondSpec }: { readonly level: number; read
           <Rich text={build.stats} />
         </p>
       </Fold>
+      {build.gear && build.gear.length > 0 && (
+        <Fold title="Gear for this spec">
+          {build.gearLead && (
+            <p>
+              <Rich text={build.gearLead} />
+            </p>
+          )}
+          <div className="gtable">
+            {build.gear.map((item) => (
+              <div key={item.name} className="grow" style={{ gridTemplateColumns: "90px 1fr" }}>
+                <div className="gs">{item.slot}</div>
+                <div className="gnow">
+                  <div className="gi">
+                    <Icon name={item.icon} />
+                    <div>
+                      <span className="gn">
+                        <WowLink path={`item=${item.itemId}`}>{item.name}</WowLink>
+                      </span>
+                      <small>
+                        {item.stats} · <Rich text={item.source} />
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Fold>
+      )}
       <SourceList sources={[...build.sources, ...secondSpec.dualSpecSources]} />
     </>
   );

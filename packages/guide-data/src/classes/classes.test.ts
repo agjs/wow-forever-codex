@@ -191,6 +191,13 @@ describe.each(classKeys.map((key) => [key, classGuides[key]] as const))("%s guid
       for (const item of guide.gear) expect(guide.gearSlots, item.name).toContain(item.slot);
     });
 
+    it("lists second-spec gear for slots the class fills, with a Wowhead item id", () => {
+      for (const item of (guide.secondSpec?.builds ?? []).flatMap((build) => build.gear ?? [])) {
+        expect(guide.gearSlots, item.name).toContain(item.slot);
+        expect(item.itemId, item.name).toBeGreaterThan(0);
+      }
+    });
+
     it("gives every item a Wowhead item id and a quality from 1 to 5", () => {
       for (const item of guide.gear) {
         expect(item.itemId, item.name).toBeGreaterThan(0);
