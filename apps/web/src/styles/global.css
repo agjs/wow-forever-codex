@@ -27,6 +27,16 @@ fieldset.seg3 {
   margin: 0;
   min-width: 0;
 }
+/* The reset above also removed the space under a picker and around it in a stacked section. */
+fieldset.seg {
+  margin-bottom: 22px;
+}
+.plist + fieldset.seg {
+  margin-top: 18px;
+}
+.trees + .dd {
+  margin-top: 16px;
+}
 fieldset.seg3 {
   border: 0;
   padding: 0;
