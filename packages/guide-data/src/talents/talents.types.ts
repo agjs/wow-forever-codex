@@ -1,5 +1,5 @@
 // Forever Codex guide data. The website and the addon are both built from this package.
-import type { Source } from "../common/index.ts";
+import type { Source, TitledText } from "../common/index.ts";
 
 export interface Talent {
   readonly key: string;
@@ -68,6 +68,9 @@ export interface SecondSpecBuild {
   readonly gear?: readonly SecondSpecGear[];
   /** One paragraph above the gear list: who it is for and what to do with the slots it leaves out. */
   readonly gearLead?: string;
+  /** Extra advice for what the build is used for, shown in its own block under `tipsTitle`. */
+  readonly tips?: readonly TitledText[];
+  readonly tipsTitle?: string;
   readonly sources: readonly Source[];
 }
 

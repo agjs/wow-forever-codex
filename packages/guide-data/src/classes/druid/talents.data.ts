@@ -1799,6 +1799,41 @@ export const secondSpec: SecondSpec = {
           source: "Emperor Dagran Thaurissan, the last boss of Blackrock Depths. You may already wear it as a bear.",
         },
       ],
+      tipsTitle: "Farming faster",
+      tips: [
+        {
+          title: "Kill only Matriarchs and Patriarchs",
+          text: "Ice Thistle Matriarchs and Ice Thistle Patriarchs give Rugged Leather on about 8 skins out of 10, the plain Ice Thistle Yetis on about half. Walk past the plain ones unless nothing else is alive.",
+        },
+        {
+          title: "Buff before you shift",
+          text: "Cast Mark of the Wild and Thorns on yourself before going into Cat Form. Both cost only mana, and Thorns damages the yeti every time it hits you.",
+        },
+        {
+          title: "Never stand still",
+          text: "Skin while your Energy refills. Use Shifting Power early in a fight, so its 8 second cooldown is over when you reach the next yeti.",
+        },
+        {
+          title: "Winterfall Firewater",
+          text: "A drink that adds 35 melee Attack Power for 20 minutes. About 1 in 10 Winterfall furbolgs in Winterspring drops one, and it can be traded, so check the Auction House too.",
+        },
+        {
+          title: "One elixir",
+          text: "Elixir of Greater Strength (25 Strength) or Elixir of Greater Agility (25 Agility). Each lasts 1 hour, so one elixir covers a long farming session. Elixir of the Mongoose (25 Agility and 2 percent crit for 30 minutes) is stronger but costs more.",
+        },
+        {
+          title: "Food",
+          text: "Eat for 10 seconds to get the Well Fed buff for 15 minutes. Smoked Desert Dumplings give 20 Strength, Tender Wolf Steak gives 15 Agility and Grilled Squid gives 1 percent crit. Take whichever is cheapest.",
+        },
+        {
+          title: "Mana for Shifting Power",
+          text: "Mana is what limits your extra Energy. Mageblood Elixir gives back 12 mana every 5 seconds for 1 hour. A Superior Mana Potion gives back 900 to 1500 mana and can be used every 2 minutes.",
+        },
+        {
+          title: "Check that it pays",
+          text: "Count your kills over 10 minutes with and without a consumable. Your gold per hour is about kills per hour, times 0.8, times the Auction House price of one Rugged Leather, minus what you drank and ate.",
+        },
+      ],
       sources: [
         {
           title: "Wowhead Forever: Druid talent calculator",

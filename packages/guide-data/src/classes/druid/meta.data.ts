@@ -60,6 +60,16 @@ export const sources: readonly Source[] = [
 
 /** Spells and items named in guide text that no other domain links. Name -> Wowhead path. */
 export const extraLinks: WowheadLinks = {
+  "Winterfall Firewater": "item=12820",
+  "Elixir of Greater Strength": "item=9206",
+  "Elixir of Greater Agility": "item=9187",
+  "Smoked Desert Dumplings": "item=20452",
+  "Tender Wolf Steak": "item=18045",
+  "Grilled Squid": "item=13928",
+  "Mageblood Elixir": "item=20007",
+  "Superior Mana Potion": "item=13443",
+  "Ice Thistle Matriarchs": "npc=7459",
+  "Ice Thistle Patriarchs": "npc=7460",
   "Mark of the Wild": "spell=1126",
   Thorns: "spell=467",
   "Bear Form": "spell=5487",

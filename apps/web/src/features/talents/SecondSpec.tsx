@@ -4,7 +4,7 @@ import { Icon } from "../../components/Icon/index.ts";
 import { Rich } from "../../components/Rich/index.ts";
 import { Segmented } from "../../components/Segmented/index.ts";
 import { SourceList } from "../../components/SourceList/index.ts";
-import { PlainList, Steps } from "../../components/TextLists/index.ts";
+import { Notes, PlainList, Steps } from "../../components/TextLists/index.ts";
 import { WowLink } from "../../components/WowLink/index.ts";
 import { perCharacter, useCharacterStored, useGuide } from "../../lib/character/index.ts";
 import { ranksAfter, TALENT_POINTS_AT_60, talentPointsAt } from "../../lib/level/index.ts";
@@ -71,6 +71,11 @@ export function SecondSpec({ level, secondSpec }: { readonly level: number; read
           <Rich text={build.stats} />
         </p>
       </Fold>
+      {build.tips && build.tips.length > 0 && (
+        <Fold title={build.tipsTitle ?? "Tips"}>
+          <Notes items={build.tips} />
+        </Fold>
+      )}
       {build.gear && build.gear.length > 0 && (
         <Fold title="Gear for this spec">
           {build.gearLead && (
