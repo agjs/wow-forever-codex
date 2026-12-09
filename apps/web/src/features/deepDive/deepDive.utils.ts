@@ -50,7 +50,11 @@ export function derivedStats(level: number, ranks: Readonly<Record<string, numbe
       value: `${(2 + 0.1 * rank("naturalInstinct")).toFixed(1)}×`,
       formula: "Natural Instinct",
     },
-    { name: "Dodge from talents", value: `+${2 * rank("feralSwiftness")}%`, formula: "Feral Swiftness" },
+    {
+      name: "Dodge from talents",
+      value: `+${2 * rank("feralSwiftness") + 2 * rank("naturalReaction")}%`,
+      formula: "Feral Swiftness and Natural Reaction",
+    },
     { name: "Hit from talents", value: `+${2 * rank("naturesReach")}% of 8%`, formula: "Nature's Reach" },
     {
       name: "Bonus attack power",
