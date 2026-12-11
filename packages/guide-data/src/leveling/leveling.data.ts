@@ -43,7 +43,7 @@ export const route: readonly RouteStep[] = [
     zones: "Stonetalon Mountains",
     hub: "Sun Rock Retreat",
     how: "Fly to Sun Rock Retreat (or walk north-west from the Barrens).",
-    notes: "Work through the Stonetalon quests, then head east into Ashenvale.",
+    notes: "Work through the Stonetalon quests, then go back to Orgrimmar for the zeppelin to Undercity.",
     changedInForever: false,
   },
   {
@@ -51,11 +51,11 @@ export const route: readonly RouteStep[] = [
       min: 24,
       max: 26,
     },
-    zones: "Ashenvale",
-    hub: "Splintertree Post (Horde camp in eastern Ashenvale), plus Zoram'gar Outpost on the west coast",
-    how: "Walk from Stonetalon Mountains, or fly to Splintertree Post.",
+    zones: "Hillsbrad Foothills",
+    hub: "Tarren Mill (Horde town in the north of Hillsbrad Foothills)",
+    how: "Take the zeppelin from Orgrimmar to Undercity, then fly to Tarren Mill. The first time, walk there through Silverpine Forest and take the flight path.",
     notes:
-      "Do the Ashenvale quests. Blackfathom Deeps (dungeon, about level 24 to 32) is on the west coast near Zoram'gar Outpost.",
+      "Start with the Tarren Mill quests you can already take: The Rescue, Elixir of Suffering, WANTED: Syndicate Personnel, Souvenirs of Death and the first Battle of Hillsbrad quests. Forever adds two more here: Scout Support and Valuable Vantages.",
     changedInForever: false,
   },
   {
@@ -65,9 +65,9 @@ export const route: readonly RouteStep[] = [
     },
     zones: "Hillsbrad Foothills",
     hub: "Tarren Mill",
-    how: "Take the zeppelin from Orgrimmar to Undercity, then fly to Tarren Mill.",
+    how: "You're already here.",
     notes:
-      "Finish the Hillsbrad quests. Shadowfang Keep (dungeon, about level 22 to 30) is nearby in Silverpine Forest.",
+      "Finish the Hillsbrad quests: Dangerous!, Elixir of Agony and the rest of Battle of Hillsbrad. Shadowfang Keep (dungeon, about level 22 to 30) is nearby in Silverpine Forest.",
     foreverNote: "Forever adds a new dungeon nearby: City of Dalaran in the Alterac Mountains (about level 28 to 33).",
     changedInForever: false,
   },

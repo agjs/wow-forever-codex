@@ -126,7 +126,7 @@ data.talents = {
   naturalReaction = {
     name = "Natural Reaction",
     max = 5,
-    summary = "+5% dodge, rage when you dodge",
+    summary = "+10% dodge, rage when you dodge",
     tree = "feral",
   },
   primalBite = {

@@ -42,16 +42,16 @@ data.route = {
   {
     lo = 24,
     hi = 26,
-    zones = "Ashenvale",
-    hub = "Splintertree Post (Horde camp in eastern Ashenvale), plus Zoram'gar Outpost on the west coast",
-    how = "Walk from Stonetalon Mountains, or fly to Splintertree Post.",
+    zones = "Hillsbrad Foothills",
+    hub = "Tarren Mill (Horde town in the north of Hillsbrad Foothills)",
+    how = "Take the zeppelin from Orgrimmar to Undercity, then fly to Tarren Mill. The first time, walk there through Silverpine Forest and take the flight path.",
   },
   {
     lo = 26,
     hi = 28,
     zones = "Hillsbrad Foothills",
     hub = "Tarren Mill",
-    how = "Take the zeppelin from Orgrimmar to Undercity, then fly to Tarren Mill.",
+    how = "You're already here.",
   },
   {
     lo = 28,
